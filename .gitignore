@@ -2,7 +2,6 @@
 __pycache__/
 *.pyc
 .ipynb_checkpoints/
-data/raw/
 data/hf_cache/
 # Fine-tuned transformer folders are hundreds of MB. Classical joblib pipelines are small and kept.
 models/distilbert/
