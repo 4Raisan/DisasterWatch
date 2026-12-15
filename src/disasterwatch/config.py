@@ -129,6 +129,11 @@ ROOT = Path(__file__).resolve().parents[2]
 DATA_RAW = ROOT / "data" / "raw" / "train.csv"
 SPLIT_DIR = ROOT / "results" / "splits"
 SPLIT_JSON = ROOT / "results" / "split.json"
+# Separate from the 1,800/300/250 subset. Scoring this split must not rewrite results/split.json.
+FULL_LABELLED_DIR = ROOT / "results" / "full_labelled"
+FULL_LABELLED_SPLIT_DIR = FULL_LABELLED_DIR / "splits"
+FULL_LABELLED_SPLIT_JSON = FULL_LABELLED_DIR / "split.json"
+FULL_LABELLED_METRICS = FULL_LABELLED_DIR / "metrics.json"
 RESULTS_DIR = ROOT / "results"
 PARTIAL_DIR = ROOT / "results" / "partial"
 PROBS_DIR = ROOT / "results" / "probs"

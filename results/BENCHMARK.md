@@ -73,6 +73,8 @@ Metric definitions used in the tables:
 
 ## Results
 
+These tables are the earlier run: the stratified 1,800 / 300 / 250 subset, seed 42. The full cleaned labelled file is scored separately in **Full labelled set**.
+
 | Model | Status | Train acc | Train loss | Val acc | Test acc | Test P | Test R | Test F1 | Macro F1 | ROC-AUC |
 | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- |
 | Multinomial NB | measured | 0.8822 | 0.3495 | 0.7733 | 0.7280 | 0.8036 | 0.4412 | 0.5696 | 0.6854 | 0.8016 |
@@ -418,3 +420,27 @@ A free T4 was not used here, so T4 minutes are not measured. The same 2-epoch, l
 Local: `python scripts/run_benchmark.py` from the repository root after installing `requirements.txt`.
 Colab: open `notebooks/disasterwatch_benchmark.ipynb`, select a T4 GPU, and run all cells.
 Saved weights under `models/` are gitignored. `results/metrics.json` and `results/split.json` are the measured record.
+
+## Full labelled set
+
+This section is separate from the 1,800 / 300 / 250 tables above. Every cleaned labelled row from the same public train file was split stratified 65/15/20 with seed 42. Duplicate cleaned text cannot sit in more than one split. Kaggle's unlabelled test.csv was not read. The saved models were loaded and scored. Their weights were not updated.
+
+Split sizes: train 4490, validation 1037, test 1382. Class counts on the test split: {'0': 818, '1': 564}. Ids and text hashes are in `results/full_labelled/split.json`.
+
+Ensemble weights were chosen on the earlier 300-row validation split and were kept frozen. They were not searched again on this validation split. The accuracy below is this new test split only.
+
+BERT-base in this section is the on-disk fine-tune at `models/bert_base_retrain` (`bert-base-uncased`). `models/bert_base` is not on disk, so the recorded original checkpoint could not be loaded. These weights were not fine-tuned again.
+
+| Model | Status | Test accuracy | Disaster F1 | FP | FN | Frozen weight |
+| --- | --- | --- | --- | --- | --- | --- |
+| Multinomial NB | measured | 76.6% | 0.6259 | 31 | 293 | models/multinomial_nb/pipeline.joblib from the 1,800-row fit. Not refit. |
+| Logistic regression | measured | 75.8% | 0.6550 | 87 | 247 | models/logreg_tfidf/pipeline.joblib from the 1,800-row fit. Not refit. |
+| Linear SVM | measured | 76.1% | 0.6927 | 138 | 192 | models/linear_svc/pipeline.joblib from the 1,800-row fit. Not refit. |
+| DistilBERT | measured | 82.3% | 0.7757 | 102 | 142 | models/distilbert, the saved distilbert-base-uncased fine-tune. Not updated. |
+| BERT-base (on-disk fine-tune) | measured | 83.0% | 0.7892 | 111 | 124 | models/bert_base is not on disk. Scored the saved bert-base-uncased fine-tune in models/bert_base_retrain. Not updated. |
+| BERTweet | measured | 83.2% | 0.7917 | 109 | 123 | models/bertweet, the saved vinai/bertweet-base fine-tune. Not updated. |
+| Ensemble (DistilBERT+BERTweet) | measured | 83.2% | 0.7917 | 109 | 123 | Frozen from the earlier validation search: DistilBERT 0.0, BERTweet 1.0. Not refit. |
+| Ensemble (DistilBERT+BERT-base retrain) | measured | 82.7% | 0.7813 | 102 | 137 | Frozen from the earlier validation search: DistilBERT 0.7, BERT-base retrain 0.3. Not refit. |
+| Ensemble (BERT-base retrain+BERTweet) | measured | 83.2% | 0.7929 | 112 | 120 | Frozen from the earlier validation search: BERT-base retrain 0.6, BERTweet 0.4. Not refit. |
+
+Train seconds are not listed. This pass did not fit or fine-tune. A model that could not be loaded is marked not measured.

@@ -178,16 +178,20 @@ def _shares(df: pd.DataFrame) -> dict:
     }
 
 
-def make_split(cleaned: pd.DataFrame) -> tuple[pd.DataFrame, pd.DataFrame, pd.DataFrame, dict]:
+def make_split(
+    cleaned: pd.DataFrame, practical: bool | None = None
+) -> tuple[pd.DataFrame, pd.DataFrame, pd.DataFrame, dict]:
+    if practical is None:
+        practical = C.USE_PRACTICAL_SUBSET
     set_seed(C.SEED)
     info: dict = {
         "seed": C.SEED,
-        "use_practical_subset": C.USE_PRACTICAL_SUBSET,
+        "use_practical_subset": practical,
         "positive_class": 1,
         "positive_class_name": "disaster",
         "cleaned_population": _shares(cleaned),
     }
-    if C.USE_PRACTICAL_SUBSET:
+    if practical:
         total = C.TRAIN_N + C.VAL_N + C.TEST_N
         pool = _stratified_take(cleaned, total, C.SEED)
         info["protocol"] = (
@@ -283,6 +287,51 @@ def prepare() -> dict:
         out.to_csv(C.SPLIT_DIR / f"{name}.csv", index=False)
     write_json(C.SPLIT_JSON, payload)
     return payload
+
+
+def prepare_full_labelled() -> dict:
+    """65/15/20 split of every cleaned labelled row. Does not touch the subset split files."""
+    raw, raw_audit = load_and_verify_raw()
+    cleaned, clean_audit = clean_frame(raw)
+    train, val, test, split_info = make_split(cleaned, practical=False)
+    payload = {
+        "raw": raw_audit,
+        "cleaning": clean_audit,
+        "split": split_info,
+        "note": (
+            "Separate from results/split.json. The 1,800/300/250 subset files were not rewritten. "
+            "Kaggle's unlabelled test.csv was not read."
+        ),
+        "features": {
+            "input": "cleaned tweet text only",
+            "unused_columns": ["keyword", "location"],
+            "target": "target (1 = disaster, 0 = not disaster)",
+        },
+        "ids": {
+            "train": _records(train),
+            "validation": _records(val),
+            "test": _records(test),
+        },
+    }
+    C.FULL_LABELLED_SPLIT_DIR.mkdir(parents=True, exist_ok=True)
+    for name, frame in ("train", train), ("validation", val), ("heldout_test", test):
+        out = frame[["id", "text", "target", "dedupe_key"]].copy()
+        out.to_csv(C.FULL_LABELLED_SPLIT_DIR / f"{name}.csv", index=False)
+    write_json(C.FULL_LABELLED_SPLIT_JSON, payload)
+    return payload
+
+
+def load_full_labelled_splits() -> tuple[pd.DataFrame, pd.DataFrame, pd.DataFrame]:
+    if not C.FULL_LABELLED_SPLIT_JSON.exists():
+        prepare_full_labelled()
+    train = pd.read_csv(C.FULL_LABELLED_SPLIT_DIR / "train.csv")
+    val = pd.read_csv(C.FULL_LABELLED_SPLIT_DIR / "validation.csv")
+    test = pd.read_csv(C.FULL_LABELLED_SPLIT_DIR / "heldout_test.csv")
+    for frame in (train, val, test):
+        frame["text"] = frame["text"].astype(str)
+        frame["target"] = frame["target"].astype(int)
+        frame["id"] = frame["id"].astype(int)
+    return train, val, test
 
 
 def load_splits() -> tuple[pd.DataFrame, pd.DataFrame, pd.DataFrame]:

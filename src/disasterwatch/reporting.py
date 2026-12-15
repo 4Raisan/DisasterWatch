@@ -4,7 +4,8 @@ from __future__ import annotations
 
 from pathlib import Path
 
-from .config import DISPLAY_NAMES, ENSEMBLE_SPECS, MODEL_ORDER
+from .common import read_json
+from .config import DISPLAY_NAMES, ENSEMBLE_SPECS, FULL_LABELLED_METRICS, MODEL_ORDER
 
 
 def _fmt(value, digits=4):
@@ -66,6 +67,79 @@ def _model_map(metrics: dict) -> dict[str, dict]:
             },
         )
     return found
+
+
+def full_labelled_lines() -> list[str]:
+    """Score of saved weights on the 65/15/20 split. Empty when that file has not been written."""
+    if not FULL_LABELLED_METRICS.exists():
+        return []
+    payload = read_json(FULL_LABELLED_METRICS)
+    lines = [
+        "## Full labelled set",
+        "",
+        "This section is separate from the 1,800 / 300 / 250 tables above. "
+        "Every cleaned labelled row from the same public train file was split stratified 65/15/20 with seed 42. "
+        "Duplicate cleaned text cannot sit in more than one split. "
+        "Kaggle's unlabelled test.csv was not read. "
+        "The saved models were loaded and scored. Their weights were not updated.",
+        "",
+    ]
+    split = payload.get("split") or {}
+    lines.append(
+        f"Split sizes: train {split.get('train_n')}, validation {split.get('validation_n')}, "
+        f"test {split.get('test_n')}. Class counts on the test split: {split.get('test_class_counts')}. "
+        f"Ids and text hashes are in `results/full_labelled/split.json`."
+    )
+    lines.append("")
+    lines.append(
+        "Ensemble weights were chosen on the earlier 300-row validation split and were kept frozen. "
+        "They were not searched again on this validation split. "
+        "The accuracy below is this new test split only."
+    )
+    lines.append("")
+    note = payload.get("bert_base_note")
+    if note:
+        lines.append(note)
+        lines.append("")
+    headers = ["Model", "Status", "Test accuracy", "Disaster F1", "FP", "FN", "Frozen weight"]
+    rows = []
+    for model in payload.get("models") or []:
+        status = model.get("status", "not measured")
+        test = model.get("test_metrics") or {}
+        if status != "measured":
+            rows.append(
+                [
+                    model.get("display_name", model.get("model", "")),
+                    status,
+                    "not measured",
+                    "not measured",
+                    "not measured",
+                    "not measured",
+                    model.get("weight_note") or "",
+                ]
+            )
+            continue
+        acc = test.get("accuracy")
+        acc_text = "not measured" if acc is None else f"{100 * acc:.1f}%"
+        rows.append(
+            [
+                model.get("display_name", model.get("model", "")),
+                "measured",
+                acc_text,
+                _fmt(test.get("f1_disaster")),
+                str(test.get("fp")),
+                str(test.get("fn")),
+                model.get("weight_note") or "",
+            ]
+        )
+    lines.append(markdown_table(headers, rows))
+    lines.append("")
+    lines.append(
+        "Train seconds are not listed. This pass did not fit or fine-tune. "
+        "A model that could not be loaded is marked not measured."
+    )
+    lines.append("")
+    return lines
 
 
 def render_report(
@@ -180,6 +254,11 @@ def render_report(
     lines.append("- Peak RAM is `ru_maxrss` of that model's process. GPU VRAM was not measured because this machine has no CUDA device.")
     lines.append("")
     lines.append("## Results")
+    lines.append("")
+    lines.append(
+        "These tables are the earlier run: the stratified 1,800 / 300 / 250 subset, seed 42. "
+        "The full cleaned labelled file is scored separately in **Full labelled set**."
+    )
     lines.append("")
     headers = [
         "Model",
@@ -549,4 +628,5 @@ def render_report(
     lines.append("Colab: open `notebooks/disasterwatch_benchmark.ipynb`, select a T4 GPU, and run all cells.")
     lines.append("Saved weights under `models/` are gitignored. `results/metrics.json` and `results/split.json` are the measured record.")
     lines.append("")
+    lines.extend(full_labelled_lines())
     return "\n".join(lines)
