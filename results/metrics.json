@@ -169,6 +169,7 @@
     "transformer_models": {
       "distilbert": "distilbert-base-uncased",
       "bert_base": "bert-base-uncased",
+      "bert_base_retrain": "bert-base-uncased",
       "bertweet": "vinai/bertweet-base"
     },
     "epochs": 2,
@@ -1142,6 +1143,213 @@
       "finished_epochs": 2
     },
     {
+      "model": "bert_base_retrain",
+      "status": "measured",
+      "display_name": "BERT-base retrain",
+      "family": "transformer",
+      "hf_name": "bert-base-uncased",
+      "probability_method": "softmax over the two-class head; positive class is index 1",
+      "hyperparameters": {
+        "pretrained": "bert-base-uncased",
+        "epochs": 2,
+        "max_length": 128,
+        "batch_size": 8,
+        "learning_rate": 2e-05,
+        "weight_decay": 0.01,
+        "warmup_ratio": 0.1,
+        "warmup_steps": 45,
+        "total_steps": 450,
+        "max_grad_norm": 1.0,
+        "optimizer": "torch.optim.AdamW",
+        "scheduler": "linear warmup then linear decay",
+        "mixed_precision": false,
+        "precision": "fp32",
+        "device": "cpu",
+        "threshold": 0.5,
+        "tokenizer": {
+          "class": "BertTokenizerFast",
+          "use_fast": true,
+          "normalization": false,
+          "note": "AutoTokenizer defaults. Uncased models lowercase inside the tokenizer."
+        },
+        "early_stopping": false,
+        "weights_used": "final epoch (no epoch was selected on the test set)"
+      },
+      "definitions": {
+        "train_loss": "mean cross-entropy over training examples in the last epoch, dropout on",
+        "train_accuracy": "argmax accuracy over the same last-epoch forwards, dropout on",
+        "train_accuracy_eval_mode": "full training-split pass after the last epoch, dropout off"
+      },
+      "epoch_history": [
+        {
+          "epoch": 1,
+          "train_loss": 0.5134333347280821,
+          "train_accuracy_dropout_on": 0.755,
+          "examples": 1800
+        },
+        {
+          "epoch": 2,
+          "train_loss": 0.3379793417453766,
+          "train_accuracy_dropout_on": 0.8794444444444445,
+          "examples": 1800
+        }
+      ],
+      "train_loss": 0.3379793417453766,
+      "train_accuracy": 0.8794444444444445,
+      "train_accuracy_eval_mode": 0.9138888888888889,
+      "train_metrics_eval_mode": {
+        "n": 1800,
+        "accuracy": 0.9138888888888889,
+        "precision_disaster": 0.9131054131054132,
+        "recall_disaster": 0.8721088435374149,
+        "f1_disaster": 0.8921363952679193,
+        "f1_macro": 0.9102383317070064,
+        "roc_auc": 0.9555721631375554,
+        "roc_auc_error": null,
+        "log_loss": 0.2512462414301195,
+        "tn": 1004,
+        "fp": 61,
+        "fn": 94,
+        "tp": 641,
+        "errors": 155,
+        "correct": 1645,
+        "accuracy_wilson95": [
+          0.900031538886714,
+          0.9259833395815505
+        ],
+        "confusion_matrix_labels": [
+          0,
+          1
+        ],
+        "confusion_matrix": [
+          [
+            1004,
+            61
+          ],
+          [
+            94,
+            641
+          ]
+        ]
+      },
+      "validation_metrics": {
+        "n": 300,
+        "accuracy": 0.86,
+        "precision_disaster": 0.8225806451612904,
+        "recall_disaster": 0.8360655737704918,
+        "f1_disaster": 0.8292682926829268,
+        "f1_macro": 0.8553121124431583,
+        "roc_auc": 0.9229139804752258,
+        "roc_auc_error": null,
+        "log_loss": 0.3521390224894631,
+        "tn": 156,
+        "fp": 22,
+        "fn": 20,
+        "tp": 102,
+        "errors": 42,
+        "correct": 258,
+        "accuracy_wilson95": [
+          0.8161675002526941,
+          0.8947292301489361
+        ],
+        "confusion_matrix_labels": [
+          0,
+          1
+        ],
+        "confusion_matrix": [
+          [
+            156,
+            22
+          ],
+          [
+            20,
+            102
+          ]
+        ]
+      },
+      "test_metrics": {
+        "n": 250,
+        "accuracy": 0.808,
+        "precision_disaster": 0.7647058823529411,
+        "recall_disaster": 0.7647058823529411,
+        "f1_disaster": 0.7647058823529411,
+        "f1_macro": 0.8012718600953894,
+        "roc_auc": 0.8623476417594065,
+        "roc_auc_error": null,
+        "log_loss": 0.4951521078253921,
+        "tn": 124,
+        "fp": 24,
+        "fn": 24,
+        "tp": 78,
+        "errors": 48,
+        "correct": 202,
+        "accuracy_wilson95": [
+          0.7546609408206536,
+          0.8520166092735785
+        ],
+        "confusion_matrix_labels": [
+          0,
+          1
+        ],
+        "confusion_matrix": [
+          [
+            124,
+            24
+          ],
+          [
+            24,
+            78
+          ]
+        ]
+      },
+      "train_seconds": 699.1020105029993,
+      "train_seconds_scope": "Wall clock of the fine-tuning loop only. Pretrained-weight download and the post-training eval/inference passes are excluded.",
+      "inference": {
+        "device": "cpu",
+        "batch_size": 1,
+        "warmup_runs": 5,
+        "timed_runs": 20,
+        "median_seconds": 0.019906563000404276,
+        "min_seconds": 0.01870114899975306,
+        "max_seconds": 0.02069329200003267,
+        "seconds": [
+          0.02069329200003267,
+          0.019957224999416212,
+          0.020286828000280366,
+          0.020040293999954883,
+          0.020651548999921943,
+          0.019841915000142762,
+          0.01999139799954719,
+          0.019902716000615328,
+          0.019505575000039244,
+          0.01973562200055312,
+          0.019910410000193224,
+          0.01933054699929926,
+          0.019813472000350885,
+          0.020029682000313187,
+          0.01912772300056531,
+          0.01870114899975306,
+          0.020224070999574906,
+          0.01998404899950401,
+          0.019188651999684225,
+          0.01951669999925798
+        ],
+        "includes_tokenization": true,
+        "note": "Timed on CPU after moving the trained model to CPU, even if training used CUDA."
+      },
+      "model_size_bytes": 438903960,
+      "model_path": "/agent/repos/DisasterWatch/models/bert_base_retrain",
+      "rss_before_load_bytes": 482828288,
+      "rss_after_load_bytes": 514854912,
+      "peak_rss_bytes": 3438002176,
+      "gpu": {
+        "cuda_available": false,
+        "device_name": null,
+        "vram": "not measured (no CUDA device; nvidia-smi is not available and torch.cuda.is_available() is false)"
+      },
+      "finished_epochs": 2
+    },
+    {
       "model": "bertweet",
       "status": "measured",
       "display_name": "BERTweet",
@@ -1607,6 +1815,546 @@
         "sequential_member_forwards": true,
         "rss_before_bytes": 384823296,
         "peak_rss_bytes": 1065848832,
+        "note": "Both members are loaded and run one after the other on CPU. Median is the full soft vote."
+      }
+    },
+    {
+      "model": "ensemble_distilbert_bert_retrain",
+      "status": "measured",
+      "display_name": "Ensemble (DistilBERT+BERT-base retrain)",
+      "family": "ensemble",
+      "probability_method": "Soft vote: distilbert_weight * P_distilbert + bert_base_retrain_weight * P_bert_base_retrain. Weights chosen by validation macro-F1 on a 0.1 grid before any test metric was computed.",
+      "hyperparameters": {
+        "members": [
+          "distilbert-base-uncased",
+          "bert-base-uncased"
+        ],
+        "member_keys": [
+          "distilbert",
+          "bert_base_retrain"
+        ],
+        "grid_step": 0.1,
+        "selection_metric": "validation macro-F1",
+        "tie_break": [
+          "validation accuracy",
+          "validation disaster F1",
+          "weight closer to 0.5"
+        ],
+        "threshold": 0.5,
+        "chosen": {
+          "distilbert_weight": 0.7,
+          "bert_base_retrain_weight": 0.3,
+          "val_f1_macro": 0.8647695881829425,
+          "val_accuracy": 0.87,
+          "val_f1_disaster": 0.8381742738589212
+        }
+      },
+      "weight_grid_validation_only": [
+        {
+          "distilbert_weight": 0.0,
+          "bert_base_retrain_weight": 1.0,
+          "val_f1_macro": 0.8553121124431583,
+          "val_accuracy": 0.86,
+          "val_f1_disaster": 0.8292682926829268
+        },
+        {
+          "distilbert_weight": 0.1,
+          "bert_base_retrain_weight": 0.9,
+          "val_f1_macro": 0.8553121124431583,
+          "val_accuracy": 0.86,
+          "val_f1_disaster": 0.8292682926829268
+        },
+        {
+          "distilbert_weight": 0.2,
+          "bert_base_retrain_weight": 0.8,
+          "val_f1_macro": 0.8585800517390054,
+          "val_accuracy": 0.8633333333333333,
+          "val_f1_disaster": 0.8326530612244898
+        },
+        {
+          "distilbert_weight": 0.3,
+          "bert_base_retrain_weight": 0.7,
+          "val_f1_macro": 0.8585800517390054,
+          "val_accuracy": 0.8633333333333333,
+          "val_f1_disaster": 0.8326530612244898
+        },
+        {
+          "distilbert_weight": 0.4,
+          "bert_base_retrain_weight": 0.6,
+          "val_f1_macro": 0.8585800517390054,
+          "val_accuracy": 0.8633333333333333,
+          "val_f1_disaster": 0.8326530612244898
+        },
+        {
+          "distilbert_weight": 0.5,
+          "bert_base_retrain_weight": 0.5,
+          "val_f1_macro": 0.8516815176774936,
+          "val_accuracy": 0.8566666666666667,
+          "val_f1_disaster": 0.8244897959183674
+        },
+        {
+          "distilbert_weight": 0.6,
+          "bert_base_retrain_weight": 0.4,
+          "val_f1_macro": 0.8549456621845644,
+          "val_accuracy": 0.86,
+          "val_f1_disaster": 0.8278688524590164
+        },
+        {
+          "distilbert_weight": 0.7,
+          "bert_base_retrain_weight": 0.3,
+          "val_f1_macro": 0.8647695881829425,
+          "val_accuracy": 0.87,
+          "val_f1_disaster": 0.8381742738589212
+        },
+        {
+          "distilbert_weight": 0.8,
+          "bert_base_retrain_weight": 0.2,
+          "val_f1_macro": 0.861489450113117,
+          "val_accuracy": 0.8666666666666667,
+          "val_f1_disaster": 0.8347107438016529
+        },
+        {
+          "distilbert_weight": 0.9,
+          "bert_base_retrain_weight": 0.1,
+          "val_f1_macro": 0.861489450113117,
+          "val_accuracy": 0.8666666666666667,
+          "val_f1_disaster": 0.8347107438016529
+        },
+        {
+          "distilbert_weight": 1.0,
+          "bert_base_retrain_weight": 0.0,
+          "val_f1_macro": 0.8643934213423892,
+          "val_accuracy": 0.87,
+          "val_f1_disaster": 0.8368200836820083
+        }
+      ],
+      "definitions": {
+        "train_loss": "log_loss of the frozen ensemble on the training split; weights were not fit to this loss",
+        "train_accuracy": "accuracy of the frozen ensemble on the training split",
+        "train_seconds": "wall clock of the validation weight search only, not member fine-tuning"
+      },
+      "train_loss": 0.24476970666302653,
+      "train_accuracy": 0.9166666666666666,
+      "train_metrics": {
+        "n": 1800,
+        "accuracy": 0.9166666666666666,
+        "precision_disaster": 0.922077922077922,
+        "recall_disaster": 0.8693877551020408,
+        "f1_disaster": 0.8949579831932774,
+        "f1_macro": 0.9129486048563071,
+        "roc_auc": 0.9597368337006164,
+        "roc_auc_error": null,
+        "log_loss": 0.24476970666302653,
+        "tn": 1011,
+        "fp": 54,
+        "fn": 96,
+        "tp": 639,
+        "errors": 150,
+        "correct": 1650,
+        "accuracy_wilson95": [
+          0.9029937203596804,
+          0.9285648821251496
+        ],
+        "confusion_matrix_labels": [
+          0,
+          1
+        ],
+        "confusion_matrix": [
+          [
+            1011,
+            54
+          ],
+          [
+            96,
+            639
+          ]
+        ]
+      },
+      "validation_metrics": {
+        "n": 300,
+        "accuracy": 0.87,
+        "precision_disaster": 0.8487394957983193,
+        "recall_disaster": 0.8278688524590164,
+        "f1_disaster": 0.8381742738589212,
+        "f1_macro": 0.8647695881829425,
+        "roc_auc": 0.9271965371154909,
+        "roc_auc_error": null,
+        "log_loss": 0.3277023764197647,
+        "tn": 160,
+        "fp": 18,
+        "fn": 21,
+        "tp": 101,
+        "errors": 39,
+        "correct": 261,
+        "accuracy_wilson95": [
+          0.8272186992368379,
+          0.9034251625648376
+        ],
+        "confusion_matrix_labels": [
+          0,
+          1
+        ],
+        "confusion_matrix": [
+          [
+            160,
+            18
+          ],
+          [
+            21,
+            101
+          ]
+        ]
+      },
+      "test_metrics": {
+        "n": 250,
+        "accuracy": 0.808,
+        "precision_disaster": 0.77,
+        "recall_disaster": 0.7549019607843137,
+        "f1_disaster": 0.7623762376237624,
+        "f1_macro": 0.8006512060602033,
+        "roc_auc": 0.8653948065712771,
+        "roc_auc_error": null,
+        "log_loss": 0.4757833792605089,
+        "tn": 125,
+        "fp": 23,
+        "fn": 25,
+        "tp": 77,
+        "errors": 48,
+        "correct": 202,
+        "accuracy_wilson95": [
+          0.7546609408206536,
+          0.8520166092735785
+        ],
+        "confusion_matrix_labels": [
+          0,
+          1
+        ],
+        "confusion_matrix": [
+          [
+            125,
+            23
+          ],
+          [
+            25,
+            77
+          ]
+        ]
+      },
+      "train_seconds": 0.03633706100026757,
+      "model_size_bytes": 707681720,
+      "model_size_note": "Sum of the two member directories. The ensemble adds only a weight JSON; member bytes are not a third copy of the weights.",
+      "weight_file_bytes": 169,
+      "peak_rss_bytes": 1040510976,
+      "rss_before_fit_bytes": 384606208,
+      "gpu_vram": "not measured (weight search is NumPy on CPU)",
+      "inference": {
+        "device": "cpu",
+        "batch_size": 1,
+        "warmup_runs": 5,
+        "timed_runs": 20,
+        "median_seconds": 0.030737260000023525,
+        "min_seconds": 0.029749786000138556,
+        "max_seconds": 0.035643895999783126,
+        "seconds": [
+          0.03074286400078563,
+          0.03121858400027122,
+          0.03181506600049033,
+          0.03073165599926142,
+          0.030808333999630122,
+          0.032164924000426254,
+          0.030803935000221827,
+          0.03174007300003723,
+          0.029930285000773438,
+          0.030385371000193118,
+          0.03013170199938031,
+          0.032160916999600886,
+          0.03028631500001211,
+          0.029749786000138556,
+          0.03162093799983268,
+          0.035643895999783126,
+          0.030390670000087994,
+          0.0304689149998012,
+          0.03007506199992349,
+          0.030435978000241448
+        ],
+        "includes_tokenization": true,
+        "sequential_member_forwards": true,
+        "members": [
+          "distilbert",
+          "bert_base_retrain"
+        ],
+        "rss_before_bytes": 384630784,
+        "peak_rss_bytes": 1040510976,
+        "note": "Both members are loaded and run one after the other on CPU. Median is the full soft vote."
+      }
+    },
+    {
+      "model": "ensemble_bert_retrain_bertweet",
+      "status": "measured",
+      "display_name": "Ensemble (BERT-base retrain+BERTweet)",
+      "family": "ensemble",
+      "probability_method": "Soft vote: bert_base_retrain_weight * P_bert_base_retrain + bertweet_weight * P_bertweet. Weights chosen by validation macro-F1 on a 0.1 grid before any test metric was computed.",
+      "hyperparameters": {
+        "members": [
+          "bert-base-uncased",
+          "vinai/bertweet-base"
+        ],
+        "member_keys": [
+          "bert_base_retrain",
+          "bertweet"
+        ],
+        "grid_step": 0.1,
+        "selection_metric": "validation macro-F1",
+        "tie_break": [
+          "validation accuracy",
+          "validation disaster F1",
+          "weight closer to 0.5"
+        ],
+        "threshold": 0.5,
+        "chosen": {
+          "bert_base_retrain_weight": 0.6,
+          "bertweet_weight": 0.4,
+          "val_f1_macro": 0.8713476048632923,
+          "val_accuracy": 0.8766666666666667,
+          "val_f1_disaster": 0.8451882845188284
+        }
+      },
+      "weight_grid_validation_only": [
+        {
+          "bert_base_retrain_weight": 0.0,
+          "bertweet_weight": 1.0,
+          "val_f1_macro": 0.8709767409422184,
+          "val_accuracy": 0.8766666666666667,
+          "val_f1_disaster": 0.8438818565400844
+        },
+        {
+          "bert_base_retrain_weight": 0.1,
+          "bertweet_weight": 0.9,
+          "val_f1_macro": 0.8676818793815869,
+          "val_accuracy": 0.8733333333333333,
+          "val_f1_disaster": 0.8403361344537815
+        },
+        {
+          "bert_base_retrain_weight": 0.2,
+          "bertweet_weight": 0.8,
+          "val_f1_macro": 0.8676818793815869,
+          "val_accuracy": 0.8733333333333333,
+          "val_f1_disaster": 0.8403361344537815
+        },
+        {
+          "bert_base_retrain_weight": 0.3,
+          "bertweet_weight": 0.7,
+          "val_f1_macro": 0.8709767409422184,
+          "val_accuracy": 0.8766666666666667,
+          "val_f1_disaster": 0.8438818565400844
+        },
+        {
+          "bert_base_retrain_weight": 0.4,
+          "bertweet_weight": 0.6,
+          "val_f1_macro": 0.8676818793815869,
+          "val_accuracy": 0.8733333333333333,
+          "val_f1_disaster": 0.8403361344537815
+        },
+        {
+          "bert_base_retrain_weight": 0.5,
+          "bertweet_weight": 0.5,
+          "val_f1_macro": 0.861489450113117,
+          "val_accuracy": 0.8666666666666667,
+          "val_f1_disaster": 0.8347107438016529
+        },
+        {
+          "bert_base_retrain_weight": 0.6,
+          "bertweet_weight": 0.4,
+          "val_f1_macro": 0.8713476048632923,
+          "val_accuracy": 0.8766666666666667,
+          "val_f1_disaster": 0.8451882845188284
+        },
+        {
+          "bert_base_retrain_weight": 0.7,
+          "bertweet_weight": 0.3,
+          "val_f1_macro": 0.8651312376802573,
+          "val_accuracy": 0.87,
+          "val_f1_disaster": 0.8395061728395061
+        },
+        {
+          "bert_base_retrain_weight": 0.8,
+          "bertweet_weight": 0.2,
+          "val_f1_macro": 0.8585800517390054,
+          "val_accuracy": 0.8633333333333333,
+          "val_f1_disaster": 0.8326530612244898
+        },
+        {
+          "bert_base_retrain_weight": 0.9,
+          "bertweet_weight": 0.1,
+          "val_f1_macro": 0.8553121124431583,
+          "val_accuracy": 0.86,
+          "val_f1_disaster": 0.8292682926829268
+        },
+        {
+          "bert_base_retrain_weight": 1.0,
+          "bertweet_weight": 0.0,
+          "val_f1_macro": 0.8553121124431583,
+          "val_accuracy": 0.86,
+          "val_f1_disaster": 0.8292682926829268
+        }
+      ],
+      "definitions": {
+        "train_loss": "log_loss of the frozen ensemble on the training split; weights were not fit to this loss",
+        "train_accuracy": "accuracy of the frozen ensemble on the training split",
+        "train_seconds": "wall clock of the validation weight search only, not member fine-tuning"
+      },
+      "train_loss": 0.2408593696328051,
+      "train_accuracy": 0.9105555555555556,
+      "train_metrics": {
+        "n": 1800,
+        "accuracy": 0.9105555555555556,
+        "precision_disaster": 0.9135446685878963,
+        "recall_disaster": 0.8625850340136054,
+        "f1_disaster": 0.887333799860042,
+        "f1_macro": 0.9065872131497354,
+        "roc_auc": 0.9623084538979912,
+        "roc_auc_error": null,
+        "log_loss": 0.2408593696328051,
+        "tn": 1005,
+        "fp": 60,
+        "fn": 101,
+        "tp": 634,
+        "errors": 161,
+        "correct": 1639,
+        "accuracy_wilson95": [
+          0.8964821823798064,
+          0.9228802272685797
+        ],
+        "confusion_matrix_labels": [
+          0,
+          1
+        ],
+        "confusion_matrix": [
+          [
+            1005,
+            60
+          ],
+          [
+            101,
+            634
+          ]
+        ]
+      },
+      "validation_metrics": {
+        "n": 300,
+        "accuracy": 0.8766666666666667,
+        "precision_disaster": 0.8632478632478633,
+        "recall_disaster": 0.8278688524590164,
+        "f1_disaster": 0.8451882845188284,
+        "f1_macro": 0.8713476048632923,
+        "roc_auc": 0.933919690550746,
+        "roc_auc_error": null,
+        "log_loss": 0.3208124123693041,
+        "tn": 162,
+        "fp": 16,
+        "fn": 21,
+        "tp": 101,
+        "errors": 37,
+        "correct": 263,
+        "accuracy_wilson95": [
+          0.8346254157811881,
+          0.9091832002871845
+        ],
+        "confusion_matrix_labels": [
+          0,
+          1
+        ],
+        "confusion_matrix": [
+          [
+            162,
+            16
+          ],
+          [
+            21,
+            101
+          ]
+        ]
+      },
+      "test_metrics": {
+        "n": 250,
+        "accuracy": 0.812,
+        "precision_disaster": 0.7777777777777778,
+        "recall_disaster": 0.7549019607843137,
+        "f1_disaster": 0.7661691542288557,
+        "f1_macro": 0.8044892593886753,
+        "roc_auc": 0.8685744568097509,
+        "roc_auc_error": null,
+        "log_loss": 0.48860113654330634,
+        "tn": 126,
+        "fp": 22,
+        "fn": 25,
+        "tp": 77,
+        "errors": 47,
+        "correct": 203,
+        "accuracy_wilson95": [
+          0.7589815771806265,
+          0.8555749021356085
+        ],
+        "confusion_matrix_labels": [
+          0,
+          1
+        ],
+        "confusion_matrix": [
+          [
+            126,
+            22
+          ],
+          [
+            25,
+            77
+          ]
+        ]
+      },
+      "train_seconds": 0.03418919300020207,
+      "model_size_bytes": 980458814,
+      "model_size_note": "Sum of the two member directories. The ensemble adds only a weight JSON; member bytes are not a third copy of the weights.",
+      "weight_file_bytes": 181,
+      "peak_rss_bytes": 1236946944,
+      "rss_before_fit_bytes": 384487424,
+      "gpu_vram": "not measured (weight search is NumPy on CPU)",
+      "inference": {
+        "device": "cpu",
+        "batch_size": 1,
+        "warmup_runs": 5,
+        "timed_runs": 20,
+        "median_seconds": 0.04621844850043999,
+        "min_seconds": 0.043037346999881265,
+        "max_seconds": 0.054968072000519896,
+        "seconds": [
+          0.054968072000519896,
+          0.04471600699980627,
+          0.04445492600007128,
+          0.043673864000083995,
+          0.05035892999967473,
+          0.04527820399925986,
+          0.04733853000016097,
+          0.043037346999881265,
+          0.04871123599968996,
+          0.04679122400011693,
+          0.04324095300034969,
+          0.05146907400012424,
+          0.04487889400024869,
+          0.04953879099957703,
+          0.045645673000763054,
+          0.04332571099985216,
+          0.05106715399961104,
+          0.044857902000330796,
+          0.0470591509993028,
+          0.04687263300002087
+        ],
+        "includes_tokenization": true,
+        "sequential_member_forwards": true,
+        "members": [
+          "bert_base_retrain",
+          "bertweet"
+        ],
+        "rss_before_bytes": 384507904,
+        "peak_rss_bytes": 1236946944,
         "note": "Both members are loaded and run one after the other on CPU. Median is the full soft vote."
       }
     }
@@ -3123,5 +3871,5 @@
       }
     ]
   },
-  "recommendation": "Use fine-tuned DistilBERT as the classifier. On the shared 250-tweet test split it has the highest measured accuracy (0.812) and disaster F1 (0.766): 47 errors, against 48 for BERT-base, 52 for BERTweet, 52 for the DistilBERT+BERTweet soft vote, 61 for the calibrated linear SVM, 63 for logistic regression, and 68 for Naive Bayes. The DistilBERT weights were retrained on the same seed-42 split because the saved transformer files are gitignored. Classification metrics matched the earlier measured DistilBERT run. This retrain's fine-tuning loop took 356 s in fp32, the saved model is 256 MB, CPU inference was 7.06 ms per tweet, and peak process RSS was 2,188 MB. BERT-base was within one test error of DistilBERT but took 745 s, 419 MB on disk, and 19.3 ms per tweet. The 95% Wilson intervals for accuracy overlap (DistilBERT about 0.76–0.86, BERTweet and the ensemble about 0.74–0.84, SVM about 0.70–0.81, logistic regression about 0.69–0.80), so this test set does not separate them cleanly. The recommendation follows the measured point estimates plus the cost gap, not a claim of a significant difference.\n\nLogistic regression stays in the project as the explanation baseline, not as the final classifier. Its coefficients and SHAP values are immediate and show the real linear cues (disaster content words mixed with pronouns and function words). The linear SVM had a training accuracy of 0.993 against a test accuracy of 0.756, so it is a weak choice for a demo even though its test F1 is the best of the three TF-IDF models. Naive Bayes' disaster recall was 0.44 (57 false negatives).\n\n`vinai/bertweet-base` was fine-tuned with the same settings as DistilBERT: 2 epochs, max length 128, batch 8, learning rate 2e-5, seed 42, fp32 on CPU. The fine-tuning loop took 721 s. The saved model is 516 MB, CPU inference was 15.70 ms per tweet, and peak process RSS was 3,967 MB. Held-out test accuracy is 0.792 and disaster F1 is 0.740 (52 errors, Wilson interval about 0.74–0.84). Validation macro-F1 was 0.871, above DistilBERT's 0.864.\n\nThe soft-vote weight was chosen on validation macro-F1 with a step of 0.1, then frozen. The grid's best weight is 0.0 on DistilBERT and 1.0 on BERTweet (validation macro-F1 0.871). The frozen ensemble therefore copies BERTweet on every split. It does not beat both members on validation macro-F1, validation accuracy, test accuracy, test macro-F1, or test disaster F1: it ties BERTweet and is behind DistilBERT on the held-out test (accuracy 0.792 vs 0.812, disaster F1 0.740 vs 0.766). Weight search took 0.03 s. CPU inference of the sequential soft vote was 27.72 ms per tweet. Disk size is the sum of the two member directories, 773 MB. Peak RSS of the ensemble process, measured while both members were loaded for that timed vote, was 1,016 MB.\n\nA free T4 was not used here, so T4 minutes are not measured. The same 2-epoch, length-128, batch-8 loop is in the notebook and turns on fp16 when CUDA is present. CPU inference for DistilBERT, BERTweet, and the ensemble ran offline with no API. The Streamlit file loads the three classical pipelines and was exercised with Streamlit's AppTest, not in a browser; it does not load DistilBERT yet. Adding that load is a small local change once `models/distilbert/` exists, and the measured 7.06 ms forward pass is in range for an on-demand button on a 16 GB laptop."
+  "recommendation": "Use fine-tuned DistilBERT as the classifier. On the shared 250-tweet test split its accuracy is 0.812 and its disaster F1 is 0.766 (47 errors). The BERT-base retrain + BERTweet soft vote ties those two point estimates and does not reduce the error count. BERT-base and the separate BERT-base retrain each have 48 errors, the DistilBERT + BERT-base retrain soft vote has 48, BERTweet and the DistilBERT+BERTweet soft vote have 52, the calibrated linear SVM has 61, logistic regression has 63, and Naive Bayes has 68. The DistilBERT weights were retrained on the same seed-42 split because the saved transformer files are gitignored. Classification metrics matched the earlier measured DistilBERT run. This retrain's fine-tuning loop took 356 s in fp32, the saved model is 256 MB, CPU inference was 7.06 ms per tweet, and peak process RSS was 2,188 MB. BERT-base was within one test error of DistilBERT but took 745 s, 419 MB on disk, and 19.3 ms per tweet. The 95% Wilson intervals for accuracy overlap (DistilBERT about 0.76–0.86, BERTweet and the ensemble about 0.74–0.84, SVM about 0.70–0.81, logistic regression about 0.69–0.80), so this test set does not separate them cleanly. The recommendation follows the measured point estimates plus the cost gap, not a claim of a significant difference.\n\nLogistic regression stays in the project as the explanation baseline, not as the final classifier. Its coefficients and SHAP values are immediate and show the real linear cues (disaster content words mixed with pronouns and function words). The linear SVM had a training accuracy of 0.993 against a test accuracy of 0.756, so it is a weak choice for a demo even though its test F1 is the best of the three TF-IDF models. Naive Bayes' disaster recall was 0.44 (57 false negatives).\n\n`vinai/bertweet-base` was fine-tuned with the same settings as DistilBERT: 2 epochs, max length 128, batch 8, learning rate 2e-5, seed 42, fp32 on CPU. The fine-tuning loop took 721 s. The saved model is 516 MB, CPU inference was 15.70 ms per tweet, and peak process RSS was 3,967 MB. Held-out test accuracy is 0.792 and disaster F1 is 0.740 (52 errors, Wilson interval about 0.74–0.84). Validation macro-F1 was 0.871, above DistilBERT's 0.864.\n\nThe soft-vote weight was chosen on validation macro-F1 with a step of 0.1, then frozen. The grid's best weight is 0.0 on DistilBERT and 1.0 on BERTweet (validation macro-F1 0.871). The frozen ensemble therefore copies BERTweet on every split. It does not beat both members on validation macro-F1, validation accuracy, test accuracy, test macro-F1, or test disaster F1: it ties BERTweet and is behind DistilBERT on the held-out test (accuracy 0.792 vs 0.812, disaster F1 0.740 vs 0.766). Weight search took 0.03 s. CPU inference of the sequential soft vote was 27.72 ms per tweet. Disk size is the sum of the two member directories, 773 MB. Peak RSS of the ensemble process, measured while both members were loaded for that timed vote, was 1,016 MB.\n\nBERT-base was fine-tuned again on this CPU with the same hyperparameters and stored as its own row, BERT-base retrain. The recorded BERT-base row is unchanged (accuracy 0.808, disaster F1 0.7647, 48 errors, 745 s, 19.29 ms, 418.57 MB). This completion reproduced those classification metrics, including the confusion matrix, log loss, and epoch losses. Its fine-tuning loop took 699.10 s, CPU inference was 19.91 ms per tweet, disk size is 418.57 MB, and peak process RSS was 3,278.73 MB. An earlier fine-tune on this machine scored accuracy 0.816 and disaster F1 0.7767. Those weights are not this row and are not an ensemble member.\n\nTwo more soft votes were fit on validation macro-F1 only (0.1 grid), then the held-out test was scored once. DistilBERT + BERT-base retrain froze at DistilBERT 0.7 and BERT-base retrain 0.3 (validation macro-F1 0.8648, validation accuracy 0.8700). It beats both members on validation macro-F1. It does not beat both on validation accuracy: it ties DistilBERT at 0.8700. On the held-out test it does not beat both members. Test accuracy is 0.808, disaster F1 is 0.7624, macro F1 is 0.8007, ROC-AUC is 0.8654, with 23 false positives and 25 false negatives. The Wilson 95% interval for accuracy is 0.7547–0.8520. Weight search took 0.04 s. CPU inference was 30.74 ms per tweet. Disk size is the sum of the member directories, 674.90 MB.\n\nBERT-base retrain + BERTweet froze at BERT-base retrain 0.6 and BERTweet 0.4 (validation macro-F1 0.8713, validation accuracy 0.8767). It beats both members on validation macro-F1. It does not beat both on validation accuracy: it ties BERTweet at 0.8767. On the held-out test it does beat both members: accuracy 0.812, disaster F1 0.7662, macro F1 0.8045, ROC-AUC 0.8686, 22 false positives and 25 false negatives. The Wilson 95% interval for accuracy is 0.7590–0.8556. Those accuracy and disaster-F1 point estimates tie DistilBERT, so the ensemble does not improve on the recommended classifier. Weight search took 0.03 s. CPU inference was 46.22 ms per tweet. Disk size is 935.04 MB.\n\nA free T4 was not used here, so T4 minutes are not measured. The same 2-epoch, length-128, batch-8 loop is in the notebook and turns on fp16 when CUDA is present. CPU inference for DistilBERT, BERTweet, and the ensemble ran offline with no API. The Streamlit file loads the three classical pipelines and was exercised with Streamlit's AppTest, not in a browser; it does not load DistilBERT yet. Adding that load is a small local change once `models/distilbert/` exists, and the measured 7.06 ms forward pass is in range for an on-demand button on a 16 GB laptop."
 }

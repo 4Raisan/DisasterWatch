@@ -7,8 +7,11 @@ data/hf_cache/
 # Fine-tuned transformer folders are hundreds of MB. Classical joblib pipelines are small and kept.
 models/distilbert/
 models/bert_base/
+models/bert_base_retrain/
 models/bertweet/
 models/ensemble/
+models/ensemble_distilbert_bert_retrain/
+models/ensemble_bert_retrain_bertweet/
 models/**/*.safetensors
 models/**/*.bin
 models/**/*.h5

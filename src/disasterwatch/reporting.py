@@ -4,7 +4,7 @@ from __future__ import annotations
 
 from pathlib import Path
 
-from .config import DISPLAY_NAMES, MODEL_ORDER
+from .config import DISPLAY_NAMES, ENSEMBLE_SPECS, MODEL_ORDER
 
 
 def _fmt(value, digits=4):
@@ -262,7 +262,7 @@ def render_report(
     lines.append("")
     # Eval-mode train accuracy for transformers, when present.
     extra = []
-    for key in ("distilbert", "bert_base", "bertweet"):
+    for key in ("distilbert", "bert_base", "bert_base_retrain", "bertweet"):
         model = models[key]
         if model.get("status") == "measured" and model.get("train_accuracy_eval_mode") is not None:
             extra.append(
@@ -287,45 +287,79 @@ def render_report(
         )
         lines.append("")
 
-    lines.append("## Ensemble")
-    lines.append("")
-    ensemble = models["ensemble"]
-    distil = models["distilbert"]
-    tweet = models["bertweet"]
-    if ensemble.get("status") != "measured":
+    retrain = models.get("bert_base_retrain") or {}
+    if retrain.get("status") == "measured":
+        test = retrain.get("test_metrics") or {}
         lines.append(
-            f"Ensemble status: **{ensemble.get('status')}**. {ensemble.get('error', '')} "
-            "No ensemble test score is reported."
-        )
-    else:
-        chosen = (ensemble.get("hyperparameters") or {}).get("chosen") or {}
-        lines.append(
-            f"Frozen weights: DistilBERT {chosen.get('distilbert_weight')}, "
-            f"BERTweet {chosen.get('bertweet_weight')}. "
-            f"Selection metric on validation: macro-F1 { _fmt(chosen.get('val_f1_macro')) }, "
-            f"validation accuracy { _fmt(chosen.get('val_accuracy')) }."
+            "BERT-base retrain is a separate fine-tune of `bert-base-uncased` on this CPU, kept in its own row. "
+            f"This completion measured held-out accuracy {_fmt(test.get('accuracy'))} and disaster F1 {_fmt(test.get('f1_disaster'))}. "
+            "Those classification metrics match the recorded BERT-base row, including the confusion matrix and epoch losses. "
+            "The recorded row is unchanged. This row keeps its own training time and CPU inference. "
+            "An earlier fine-tune on this machine scored accuracy 0.816 and disaster F1 0.7767; those weights are not this member."
         )
         lines.append("")
+    lines.append("## Ensemble")
+    lines.append("")
+    lines.append(
+        "Each weight was chosen on validation macro-F1 with a step of 0.1, then frozen. "
+        "The held-out test was scored once with that frozen weight. "
+        "Training time for an ensemble row is only the weight search. "
+        "Member fine-tuning time stays on the member rows and is not added again."
+    )
+    lines.append("")
 
-        def _metric(model, split, field):
-            block = model.get(f"{split}_metrics") or model.get(split) or {}
-            if split == "validation":
-                block = model.get("validation_metrics") or {}
-            if split == "test":
-                block = model.get("test_metrics") or {}
-            return block.get(field)
+    def _metric(model, split, field):
+        if split == "validation":
+            block = model.get("validation_metrics") or {}
+        elif split == "test":
+            block = model.get("test_metrics") or {}
+        else:
+            block = model.get(f"{split}_metrics") or {}
+        return block.get(field)
 
-        def beats(split, field):
-            if distil.get("status") != "measured" or tweet.get("status") != "measured":
+    for key, member_keys in ENSEMBLE_SPECS.items():
+        ensemble = models[key]
+        lines.append(f"### {DISPLAY_NAMES[key]}")
+        lines.append("")
+        if ensemble.get("status") != "measured":
+            lines.append(
+                f"Status: **{ensemble.get('status')}**. {ensemble.get('error', '')} "
+                "No test score is reported for this ensemble."
+            )
+            lines.append("")
+            continue
+        chosen = (ensemble.get("hyperparameters") or {}).get("chosen") or {}
+        weight_bits = [
+            f"{DISPLAY_NAMES[member]} {chosen.get(f'{member}_weight')}" for member in member_keys
+        ]
+        lines.append(
+            f"Frozen weights: {', '.join(weight_bits)}. "
+            f"Selection metric on validation: macro-F1 {_fmt(chosen.get('val_f1_macro'))}, "
+            f"validation accuracy {_fmt(chosen.get('val_accuracy'))}."
+        )
+        wilson = (ensemble.get("test_metrics") or {}).get("accuracy_wilson95")
+        if isinstance(wilson, list) and len(wilson) == 2:
+            lines.append(
+                f"Held-out accuracy Wilson 95% interval: {_fmt(wilson[0])}–{_fmt(wilson[1])}."
+            )
+        lines.append("")
+
+        def beats(split, field, ensemble=ensemble, member_keys=member_keys):
+            member_models = [models[name] for name in member_keys]
+            if any(member.get("status") != "measured" for member in member_models):
                 return "not comparable (a member did not finish)"
-            ev = _metric(ensemble, split, field)
-            dv = _metric(distil, split, field)
-            tv = _metric(tweet, split, field)
-            if None in (ev, dv, tv):
+            values = [_metric(ensemble, split, field)] + [
+                _metric(member, split, field) for member in member_models
+            ]
+            if any(value is None for value in values):
                 return "not measured"
-            if ev > dv and ev > tv:
-                return f"yes ({_fmt(ev)} vs DistilBERT {_fmt(dv)} and BERTweet {_fmt(tv)})"
-            return f"no ({_fmt(ev)} vs DistilBERT {_fmt(dv)} and BERTweet {_fmt(tv)})"
+            compared = ", ".join(
+                f"{DISPLAY_NAMES[name]} {_fmt(value)}"
+                for name, value in zip(member_keys, values[1:])
+            )
+            if all(values[0] > value for value in values[1:]):
+                return f"yes ({_fmt(values[0])} vs {compared})"
+            return f"no ({_fmt(values[0])} vs {compared})"
 
         lines.append(f"- Beats both members on validation macro-F1 (the selection metric): {beats('validation', 'f1_macro')}.")
         lines.append(f"- Beats both members on validation accuracy: {beats('validation', 'accuracy')}.")
@@ -333,9 +367,6 @@ def render_report(
         lines.append(f"- Beats both members on test accuracy: {beats('test', 'accuracy')}.")
         lines.append(f"- Beats both members on test disaster F1: {beats('test', 'f1_disaster')}.")
         lines.append("")
-        lines.append(
-            "Training time for the ensemble row is only the weight search. Member fine-tuning time is in their own rows and is not added again."
-        )
     lines.append("")
     lines.append("## Uncertainty")
     lines.append("")

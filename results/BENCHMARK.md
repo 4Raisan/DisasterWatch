@@ -49,7 +49,7 @@ Hyperparameters (identical across the transformer runs that were launched):
 - `logistic_regression`: `{'alpha': 1.0, 'solver': 'lbfgs', 'max_iter': 1000, 'random_state': 42}`
 - `linear_svc`: `{'C': 1.0, 'dual': 'auto', 'max_iter': 5000, 'random_state': 42}`
 - `svm_calibration`: `{'method': 'sigmoid', 'cv': 3, 'ensemble': False}`
-- `transformer_models`: `{'distilbert': 'distilbert-base-uncased', 'bert_base': 'bert-base-uncased', 'bertweet': 'vinai/bertweet-base'}`
+- `transformer_models`: `{'distilbert': 'distilbert-base-uncased', 'bert_base': 'bert-base-uncased', 'bert_base_retrain': 'bert-base-uncased', 'bertweet': 'vinai/bertweet-base'}`
 - `epochs`: `2`
 - `max_length`: `128`
 - `batch_size`: `8`
@@ -80,8 +80,11 @@ Metric definitions used in the tables:
 | Linear SVM | measured | 0.9928 | 0.1681 | 0.7767 | 0.7560 | 0.7303 | 0.6373 | 0.6806 | 0.7416 | 0.7840 |
 | DistilBERT | measured | 0.8794 | 0.3292 | 0.8700 | 0.8120 | 0.7778 | 0.7549 | 0.7662 | 0.8045 | 0.8584 |
 | BERT-base | measured | 0.8794 | 0.3380 | 0.8600 | 0.8080 | 0.7647 | 0.7647 | 0.7647 | 0.8013 | 0.8623 |
+| BERT-base retrain | measured | 0.8794 | 0.3380 | 0.8600 | 0.8080 | 0.7647 | 0.7647 | 0.7647 | 0.8013 | 0.8623 |
 | BERTweet | measured | 0.8717 | 0.3610 | 0.8767 | 0.7920 | 0.7551 | 0.7255 | 0.7400 | 0.7833 | 0.8355 |
 | Ensemble (DistilBERT+BERTweet) | measured | 0.8978 | 0.2931 | 0.8767 | 0.7920 | 0.7551 | 0.7255 | 0.7400 | 0.7833 | 0.8355 |
+| Ensemble (DistilBERT+BERT-base retrain) | measured | 0.9167 | 0.2448 | 0.8700 | 0.8080 | 0.7700 | 0.7549 | 0.7624 | 0.8007 | 0.8654 |
+| Ensemble (BERT-base retrain+BERTweet) | measured | 0.9106 | 0.2409 | 0.8767 | 0.8120 | 0.7778 | 0.7549 | 0.7662 | 0.8045 | 0.8686 |
 
 | Model | Status | Train seconds | CPU infer median | Disk size | Peak RSS | FP | FN | Errors | Test n |
 | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- |
@@ -90,8 +93,11 @@ Metric definitions used in the tables:
 | Linear SVM | measured | 0.10 | 1.12 ms | 0.20 MB | 383.23 MB | 24 | 37 | 61 | 250 |
 | DistilBERT | measured | 355.53 | 7.06 ms | 256.33 MB | 2187.63 MB | 22 | 25 | 47 | 250 |
 | BERT-base | measured | 744.95 | 19.29 ms | 418.57 MB | 3436.61 MB | 24 | 24 | 48 | 250 |
+| BERT-base retrain | measured | 699.10 | 19.91 ms | 418.57 MB | 3278.73 MB | 24 | 24 | 48 | 250 |
 | BERTweet | measured | 720.66 | 15.70 ms | 516.47 MB | 3966.98 MB | 24 | 28 | 52 | 250 |
 | Ensemble (DistilBERT+BERTweet) | measured | 0.03 | 27.72 ms | 772.79 MB | 1016.47 MB | 24 | 28 | 52 | 250 |
+| Ensemble (DistilBERT+BERT-base retrain) | measured | 0.04 | 30.74 ms | 674.90 MB | 992.31 MB | 23 | 25 | 48 | 250 |
+| Ensemble (BERT-base retrain+BERTweet) | measured | 0.03 | 46.22 ms | 935.04 MB | 1179.64 MB | 22 | 25 | 47 | 250 |
 
 Confusion matrices are `[[TN, FP], [FN, TP]]` with labels `[0, 1]`.
 
@@ -102,8 +108,11 @@ Confusion matrices are `[[TN, FP], [FN, TP]]` with labels `[0, 1]`.
 | Linear SVM | [[124, 24], [37, 65]] | 24 | 37 |
 | DistilBERT | [[126, 22], [25, 77]] | 22 | 25 |
 | BERT-base | [[124, 24], [24, 78]] | 24 | 24 |
+| BERT-base retrain | [[124, 24], [24, 78]] | 24 | 24 |
 | BERTweet | [[124, 24], [28, 74]] | 24 | 28 |
 | Ensemble (DistilBERT+BERTweet) | [[124, 24], [28, 74]] | 24 | 28 |
+| Ensemble (DistilBERT+BERT-base retrain) | [[125, 23], [25, 77]] | 23 | 25 |
+| Ensemble (BERT-base retrain+BERTweet) | [[126, 22], [25, 77]] | 22 | 25 |
 
 Transformer training detail (dropout-on last epoch vs a full eval-mode pass on the training split):
 
@@ -111,19 +120,48 @@ Transformer training detail (dropout-on last epoch vs a full eval-mode pass on t
 | --- | --- | --- | --- | --- | --- | --- |
 | DistilBERT | 0.8794 | 0.9139 | 0.3292 | fp32 | 8 | cpu |
 | BERT-base | 0.8794 | 0.9139 | 0.3380 | fp32 | 8 | cpu |
+| BERT-base retrain | 0.8794 | 0.9139 | 0.3380 | fp32 | 8 | cpu |
 | BERTweet | 0.8717 | 0.8978 | 0.3610 | fp32 | 8 | cpu |
+
+BERT-base retrain is a separate fine-tune of `bert-base-uncased` on this CPU, kept in its own row. This completion measured held-out accuracy 0.8080 and disaster F1 0.7647. Those classification metrics match the recorded BERT-base row, including the confusion matrix and epoch losses. The recorded row is unchanged. This row keeps its own training time and CPU inference. An earlier fine-tune on this machine scored accuracy 0.816 and disaster F1 0.7767; those weights are not this member.
 
 ## Ensemble
 
+Each weight was chosen on validation macro-F1 with a step of 0.1, then frozen. The held-out test was scored once with that frozen weight. Training time for an ensemble row is only the weight search. Member fine-tuning time stays on the member rows and is not added again.
+
+### Ensemble (DistilBERT+BERTweet)
+
 Frozen weights: DistilBERT 0.0, BERTweet 1.0. Selection metric on validation: macro-F1 0.8710, validation accuracy 0.8767.
+Held-out accuracy Wilson 95% interval: 0.7375–0.8377.
 
-- Beats both members on validation macro-F1 (the selection metric): no (0.8710 vs DistilBERT 0.8644 and BERTweet 0.8710).
-- Beats both members on validation accuracy: no (0.8767 vs DistilBERT 0.8700 and BERTweet 0.8767).
-- Beats both members on test macro-F1: no (0.7833 vs DistilBERT 0.8045 and BERTweet 0.7833).
-- Beats both members on test accuracy: no (0.7920 vs DistilBERT 0.8120 and BERTweet 0.7920).
-- Beats both members on test disaster F1: no (0.7400 vs DistilBERT 0.7662 and BERTweet 0.7400).
+- Beats both members on validation macro-F1 (the selection metric): no (0.8710 vs DistilBERT 0.8644, BERTweet 0.8710).
+- Beats both members on validation accuracy: no (0.8767 vs DistilBERT 0.8700, BERTweet 0.8767).
+- Beats both members on test macro-F1: no (0.7833 vs DistilBERT 0.8045, BERTweet 0.7833).
+- Beats both members on test accuracy: no (0.7920 vs DistilBERT 0.8120, BERTweet 0.7920).
+- Beats both members on test disaster F1: no (0.7400 vs DistilBERT 0.7662, BERTweet 0.7400).
 
-Training time for the ensemble row is only the weight search. Member fine-tuning time is in their own rows and is not added again.
+### Ensemble (DistilBERT+BERT-base retrain)
+
+Frozen weights: DistilBERT 0.7, BERT-base retrain 0.3. Selection metric on validation: macro-F1 0.8648, validation accuracy 0.8700.
+Held-out accuracy Wilson 95% interval: 0.7547–0.8520.
+
+- Beats both members on validation macro-F1 (the selection metric): yes (0.8648 vs DistilBERT 0.8644, BERT-base retrain 0.8553).
+- Beats both members on validation accuracy: no (0.8700 vs DistilBERT 0.8700, BERT-base retrain 0.8600).
+- Beats both members on test macro-F1: no (0.8007 vs DistilBERT 0.8045, BERT-base retrain 0.8013).
+- Beats both members on test accuracy: no (0.8080 vs DistilBERT 0.8120, BERT-base retrain 0.8080).
+- Beats both members on test disaster F1: no (0.7624 vs DistilBERT 0.7662, BERT-base retrain 0.7647).
+
+### Ensemble (BERT-base retrain+BERTweet)
+
+Frozen weights: BERT-base retrain 0.6, BERTweet 0.4. Selection metric on validation: macro-F1 0.8713, validation accuracy 0.8767.
+Held-out accuracy Wilson 95% interval: 0.7590–0.8556.
+
+- Beats both members on validation macro-F1 (the selection metric): yes (0.8713 vs BERT-base retrain 0.8553, BERTweet 0.8710).
+- Beats both members on validation accuracy: no (0.8767 vs BERT-base retrain 0.8600, BERTweet 0.8767).
+- Beats both members on test macro-F1: yes (0.8045 vs BERT-base retrain 0.8013, BERTweet 0.7833).
+- Beats both members on test accuracy: yes (0.8120 vs BERT-base retrain 0.8080, BERTweet 0.7920).
+- Beats both members on test disaster F1: yes (0.7662 vs BERT-base retrain 0.7647, BERTweet 0.7400).
+
 
 ## Uncertainty
 
@@ -136,11 +174,17 @@ Intervals are 95% Wilson score intervals for accuracy on the held-out test split
 | Linear SVM | 250 | 61 | [0.699, 0.805] |
 | DistilBERT | 250 | 47 | [0.759, 0.856] |
 | BERT-base | 250 | 48 | [0.755, 0.852] |
+| BERT-base retrain | 250 | 48 | [0.755, 0.852] |
 | BERTweet | 250 | 52 | [0.737, 0.838] |
 | Ensemble (DistilBERT+BERTweet) | 250 | 52 | [0.737, 0.838] |
+| Ensemble (DistilBERT+BERT-base retrain) | 250 | 48 | [0.755, 0.852] |
+| Ensemble (BERT-base retrain+BERTweet) | 250 | 47 | [0.759, 0.856] |
 
 Fewest test errors among measured models: DistilBERT with 47 errors out of 250.
+- Ensemble (BERT-base retrain+BERTweet) has 0 more test errors than DistilBERT.
 - BERT-base has 1 more test errors than DistilBERT.
+- BERT-base retrain has 1 more test errors than DistilBERT.
+- Ensemble (DistilBERT+BERT-base retrain) has 1 more test errors than DistilBERT.
 - BERTweet has 5 more test errors than DistilBERT.
 - Ensemble (DistilBERT+BERTweet) has 5 more test errors than DistilBERT.
 - Linear SVM has 14 more test errors than DistilBERT.
@@ -343,20 +387,29 @@ The group has an Intel i7 with 16 GB RAM, free Colab or Kaggle GPUs, possibly an
 | Linear SVM | trained on this CPU in 0.1 s; peak RSS 383.23 MB | yes, local `predict` / forward, no paid API | notebook has the same training code |
 | DistilBERT | trained on this CPU in 355.5 s; peak RSS 2187.63 MB. Free-GPU fit was not measured here; the notebook turns on fp16 when CUDA exists. | yes, local `predict` / forward, no paid API | notebook has the same training code |
 | BERT-base | trained on this CPU in 744.9 s; peak RSS 3436.61 MB. Free-GPU fit was not measured here; the notebook turns on fp16 when CUDA exists. | yes, local `predict` / forward, no paid API | notebook has the same training code |
+| BERT-base retrain | trained on this CPU in 699.1 s; peak RSS 3278.73 MB. Free-GPU fit was not measured here; the notebook turns on fp16 when CUDA exists. | yes, local `predict` / forward, no paid API | notebook has the same training code |
 | BERTweet | trained on this CPU in 720.7 s; peak RSS 3966.98 MB. Free-GPU fit was not measured here; the notebook turns on fp16 when CUDA exists. | yes, local `predict` / forward, no paid API | notebook has the same training code |
 | Ensemble (DistilBERT+BERTweet) | trained on this CPU in 0.0 s; peak RSS 1016.47 MB. Weight search is cheap; cost is the two fine-tunes. | yes, local `predict` / forward, no paid API | notebook has the same training code |
+| Ensemble (DistilBERT+BERT-base retrain) | trained on this CPU in 0.0 s; peak RSS 992.31 MB. Weight search is cheap; cost is the two fine-tunes. | yes, local `predict` / forward, no paid API | notebook has the same training code |
+| Ensemble (BERT-base retrain+BERTweet) | trained on this CPU in 0.0 s; peak RSS 1179.64 MB. Weight search is cheap; cost is the two fine-tunes. | yes, local `predict` / forward, no paid API | notebook has the same training code |
 
 Streamlit prototype: Exercised with Streamlit's AppTest on 15 Dec 2026 (UTC), not a manual browser session. A wildfire sentence was entered and Classify was clicked. Multinomial NB, logistic regression, and linear SVM all loaded from models/ and returned the disaster label, with P(disaster) 0.726, 0.713, and 0.954. The on-demand LIME checkbox rendered and was not clicked in this check. No paid API was called.
 
 ## Recommendation
 
-Use fine-tuned DistilBERT as the classifier. On the shared 250-tweet test split it has the highest measured accuracy (0.812) and disaster F1 (0.766): 47 errors, against 48 for BERT-base, 52 for BERTweet, 52 for the DistilBERT+BERTweet soft vote, 61 for the calibrated linear SVM, 63 for logistic regression, and 68 for Naive Bayes. The DistilBERT weights were retrained on the same seed-42 split because the saved transformer files are gitignored. Classification metrics matched the earlier measured DistilBERT run. This retrain's fine-tuning loop took 356 s in fp32, the saved model is 256 MB, CPU inference was 7.06 ms per tweet, and peak process RSS was 2,188 MB. BERT-base was within one test error of DistilBERT but took 745 s, 419 MB on disk, and 19.3 ms per tweet. The 95% Wilson intervals for accuracy overlap (DistilBERT about 0.76–0.86, BERTweet and the ensemble about 0.74–0.84, SVM about 0.70–0.81, logistic regression about 0.69–0.80), so this test set does not separate them cleanly. The recommendation follows the measured point estimates plus the cost gap, not a claim of a significant difference.
+Use fine-tuned DistilBERT as the classifier. On the shared 250-tweet test split its accuracy is 0.812 and its disaster F1 is 0.766 (47 errors). The BERT-base retrain + BERTweet soft vote ties those two point estimates and does not reduce the error count. BERT-base and the separate BERT-base retrain each have 48 errors, the DistilBERT + BERT-base retrain soft vote has 48, BERTweet and the DistilBERT+BERTweet soft vote have 52, the calibrated linear SVM has 61, logistic regression has 63, and Naive Bayes has 68. The DistilBERT weights were retrained on the same seed-42 split because the saved transformer files are gitignored. Classification metrics matched the earlier measured DistilBERT run. This retrain's fine-tuning loop took 356 s in fp32, the saved model is 256 MB, CPU inference was 7.06 ms per tweet, and peak process RSS was 2,188 MB. BERT-base was within one test error of DistilBERT but took 745 s, 419 MB on disk, and 19.3 ms per tweet. The 95% Wilson intervals for accuracy overlap (DistilBERT about 0.76–0.86, BERTweet and the ensemble about 0.74–0.84, SVM about 0.70–0.81, logistic regression about 0.69–0.80), so this test set does not separate them cleanly. The recommendation follows the measured point estimates plus the cost gap, not a claim of a significant difference.
 
 Logistic regression stays in the project as the explanation baseline, not as the final classifier. Its coefficients and SHAP values are immediate and show the real linear cues (disaster content words mixed with pronouns and function words). The linear SVM had a training accuracy of 0.993 against a test accuracy of 0.756, so it is a weak choice for a demo even though its test F1 is the best of the three TF-IDF models. Naive Bayes' disaster recall was 0.44 (57 false negatives).
 
 `vinai/bertweet-base` was fine-tuned with the same settings as DistilBERT: 2 epochs, max length 128, batch 8, learning rate 2e-5, seed 42, fp32 on CPU. The fine-tuning loop took 721 s. The saved model is 516 MB, CPU inference was 15.70 ms per tweet, and peak process RSS was 3,967 MB. Held-out test accuracy is 0.792 and disaster F1 is 0.740 (52 errors, Wilson interval about 0.74–0.84). Validation macro-F1 was 0.871, above DistilBERT's 0.864.
 
 The soft-vote weight was chosen on validation macro-F1 with a step of 0.1, then frozen. The grid's best weight is 0.0 on DistilBERT and 1.0 on BERTweet (validation macro-F1 0.871). The frozen ensemble therefore copies BERTweet on every split. It does not beat both members on validation macro-F1, validation accuracy, test accuracy, test macro-F1, or test disaster F1: it ties BERTweet and is behind DistilBERT on the held-out test (accuracy 0.792 vs 0.812, disaster F1 0.740 vs 0.766). Weight search took 0.03 s. CPU inference of the sequential soft vote was 27.72 ms per tweet. Disk size is the sum of the two member directories, 773 MB. Peak RSS of the ensemble process, measured while both members were loaded for that timed vote, was 1,016 MB.
+
+BERT-base was fine-tuned again on this CPU with the same hyperparameters and stored as its own row, BERT-base retrain. The recorded BERT-base row is unchanged (accuracy 0.808, disaster F1 0.7647, 48 errors, 745 s, 19.29 ms, 418.57 MB). This completion reproduced those classification metrics, including the confusion matrix, log loss, and epoch losses. Its fine-tuning loop took 699.10 s, CPU inference was 19.91 ms per tweet, disk size is 418.57 MB, and peak process RSS was 3,278.73 MB. An earlier fine-tune on this machine scored accuracy 0.816 and disaster F1 0.7767. Those weights are not this row and are not an ensemble member.
+
+Two more soft votes were fit on validation macro-F1 only (0.1 grid), then the held-out test was scored once. DistilBERT + BERT-base retrain froze at DistilBERT 0.7 and BERT-base retrain 0.3 (validation macro-F1 0.8648, validation accuracy 0.8700). It beats both members on validation macro-F1. It does not beat both on validation accuracy: it ties DistilBERT at 0.8700. On the held-out test it does not beat both members. Test accuracy is 0.808, disaster F1 is 0.7624, macro F1 is 0.8007, ROC-AUC is 0.8654, with 23 false positives and 25 false negatives. The Wilson 95% interval for accuracy is 0.7547–0.8520. Weight search took 0.04 s. CPU inference was 30.74 ms per tweet. Disk size is the sum of the member directories, 674.90 MB.
+
+BERT-base retrain + BERTweet froze at BERT-base retrain 0.6 and BERTweet 0.4 (validation macro-F1 0.8713, validation accuracy 0.8767). It beats both members on validation macro-F1. It does not beat both on validation accuracy: it ties BERTweet at 0.8767. On the held-out test it does beat both members: accuracy 0.812, disaster F1 0.7662, macro F1 0.8045, ROC-AUC 0.8686, 22 false positives and 25 false negatives. The Wilson 95% interval for accuracy is 0.7590–0.8556. Those accuracy and disaster-F1 point estimates tie DistilBERT, so the ensemble does not improve on the recommended classifier. Weight search took 0.03 s. CPU inference was 46.22 ms per tweet. Disk size is 935.04 MB.
 
 A free T4 was not used here, so T4 minutes are not measured. The same 2-epoch, length-128, batch-8 loop is in the notebook and turns on fp16 when CUDA is present. CPU inference for DistilBERT, BERTweet, and the ensemble ran offline with no API. The Streamlit file loads the three classical pipelines and was exercised with Streamlit's AppTest, not in a browser; it does not load DistilBERT yet. Adding that load is a small local change once `models/distilbert/` exists, and the measured 7.06 ms forward pass is in range for an on-demand button on a 16 GB laptop.
 

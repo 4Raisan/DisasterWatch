@@ -17,8 +17,20 @@ def _measured(models: list[dict]) -> list[dict]:
     return [m for m in models if m.get("status") == "measured" and m.get("test_metrics")]
 
 
+_CHART_NAMES = {
+    "ensemble": "Ens. Distil+BERTweet",
+    "ensemble_distilbert_bert_retrain": "Ens. Distil+retrain",
+    "ensemble_bert_retrain_bertweet": "Ens. retrain+BERTweet",
+}
+
+
+def _chart_name(model: dict) -> str:
+    key = model["model"]
+    return _CHART_NAMES.get(key, DISPLAY_NAMES.get(key, key))
+
+
 def _labels(models: list[dict]) -> list[str]:
-    return [DISPLAY_NAMES.get(m["model"], m["model"]) for m in models]
+    return [_chart_name(m) for m in models]
 
 
 def _save(fig, path: Path) -> None:
@@ -29,7 +41,7 @@ def _save(fig, path: Path) -> None:
 
 
 def _bar(names, series: dict[str, list[float]], ylabel: str, title: str, path: Path, percent: bool = False) -> None:
-    fig, ax = plt.subplots(figsize=(10, 5))
+    fig, ax = plt.subplots(figsize=(16.2, 6.4))
     x = np.arange(len(names))
     width = 0.8 / max(len(series), 1)
     colors = ["#1d3557", "#2a9d8f", "#e9c46a", "#e76f51"]
@@ -46,7 +58,7 @@ def _bar(names, series: dict[str, list[float]], ylabel: str, title: str, path: P
                 va="bottom",
                 fontsize=7,
             )
-    ax.set_xticks(x, names, rotation=18, ha="right")
+    ax.set_xticks(x, names, rotation=28, ha="right", fontsize=8)
     ax.set_ylabel(ylabel)
     ax.set_title(title)
     ax.legend(frameon=False)
@@ -88,7 +100,7 @@ def write_charts(models: list[dict], directory: Path) -> list[Path]:
     paths.append(acc_path)
 
     time_path = directory / "training_time.png"
-    fig, ax = plt.subplots(figsize=(10, 5))
+    fig, ax = plt.subplots(figsize=(16.2, 6.4))
     seconds = [max(m["train_seconds"], 1e-3) for m in measured]
     bars = ax.bar(names, seconds, color="#1d3557")
     ax.set_yscale("log")
@@ -96,7 +108,7 @@ def write_charts(models: list[dict], directory: Path) -> list[Path]:
     ax.set_title("Training wall-clock (measured, log scale)")
     for bar, value in zip(bars, seconds):
         ax.text(bar.get_x() + bar.get_width() / 2, bar.get_height(), f"{value:.2f}s", ha="center", va="bottom", fontsize=8)
-    plt.setp(ax.get_xticklabels(), rotation=18, ha="right")
+    plt.setp(ax.get_xticklabels(), rotation=28, ha="right", fontsize=8)
     _save(fig, time_path)
     paths.append(time_path)
 
@@ -105,18 +117,18 @@ def write_charts(models: list[dict], directory: Path) -> list[Path]:
     for model in measured:
         infer = model.get("inference") or {}
         if isinstance(infer, dict) and infer.get("median_seconds") is not None:
-            infer_names.append(DISPLAY_NAMES.get(model["model"], model["model"]))
+            infer_names.append(_chart_name(model))
             infer_vals.append(infer["median_seconds"] * 1000.0)
     infer_path = directory / "inference_time.png"
     if infer_names:
-        fig, ax = plt.subplots(figsize=(10, 5))
+        fig, ax = plt.subplots(figsize=(16.2, 6.4))
         bars = ax.bar(infer_names, [max(v, 1e-3) for v in infer_vals], color="#2a9d8f")
         ax.set_yscale("log")
         ax.set_ylabel("Milliseconds per tweet (median, log scale)")
         ax.set_title("CPU inference, batch size 1, after warmup (measured, log scale)")
         for bar, value in zip(bars, infer_vals):
             ax.text(bar.get_x() + bar.get_width() / 2, bar.get_height(), f"{value:.2f}", ha="center", va="bottom", fontsize=8)
-        plt.setp(ax.get_xticklabels(), rotation=18, ha="right")
+        plt.setp(ax.get_xticklabels(), rotation=28, ha="right", fontsize=8)
         _save(fig, infer_path)
         paths.append(infer_path)
 
@@ -124,37 +136,52 @@ def write_charts(models: list[dict], directory: Path) -> list[Path]:
     size_mb = []
     for model in measured:
         if model.get("model_size_bytes"):
-            size_names.append(DISPLAY_NAMES.get(model["model"], model["model"]))
+            size_names.append(_chart_name(model))
             size_mb.append(model["model_size_bytes"] / (1024 * 1024))
     size_path = directory / "model_size.png"
     if size_names:
-        fig, ax = plt.subplots(figsize=(10, 5))
+        fig, ax = plt.subplots(figsize=(16.2, 6.4))
         bars = ax.bar(size_names, [max(v, 1e-3) for v in size_mb], color="#e9c46a")
         ax.set_yscale("log")
         ax.set_ylabel("Megabytes on disk (log scale)")
         ax.set_title("Saved model size (measured, log scale)")
         for bar, value in zip(bars, size_mb):
             ax.text(bar.get_x() + bar.get_width() / 2, bar.get_height(), f"{value:.1f}", ha="center", va="bottom", fontsize=8)
-        plt.setp(ax.get_xticklabels(), rotation=18, ha="right")
+        plt.setp(ax.get_xticklabels(), rotation=28, ha="right", fontsize=8)
         _save(fig, size_path)
         paths.append(size_path)
 
     cost_path = directory / "accuracy_vs_cost.png"
-    fig, ax = plt.subplots(figsize=(8.5, 5.5))
+    fig, ax = plt.subplots(figsize=(11.2, 6.4))
+    label_offset = {
+        "multinomial_nb": (8, -2),
+        "logreg_tfidf": (8, 2),
+        "linear_svc": (8, 8),
+        "ensemble": (12, -4),
+        "ensemble_distilbert_bert_retrain": (14, -16),
+        "ensemble_bert_retrain_bertweet": (14, 6),
+        "distilbert": (-62, 12),
+        "bert_base": (8, 8),
+        "bert_base_retrain": (-108, -16),
+        "bertweet": (8, -12),
+    }
     for model in measured:
         x = model["train_seconds"]
         y = 100 * model["test_metrics"]["accuracy"]
         size = model.get("model_size_bytes") or 0
-        area = 40 + (size / (1024 * 1024)) * 0.4
-        ax.scatter([x], [y], s=max(40, min(area, 400)), color="#e76f51")
+        area = 40 + (size / (1024 * 1024)) * 0.35
+        ax.scatter([x], [y], s=max(40, min(area, 360)), color="#e76f51")
         ax.annotate(
-            DISPLAY_NAMES.get(model["model"], model["model"]),
+            _chart_name(model),
             (x, y),
             textcoords="offset points",
-            xytext=(6, 6),
+            xytext=label_offset.get(model["model"], (6, 6)),
             fontsize=8,
         )
     ax.set_xscale("log")
+    ax.set_ylim(72.2, 84.2)
+    xmin, xmax = ax.get_xlim()
+    ax.set_xlim(xmin / 2.2, xmax * 1.2)
     ax.set_xlabel("Training wall-clock (seconds, log scale)")
     ax.set_ylabel("Held-out test accuracy (%)")
     ax.set_title("Test accuracy vs training time (measured; marker grows with disk size)")

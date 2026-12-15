@@ -69,6 +69,14 @@ def train(model_key: str) -> dict:
         write_json(out_path, result)
         return result
 
+    if model_key in C.ENSEMBLE_SPECS and model_key != "ensemble":
+        from src.disasterwatch.ensemble import fit_named_ensemble
+
+        result = fit_named_ensemble(model_key, train_df, val_df, test_df, inference_text)
+        _save_arrays(model_key, result)
+        write_json(out_path, result)
+        return result
+
     if model_key == "ensemble":
         from src.disasterwatch.ensemble import (
             blend,

@@ -70,6 +70,7 @@ SVM_CALIBRATION = {
 TRANSFORMER_MODELS = {
     "distilbert": "distilbert-base-uncased",
     "bert_base": "bert-base-uncased",
+    "bert_base_retrain": "bert-base-uncased",
     "bertweet": "vinai/bertweet-base",
 }
 EPOCHS = 2
@@ -82,8 +83,14 @@ WARMUP_RATIO = 0.1
 MAX_GRAD_NORM = 1.0
 THRESHOLD = 0.5
 
-# Ensemble weight on DistilBERT; BERTweet gets 1 - w. Chosen on validation macro-F1.
+# Ensemble weight on the first member; the second gets 1 - w. Chosen on validation macro-F1.
 ENSEMBLE_GRID_STEP = 0.1
+# "ensemble" is the already measured DistilBERT + BERTweet vote. Do not refit it.
+ENSEMBLE_SPECS = {
+    "ensemble": ("distilbert", "bertweet"),
+    "ensemble_distilbert_bert_retrain": ("distilbert", "bert_base_retrain"),
+    "ensemble_bert_retrain_bertweet": ("bert_base_retrain", "bertweet"),
+}
 
 INFERENCE_WARMUP = 5
 INFERENCE_REPEATS = 20
@@ -99,8 +106,11 @@ MODEL_ORDER = [
     "linear_svc",
     "distilbert",
     "bert_base",
+    "bert_base_retrain",
     "bertweet",
     "ensemble",
+    "ensemble_distilbert_bert_retrain",
+    "ensemble_bert_retrain_bertweet",
 ]
 DISPLAY_NAMES = {
     "multinomial_nb": "Multinomial NB",
@@ -108,8 +118,11 @@ DISPLAY_NAMES = {
     "linear_svc": "Linear SVM",
     "distilbert": "DistilBERT",
     "bert_base": "BERT-base",
+    "bert_base_retrain": "BERT-base retrain",
     "bertweet": "BERTweet",
     "ensemble": "Ensemble (DistilBERT+BERTweet)",
+    "ensemble_distilbert_bert_retrain": "Ensemble (DistilBERT+BERT-base retrain)",
+    "ensemble_bert_retrain_bertweet": "Ensemble (BERT-base retrain+BERTweet)",
 }
 
 ROOT = Path(__file__).resolve().parents[2]
