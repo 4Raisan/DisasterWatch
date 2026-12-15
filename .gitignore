@@ -3,14 +3,8 @@ __pycache__/
 *.pyc
 .ipynb_checkpoints/
 data/hf_cache/
-# Fine-tuned transformer folders are hundreds of MB. Classical joblib pipelines are small and kept.
-models/distilbert/
-models/bert_base/
-models/bert_base_retrain/
-models/bertweet/
-models/ensemble/
-models/ensemble_distilbert_bert_retrain/
-models/ensemble_bert_retrain_bertweet/
+# Weight files above GitHub's 100 MB limit stay untracked.
+# distilbert 255 MB, bert_base_retrain 418 MB, bertweet 515 MB.
 models/**/*.safetensors
 models/**/*.bin
 models/**/*.h5
@@ -19,6 +13,9 @@ models/**/*.h5
 *.pt
 *.onnx
 *.ckpt
+models/ensemble/
+models/ensemble_distilbert_bert_retrain/
+models/ensemble_bert_retrain_bertweet/
 results/probs/
 results/logs/
 results/xai/*.html
