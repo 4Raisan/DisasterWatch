@@ -1,0 +1,7 @@
+{
+  "distilbert_weight": 0.7,
+  "bert_base_retrain_weight": 0.3,
+  "val_f1_macro": 0.8647695881829425,
+  "val_accuracy": 0.87,
+  "val_f1_disaster": 0.8381742738589212
+}

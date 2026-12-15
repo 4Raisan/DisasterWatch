@@ -13,9 +13,6 @@ models/**/*.h5
 *.pt
 *.onnx
 *.ckpt
-models/ensemble/
-models/ensemble_distilbert_bert_retrain/
-models/ensemble_bert_retrain_bertweet/
 results/probs/
 results/logs/
 results/xai/*.html

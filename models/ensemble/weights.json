@@ -1,0 +1,7 @@
+{
+  "distilbert_weight": 0.0,
+  "bertweet_weight": 1.0,
+  "val_f1_macro": 0.8709767409422184,
+  "val_accuracy": 0.8766666666666667,
+  "val_f1_disaster": 0.8438818565400844
+}
