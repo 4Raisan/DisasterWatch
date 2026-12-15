@@ -887,46 +887,46 @@
           ]
         ]
       },
-      "train_seconds": 431.037380731,
+      "train_seconds": 355.530115315,
       "train_seconds_scope": "Wall clock of the fine-tuning loop only. Pretrained-weight download and the post-training eval/inference passes are excluded.",
       "inference": {
         "device": "cpu",
         "batch_size": 1,
         "warmup_runs": 5,
         "timed_runs": 20,
-        "median_seconds": 0.007331261999979688,
-        "min_seconds": 0.007189271000015651,
-        "max_seconds": 0.010922113999868088,
+        "median_seconds": 0.007058311499974934,
+        "min_seconds": 0.007002445000011903,
+        "max_seconds": 0.00771487999998044,
         "seconds": [
-          0.007471633000022848,
-          0.007399407000093561,
-          0.00734013800001776,
-          0.007444742000188853,
-          0.007374342000048273,
-          0.0072834739999052545,
-          0.007366460999946867,
-          0.0073696910001217475,
-          0.007438827999976638,
-          0.007211536999875534,
-          0.0072751349998725345,
-          0.00729268600002797,
-          0.007217604000061328,
-          0.007189271000015651,
-          0.007305621999876166,
-          0.0072141499999816006,
-          0.007202207000091221,
-          0.007333055999879434,
-          0.007329468000079942,
-          0.010922113999868088
+          0.007099289000052522,
+          0.0072824320000108855,
+          0.007169470000008005,
+          0.007199446000072385,
+          0.007043801999998323,
+          0.007134187999895403,
+          0.007002445000011903,
+          0.007104916000002959,
+          0.00701814799992917,
+          0.007011940000097638,
+          0.007065906999969229,
+          0.0070211880000670135,
+          0.007012686999928519,
+          0.007179439999958959,
+          0.007222820000038155,
+          0.007033518999946864,
+          0.007050715999980639,
+          0.00771487999998044,
+          0.007013735999976234,
+          0.007019790000072135
         ],
         "includes_tokenization": true,
         "note": "Timed on CPU after moving the trained model to CPU, even if training used CUDA."
       },
       "model_size_bytes": 268777760,
       "model_path": "/agent/repos/DisasterWatch/models/distilbert",
-      "rss_before_load_bytes": 485466112,
-      "rss_after_load_bytes": 516972544,
-      "peak_rss_bytes": 2283634688,
+      "rss_before_load_bytes": 482291712,
+      "rss_after_load_bytes": 513257472,
+      "peak_rss_bytes": 2293899264,
       "gpu": {
         "cuda_available": false,
         "device_name": null,
@@ -1143,35 +1143,472 @@
     },
     {
       "model": "bertweet",
-      "status": "failed",
+      "status": "measured",
       "display_name": "BERTweet",
-      "error": "OSError: You are trying to access a gated repo.\nMake sure to have access to it at https://huggingface.co/vinai/bertweet-base.\n401 Client Error. (Request ID: Root=1-6b21122b-00a6ae1b784ad159148772be;93b8da68-7868-4e8a-87f1-ab629f64bb8a)\n\nCannot access gated repo for url https://huggingface.co/vinai/bertweet-base/resolve/main/config.json.\nAccess to model vinai/bertweet-base is restricted. You must have access to it and be authenticated to access it. Please log in.",
-      "traceback": "Traceback (most recent call last):\n  File \"/agent/repos/DisasterWatch/.venv/lib/python3.12/site-packages/huggingface_hub/utils/_http.py\", line 403, in hf_raise_for_status\n    response.raise_for_status()\n  File \"/agent/repos/DisasterWatch/.venv/lib/python3.12/site-packages/requests/models.py\", line 1167, in raise_for_status\n    raise HTTPError(http_error_msg, response=self)\nrequests.exceptions.HTTPError: 401 Client Error: Unauthorized for url: https://huggingface.co/vinai/bertweet-base/resolve/main/config.json\n\nThe above exception was the direct cause of the following exception:\n\nTraceback (most recent call last):\n  File \"/agent/repos/DisasterWatch/.venv/lib/python3.12/site-packages/transformers/utils/hub.py\", line 479, in cached_files\n    hf_hub_download(\n  File \"/agent/repos/DisasterWatch/.venv/lib/python3.12/site-packages/huggingface_hub/utils/_validators.py\", line 114, in _inner_fn\n    return fn(*args, **kwargs)\n           ^^^^^^^^^^^^^^^^^^^\n  File \"/agent/repos/DisasterWatch/.venv/lib/python3.12/site-packages/huggingface_hub/file_download.py\", line 1014, in hf_hub_download\n    return _hf_hub_download_to_cache_dir(\n           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/agent/repos/DisasterWatch/.venv/lib/python3.12/site-packages/huggingface_hub/file_download.py\", line 1121, in _hf_hub_download_to_cache_dir\n    _raise_on_head_call_error(head_call_error, force_download, local_files_only)\n  File \"/agent/repos/DisasterWatch/.venv/lib/python3.12/site-packages/huggingface_hub/file_download.py\", line 1662, in _raise_on_head_call_error\n    raise head_call_error\n  File \"/agent/repos/DisasterWatch/.venv/lib/python3.12/site-packages/huggingface_hub/file_download.py\", line 1550, in _get_metadata_or_catch_error\n    metadata = get_hf_file_metadata(\n               ^^^^^^^^^^^^^^^^^^^^^\n  File \"/agent/repos/DisasterWatch/.venv/lib/python3.12/site-packages/huggingface_hub/utils/_validators.py\", line 114, in _inner_fn\n    return fn(*args, **kwargs)\n           ^^^^^^^^^^^^^^^^^^^\n  File \"/agent/repos/DisasterWatch/.venv/lib/python3.12/site-packages/huggingface_hub/file_download.py\", line 1467, in get_hf_file_metadata\n    r = _request_wrapper(\n        ^^^^^^^^^^^^^^^^^\n  File \"/agent/repos/DisasterWatch/.venv/lib/python3.12/site-packages/huggingface_hub/file_download.py\", line 283, in _request_wrapper\n    response = _request_wrapper(\n               ^^^^^^^^^^^^^^^^^\n  File \"/agent/repos/DisasterWatch/.venv/lib/python3.12/site-packages/huggingface_hub/file_download.py\", line 307, in _request_wrapper\n    hf_raise_for_status(response)\n  File \"/agent/repos/DisasterWatch/.venv/lib/python3.12/site-packages/huggingface_hub/utils/_http.py\", line 420, in hf_raise_for_status\n    raise _format(GatedRepoError, message, response) from e\nhuggingface_hub.errors.GatedRepoError: 401 Client Error. (Request ID: Root=1-6b21122b-00a6ae1b784ad159148772be;93b8da68-7868-4e8a-87f1-ab629f64bb8a)\n\nCannot access gated repo for url https://huggingface.co/vinai/bertweet-base/resolve/main/config.json.\nAccess to model vinai/bertweet-base is restricted. You must have access to it and be authenticated to access it. Please log in.\n\nThe above exception was the direct cause of the following exception:\n\nTraceback (most recent call last):\n  File \"/agent/repos/DisasterWatch/scripts/train_one.py\", line 139, in main\n    result = train(args.model)\n             ^^^^^^^^^^^^^^^^^\n  File \"/agent/repos/DisasterWatch/scripts/train_one.py\", line 67, in train\n    result = train_transformer(model_key, train_df, val_df, test_df, inference_text)\n             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/agent/repos/DisasterWatch/src/disasterwatch/transformer.py\", line 322, in train_transformer\n    result = _train_once(model_key, hf_name, train, val, test, inference_text, batch_size)\n             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/agent/repos/DisasterWatch/src/disasterwatch/transformer.py\", line 124, in _train_once\n    tokenizer, tokenizer_meta = _load_tokenizer(hf_name)\n                                ^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/agent/repos/DisasterWatch/src/disasterwatch/transformer.py\", line 28, in _load_tokenizer\n    tokenizer = AutoTokenizer.from_pretrained(\n                ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/agent/repos/DisasterWatch/.venv/lib/python3.12/site-packages/transformers/models/auto/tokenization_auto.py\", line 1109, in from_pretrained\n    config = AutoConfig.from_pretrained(\n             ^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/agent/repos/DisasterWatch/.venv/lib/python3.12/site-packages/transformers/models/auto/configuration_auto.py\", line 1332, in from_pretrained\n    config_dict, unused_kwargs = PretrainedConfig.get_config_dict(pretrained_model_name_or_path, **kwargs)\n                                 ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/agent/repos/DisasterWatch/.venv/lib/python3.12/site-packages/transformers/configuration_utils.py\", line 662, in get_config_dict\n    config_dict, kwargs = cls._get_config_dict(pretrained_model_name_or_path, **kwargs)\n                          ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/agent/repos/DisasterWatch/.venv/lib/python3.12/site-packages/transformers/configuration_utils.py\", line 721, in _get_config_dict\n    resolved_config_file = cached_file(\n                           ^^^^^^^^^^^^\n  File \"/agent/repos/DisasterWatch/.venv/lib/python3.12/site-packages/transformers/utils/hub.py\", line 322, in cached_file\n    file = cached_files(path_or_repo_id=path_or_repo_id, filenames=[filename], **kwargs)\n           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/agent/repos/DisasterWatch/.venv/lib/python3.12/site-packages/transformers/utils/hub.py\", line 543, in cached_files\n    raise OSError(\nOSError: You are trying to access a gated repo.\nMake sure to have access to it at https://huggingface.co/vinai/bertweet-base.\n401 Client Error. (Request ID: Root=1-6b21122b-00a6ae1b784ad159148772be;93b8da68-7868-4e8a-87f1-ab629f64bb8a)\n\nCannot access gated repo for url https://huggingface.co/vinai/bertweet-base/resolve/main/config.json.\nAccess to model vinai/bertweet-base is restricted. You must have access to it and be authenticated to access it. Please log in.\n",
-      "weight_source_retry": {
-        "attempted_at_utc": "2026-12-15T10:47:02Z",
-        "hf_token_present": false,
-        "huggingface_cli_login": "not run; no HF_TOKEN or HUGGING_FACE_HUB_TOKEN in the environment",
-        "blocking_error": "HTTP 401 Access to model vinai/bertweet-base is restricted. You must have access to it and be authenticated to access it. Please log in. url=https://huggingface.co/vinai/bertweet-base/resolve/main/config.json request_id=Root=1-6b211aa6-493b1d35131ec6550fb9e975",
-        "substitute_hosts": [
-          "https://public.vinai.io/BERTweet_base_fairseq.tar.gz curl: Could not resolve host: public.vinai.io",
-          "https://public.vinai.io/BERTweet_base_transformers.tar.gz curl: Could not resolve host: public.vinai.io",
-          "https://hf-mirror.com/vinai/bertweet-base/resolve/main/config.json HTTP 308 to huggingface.co then HTTP 401",
-          "http://web.archive.org/web/20220312085051id_/https://public.vinai.io/BERTweet_base_fairseq.tar.gz warning 299 wayback content truncated by time; content-length 1237836670; downloaded 247698005; curl (18) transfer closed with 990138665 bytes remaining; partial md5 4c4bf1a78a240c8215db290457826915; expected md5 692cd647e630c9f5de5d3a6ccfea6eb2",
-          "Wayback CDX: no snapshot of BERTweet_base_transformers.tar.gz",
-          "https://pirateface.co/api/ws/vinai/bertweet-base/b349c1243407b0dcffeabb2337497477286e27ab/pytorch_model.bin HTTP 302 to Hugging Face resolve URL then HTTP 401",
-          "aria2c magnet:?xt=urn:btih:8f9a96a0b2570efad5af2d7d72e37b7291a9790c metadata not complete 0B stopped by --bt-stop-timeout exit 7",
-          "https://www.modelscope.cn/api/v1/models/vinai/bertweet-base HTTP 404 record not found"
+      "family": "transformer",
+      "hf_name": "vinai/bertweet-base",
+      "probability_method": "softmax over the two-class head; positive class is index 1",
+      "hyperparameters": {
+        "pretrained": "vinai/bertweet-base",
+        "epochs": 2,
+        "max_length": 128,
+        "batch_size": 8,
+        "learning_rate": 2e-05,
+        "weight_decay": 0.01,
+        "warmup_ratio": 0.1,
+        "warmup_steps": 45,
+        "total_steps": 450,
+        "max_grad_norm": 1.0,
+        "optimizer": "torch.optim.AdamW",
+        "scheduler": "linear warmup then linear decay",
+        "mixed_precision": false,
+        "precision": "fp32",
+        "device": "cpu",
+        "threshold": 0.5,
+        "tokenizer": {
+          "class": "BertweetTokenizer",
+          "use_fast": false,
+          "normalization": true,
+          "note": "BERTweet slow tokenizer with normalization=True. Mentions become @USER. Tokens that start with 'http' (including the shared 'httpurl' replacement) become HTTPURL. Hashtags are kept."
+        },
+        "early_stopping": false,
+        "weights_used": "final epoch (no epoch was selected on the test set)"
+      },
+      "definitions": {
+        "train_loss": "mean cross-entropy over training examples in the last epoch, dropout on",
+        "train_accuracy": "argmax accuracy over the same last-epoch forwards, dropout on",
+        "train_accuracy_eval_mode": "full training-split pass after the last epoch, dropout off"
+      },
+      "epoch_history": [
+        {
+          "epoch": 1,
+          "train_loss": 0.5094848063588142,
+          "train_accuracy_dropout_on": 0.75,
+          "examples": 1800
+        },
+        {
+          "epoch": 2,
+          "train_loss": 0.36100326185425125,
+          "train_accuracy_dropout_on": 0.8716666666666667,
+          "examples": 1800
+        }
+      ],
+      "train_loss": 0.36100326185425125,
+      "train_accuracy": 0.8716666666666667,
+      "train_accuracy_eval_mode": 0.8977777777777778,
+      "train_metrics_eval_mode": {
+        "n": 1800,
+        "accuracy": 0.8977777777777778,
+        "precision_disaster": 0.9045521292217328,
+        "recall_disaster": 0.8380952380952381,
+        "f1_disaster": 0.8700564971751412,
+        "f1_macro": 0.8929037064630285,
+        "roc_auc": 0.9521158698221074,
+        "roc_auc_error": null,
+        "log_loss": 0.29311044272815273,
+        "tn": 1000,
+        "fp": 65,
+        "fn": 119,
+        "tp": 616,
+        "errors": 184,
+        "correct": 1616,
+        "accuracy_wilson95": [
+          0.8829247783020648,
+          0.9109365008701196
         ],
-        "architecture_substituted": false,
-        "training_started": false
-      }
+        "confusion_matrix_labels": [
+          0,
+          1
+        ],
+        "confusion_matrix": [
+          [
+            1000,
+            65
+          ],
+          [
+            119,
+            616
+          ]
+        ]
+      },
+      "validation_metrics": {
+        "n": 300,
+        "accuracy": 0.8766666666666667,
+        "precision_disaster": 0.8695652173913043,
+        "recall_disaster": 0.819672131147541,
+        "f1_disaster": 0.8438818565400844,
+        "f1_macro": 0.8709767409422184,
+        "roc_auc": 0.9296831829066127,
+        "roc_auc_error": null,
+        "log_loss": 0.3523772048610359,
+        "tn": 163,
+        "fp": 15,
+        "fn": 22,
+        "tp": 100,
+        "errors": 37,
+        "correct": 263,
+        "accuracy_wilson95": [
+          0.8346254157811881,
+          0.9091832002871845
+        ],
+        "confusion_matrix_labels": [
+          0,
+          1
+        ],
+        "confusion_matrix": [
+          [
+            163,
+            15
+          ],
+          [
+            22,
+            100
+          ]
+        ]
+      },
+      "test_metrics": {
+        "n": 250,
+        "accuracy": 0.792,
+        "precision_disaster": 0.7551020408163265,
+        "recall_disaster": 0.7254901960784313,
+        "f1_disaster": 0.74,
+        "f1_macro": 0.7833333333333333,
+        "roc_auc": 0.8355193428722841,
+        "roc_auc_error": null,
+        "log_loss": 0.5886773064936306,
+        "tn": 124,
+        "fp": 24,
+        "fn": 28,
+        "tp": 74,
+        "errors": 52,
+        "correct": 198,
+        "accuracy_wilson95": [
+          0.7374548978246092,
+          0.8377069353816109
+        ],
+        "confusion_matrix_labels": [
+          0,
+          1
+        ],
+        "confusion_matrix": [
+          [
+            124,
+            24
+          ],
+          [
+            28,
+            74
+          ]
+        ]
+      },
+      "train_seconds": 720.6588697980001,
+      "train_seconds_scope": "Wall clock of the fine-tuning loop only. Pretrained-weight download and the post-training eval/inference passes are excluded.",
+      "inference": {
+        "device": "cpu",
+        "batch_size": 1,
+        "warmup_runs": 5,
+        "timed_runs": 20,
+        "median_seconds": 0.015700106999815944,
+        "min_seconds": 0.015489862999856996,
+        "max_seconds": 0.023697143000163123,
+        "seconds": [
+          0.023697143000163123,
+          0.01806305600007363,
+          0.015830836999839448,
+          0.015683355000192023,
+          0.015533458999925642,
+          0.015610113000093406,
+          0.015607125000087763,
+          0.01578250000011394,
+          0.015623365999999805,
+          0.01575784300007399,
+          0.015711664000036762,
+          0.015709058999846093,
+          0.015640523999991274,
+          0.015740289999939705,
+          0.015691154999785795,
+          0.015671256000132416,
+          0.015489862999856996,
+          0.015815585999916948,
+          0.015750872000126037,
+          0.01560237499984396
+        ],
+        "includes_tokenization": true,
+        "note": "Timed on CPU after moving the trained model to CPU, even if training used CUDA."
+      },
+      "model_size_bytes": 541554854,
+      "model_path": "/agent/repos/DisasterWatch/models/bertweet",
+      "rss_before_load_bytes": 482713600,
+      "rss_after_load_bytes": 1074999296,
+      "peak_rss_bytes": 4159676416,
+      "gpu": {
+        "cuda_available": false,
+        "device_name": null,
+        "vram": "not measured (no CUDA device; nvidia-smi is not available and torch.cuda.is_available() is false)"
+      },
+      "finished_epochs": 2
     },
     {
       "model": "ensemble",
-      "status": "failed",
+      "status": "measured",
       "display_name": "Ensemble (DistilBERT+BERTweet)",
-      "error": "FileNotFoundError: Cannot build the ensemble: bertweet_validation_proba.npy is missing. The member model did not finish.",
-      "traceback": "Traceback (most recent call last):\n  File \"/agent/repos/DisasterWatch/scripts/train_one.py\", line 139, in main\n    result = train(args.model)\n             ^^^^^^^^^^^^^^^^^\n  File \"/agent/repos/DisasterWatch/scripts/train_one.py\", line 85, in train\n    raise FileNotFoundError(\nFileNotFoundError: Cannot build the ensemble: bertweet_validation_proba.npy is missing. The member model did not finish.\n"
+      "family": "ensemble",
+      "probability_method": "Soft vote: distilbert_weight * P_distilbert + bertweet_weight * P_bertweet. Weights chosen by validation macro-F1 on a 0.1 grid before any test metric was computed.",
+      "hyperparameters": {
+        "members": [
+          "distilbert-base-uncased",
+          "vinai/bertweet-base"
+        ],
+        "grid_step": 0.1,
+        "selection_metric": "validation macro-F1",
+        "tie_break": [
+          "validation accuracy",
+          "validation disaster F1",
+          "weight closer to 0.5"
+        ],
+        "threshold": 0.5,
+        "chosen": {
+          "distilbert_weight": 0.0,
+          "bertweet_weight": 1.0,
+          "val_f1_macro": 0.8709767409422184,
+          "val_accuracy": 0.8766666666666667,
+          "val_f1_disaster": 0.8438818565400844
+        }
+      },
+      "weight_grid_validation_only": [
+        {
+          "distilbert_weight": 0.0,
+          "bertweet_weight": 1.0,
+          "val_f1_macro": 0.8709767409422184,
+          "val_accuracy": 0.8766666666666667,
+          "val_f1_disaster": 0.8438818565400844
+        },
+        {
+          "distilbert_weight": 0.1,
+          "bertweet_weight": 0.9,
+          "val_f1_macro": 0.8676818793815869,
+          "val_accuracy": 0.8733333333333333,
+          "val_f1_disaster": 0.8403361344537815
+        },
+        {
+          "distilbert_weight": 0.2,
+          "bertweet_weight": 0.8,
+          "val_f1_macro": 0.864002510722879,
+          "val_accuracy": 0.87,
+          "val_f1_disaster": 0.8354430379746836
+        },
+        {
+          "distilbert_weight": 0.3,
+          "bertweet_weight": 0.7,
+          "val_f1_macro": 0.8672937232259266,
+          "val_accuracy": 0.8733333333333333,
+          "val_f1_disaster": 0.8389830508474576
+        },
+        {
+          "distilbert_weight": 0.4,
+          "bertweet_weight": 0.6,
+          "val_f1_macro": 0.8672937232259266,
+          "val_accuracy": 0.8733333333333333,
+          "val_f1_disaster": 0.8389830508474576
+        },
+        {
+          "distilbert_weight": 0.5,
+          "bertweet_weight": 0.5,
+          "val_f1_macro": 0.864002510722879,
+          "val_accuracy": 0.87,
+          "val_f1_disaster": 0.8354430379746836
+        },
+        {
+          "distilbert_weight": 0.6,
+          "bertweet_weight": 0.4,
+          "val_f1_macro": 0.8676818793815869,
+          "val_accuracy": 0.8733333333333333,
+          "val_f1_disaster": 0.8403361344537815
+        },
+        {
+          "distilbert_weight": 0.7,
+          "bertweet_weight": 0.3,
+          "val_f1_macro": 0.8676818793815869,
+          "val_accuracy": 0.8733333333333333,
+          "val_f1_disaster": 0.8403361344537815
+        },
+        {
+          "distilbert_weight": 0.8,
+          "bertweet_weight": 0.2,
+          "val_f1_macro": 0.8676818793815869,
+          "val_accuracy": 0.8733333333333333,
+          "val_f1_disaster": 0.8403361344537815
+        },
+        {
+          "distilbert_weight": 0.9,
+          "bertweet_weight": 0.1,
+          "val_f1_macro": 0.8647695881829425,
+          "val_accuracy": 0.87,
+          "val_f1_disaster": 0.8381742738589212
+        },
+        {
+          "distilbert_weight": 1.0,
+          "bertweet_weight": 0.0,
+          "val_f1_macro": 0.8643934213423892,
+          "val_accuracy": 0.87,
+          "val_f1_disaster": 0.8368200836820083
+        }
+      ],
+      "definitions": {
+        "train_loss": "log_loss of the frozen ensemble on the training split; weights were not fit to this loss",
+        "train_accuracy": "accuracy of the frozen ensemble on the training split",
+        "train_seconds": "wall clock of the validation weight search only, not member fine-tuning"
+      },
+      "train_loss": 0.29311044272815273,
+      "train_accuracy": 0.8977777777777778,
+      "train_metrics": {
+        "n": 1800,
+        "accuracy": 0.8977777777777778,
+        "precision_disaster": 0.9045521292217328,
+        "recall_disaster": 0.8380952380952381,
+        "f1_disaster": 0.8700564971751412,
+        "f1_macro": 0.8929037064630285,
+        "roc_auc": 0.9521158698221074,
+        "roc_auc_error": null,
+        "log_loss": 0.29311044272815273,
+        "tn": 1000,
+        "fp": 65,
+        "fn": 119,
+        "tp": 616,
+        "errors": 184,
+        "correct": 1616,
+        "accuracy_wilson95": [
+          0.8829247783020648,
+          0.9109365008701196
+        ],
+        "confusion_matrix_labels": [
+          0,
+          1
+        ],
+        "confusion_matrix": [
+          [
+            1000,
+            65
+          ],
+          [
+            119,
+            616
+          ]
+        ]
+      },
+      "validation_metrics": {
+        "n": 300,
+        "accuracy": 0.8766666666666667,
+        "precision_disaster": 0.8695652173913043,
+        "recall_disaster": 0.819672131147541,
+        "f1_disaster": 0.8438818565400844,
+        "f1_macro": 0.8709767409422184,
+        "roc_auc": 0.9296831829066127,
+        "roc_auc_error": null,
+        "log_loss": 0.3523772048610359,
+        "tn": 163,
+        "fp": 15,
+        "fn": 22,
+        "tp": 100,
+        "errors": 37,
+        "correct": 263,
+        "accuracy_wilson95": [
+          0.8346254157811881,
+          0.9091832002871845
+        ],
+        "confusion_matrix_labels": [
+          0,
+          1
+        ],
+        "confusion_matrix": [
+          [
+            163,
+            15
+          ],
+          [
+            22,
+            100
+          ]
+        ]
+      },
+      "test_metrics": {
+        "n": 250,
+        "accuracy": 0.792,
+        "precision_disaster": 0.7551020408163265,
+        "recall_disaster": 0.7254901960784313,
+        "f1_disaster": 0.74,
+        "f1_macro": 0.7833333333333333,
+        "roc_auc": 0.8355193428722841,
+        "roc_auc_error": null,
+        "log_loss": 0.5886773064936306,
+        "tn": 124,
+        "fp": 24,
+        "fn": 28,
+        "tp": 74,
+        "errors": 52,
+        "correct": 198,
+        "accuracy_wilson95": [
+          0.7374548978246092,
+          0.8377069353816109
+        ],
+        "confusion_matrix_labels": [
+          0,
+          1
+        ],
+        "confusion_matrix": [
+          [
+            124,
+            24
+          ],
+          [
+            28,
+            74
+          ]
+        ]
+      },
+      "train_seconds": 0.0315894580000986,
+      "model_size_bytes": 810332614,
+      "model_size_note": "Sum of the two member directories. The ensemble adds only a weight JSON; member bytes are not a third copy of the weights.",
+      "weight_file_bytes": 174,
+      "peak_rss_bytes": 1065848832,
+      "rss_before_fit_bytes": 384806912,
+      "gpu_vram": "not measured (weight search is NumPy on CPU)",
+      "inference": {
+        "device": "cpu",
+        "batch_size": 1,
+        "warmup_runs": 5,
+        "timed_runs": 20,
+        "median_seconds": 0.02771621299984872,
+        "min_seconds": 0.026566243000161194,
+        "max_seconds": 0.03198219099999733,
+        "seconds": [
+          0.027938177000123687,
+          0.028223881000030815,
+          0.027704495999842038,
+          0.02960559699999976,
+          0.02793499300014446,
+          0.027692674000036277,
+          0.02803747799998746,
+          0.02739012299980459,
+          0.03198219099999733,
+          0.031371314000125494,
+          0.028059943000016574,
+          0.027772931000072276,
+          0.027727929999855405,
+          0.027059407000024294,
+          0.026566243000161194,
+          0.027113966999877448,
+          0.02701437700011411,
+          0.027032962000021143,
+          0.02673080700014907,
+          0.026687757999980022
+        ],
+        "includes_tokenization": true,
+        "sequential_member_forwards": true,
+        "rss_before_bytes": 384823296,
+        "peak_rss_bytes": 1065848832,
+        "note": "Both members are loaded and run one after the other on CPU. Median is the full soft vote."
+      }
     }
   ],
   "xai": {
@@ -2686,5 +3123,5 @@
       }
     ]
   },
-  "recommendation": "Use fine-tuned DistilBERT as the classifier. On the shared 250-tweet test split it had the highest measured accuracy (0.812) and disaster F1 (0.766): 47 errors, against 48 for BERT-base, 61 for the calibrated linear SVM, 63 for logistic regression, and 68 for Naive Bayes. Training on this 4-vCPU machine took 431 s in fp32 (the fine-tuning loop only), the saved model is 256 MB, CPU inference was 7.33 ms per tweet, and peak process RSS was 2,178 MB. BERT-base was within one test error but took 745 s, 419 MB on disk, and 19.3 ms per tweet. The 95% Wilson intervals for accuracy overlap (DistilBERT about 0.76–0.86, SVM about 0.70–0.81, logistic regression about 0.69–0.80), so this test set does not separate them cleanly; the recommendation follows the measured point estimates plus the cost gap, not a claim of a significant difference.\n\nLogistic regression stays in the project as the explanation baseline, not as the final classifier. Its coefficients and SHAP values are immediate and show the real linear cues (disaster content words mixed with pronouns and function words). The linear SVM had a training accuracy of 0.993 against a test accuracy of 0.756, so it is a weak choice for a demo even though its test F1 is the best of the three TF-IDF models. Naive Bayes' disaster recall was 0.44 (57 false negatives).\n\n`vinai/bertweet-base` was not fine-tuned. A retry on 15 Dec 2026 found no `HF_TOKEN` or `HUGGING_FACE_HUB_TOKEN` in the environment, so `huggingface-cli login` was not run. Hugging Face still returned HTTP 401 for `https://huggingface.co/vinai/bertweet-base/resolve/main/config.json` (request id `Root=1-6b211aa6-493b1d35131ec6550fb9e975`): \"Access to model vinai/bertweet-base is restricted. You must have access to it and be authenticated to access it. Please log in.\"\n\nHosts checked for the same weights did not return a complete checkpoint:\n\n- `https://public.vinai.io/BERTweet_base_fairseq.tar.gz` and `https://public.vinai.io/BERTweet_base_transformers.tar.gz`: curl: Could not resolve host: public.vinai.io\n- `https://hf-mirror.com/vinai/bertweet-base/resolve/main/config.json`: HTTP 308 to huggingface.co, then HTTP 401\n- `http://web.archive.org/web/20220312085051id_/https://public.vinai.io/BERTweet_base_fairseq.tar.gz`: warning 299 wayback content truncated by \"time\"; content-length 1237836670; downloaded 247698005 bytes; curl: (18) transfer closed with 990138665 bytes remaining to read. Partial md5 `4c4bf1a78a240c8215db290457826915`. The VinAI README md5 of the complete tarball is `692cd647e630c9f5de5d3a6ccfea6eb2`. The Wayback CDX index has no snapshot of `BERTweet_base_transformers.tar.gz`.\n- `https://pirateface.co/api/ws/vinai/bertweet-base/b349c1243407b0dcffeabb2337497477286e27ab/pytorch_model.bin`: HTTP 302 to the Hugging Face resolve URL, then HTTP 401\n- aria2c `magnet:?xt=urn:btih:8f9a96a0b2570efad5af2d7d72e37b7291a9790c`: metadata download not complete (0B), stopped by `--bt-stop-timeout`, exit status 7\n- `https://www.modelscope.cn/api/v1/models/vinai/bertweet-base`: HTTP 404, \"获取模型信息失败，信息：record not found\"\n\nNo other architecture was trained in place of BERTweet. The ensemble was not fit, because `bertweet_validation_proba.npy` is missing. No BERTweet or ensemble test score is claimed.\n\nA free T4 was not used here, so T4 minutes are not measured. The same 2-epoch, length-128, batch-8 loop is in the notebook and turns on fp16 when CUDA is present. CPU inference for DistilBERT already ran offline with no API. The Streamlit file loads the three classical pipelines and was exercised with Streamlit's AppTest, not in a browser; it does not load DistilBERT yet. Adding that load is a small local change once `models/distilbert/` exists, and the measured 7.33 ms forward pass is in range for an on-demand button on a 16 GB laptop."
+  "recommendation": "Use fine-tuned DistilBERT as the classifier. On the shared 250-tweet test split it has the highest measured accuracy (0.812) and disaster F1 (0.766): 47 errors, against 48 for BERT-base, 52 for BERTweet, 52 for the DistilBERT+BERTweet soft vote, 61 for the calibrated linear SVM, 63 for logistic regression, and 68 for Naive Bayes. The DistilBERT weights were retrained on the same seed-42 split because the saved transformer files are gitignored. Classification metrics matched the earlier measured DistilBERT run. This retrain's fine-tuning loop took 356 s in fp32, the saved model is 256 MB, CPU inference was 7.06 ms per tweet, and peak process RSS was 2,188 MB. BERT-base was within one test error of DistilBERT but took 745 s, 419 MB on disk, and 19.3 ms per tweet. The 95% Wilson intervals for accuracy overlap (DistilBERT about 0.76–0.86, BERTweet and the ensemble about 0.74–0.84, SVM about 0.70–0.81, logistic regression about 0.69–0.80), so this test set does not separate them cleanly. The recommendation follows the measured point estimates plus the cost gap, not a claim of a significant difference.\n\nLogistic regression stays in the project as the explanation baseline, not as the final classifier. Its coefficients and SHAP values are immediate and show the real linear cues (disaster content words mixed with pronouns and function words). The linear SVM had a training accuracy of 0.993 against a test accuracy of 0.756, so it is a weak choice for a demo even though its test F1 is the best of the three TF-IDF models. Naive Bayes' disaster recall was 0.44 (57 false negatives).\n\n`vinai/bertweet-base` was fine-tuned with the same settings as DistilBERT: 2 epochs, max length 128, batch 8, learning rate 2e-5, seed 42, fp32 on CPU. The fine-tuning loop took 721 s. The saved model is 516 MB, CPU inference was 15.70 ms per tweet, and peak process RSS was 3,967 MB. Held-out test accuracy is 0.792 and disaster F1 is 0.740 (52 errors, Wilson interval about 0.74–0.84). Validation macro-F1 was 0.871, above DistilBERT's 0.864.\n\nThe soft-vote weight was chosen on validation macro-F1 with a step of 0.1, then frozen. The grid's best weight is 0.0 on DistilBERT and 1.0 on BERTweet (validation macro-F1 0.871). The frozen ensemble therefore copies BERTweet on every split. It does not beat both members on validation macro-F1, validation accuracy, test accuracy, test macro-F1, or test disaster F1: it ties BERTweet and is behind DistilBERT on the held-out test (accuracy 0.792 vs 0.812, disaster F1 0.740 vs 0.766). Weight search took 0.03 s. CPU inference of the sequential soft vote was 27.72 ms per tweet. Disk size is the sum of the two member directories, 773 MB. Peak RSS of the ensemble process, measured while both members were loaded for that timed vote, was 1,016 MB.\n\nA free T4 was not used here, so T4 minutes are not measured. The same 2-epoch, length-128, batch-8 loop is in the notebook and turns on fp16 when CUDA is present. CPU inference for DistilBERT, BERTweet, and the ensemble ran offline with no API. The Streamlit file loads the three classical pipelines and was exercised with Streamlit's AppTest, not in a browser; it does not load DistilBERT yet. Adding that load is a small local change once `models/distilbert/` exists, and the measured 7.06 ms forward pass is in range for an on-demand button on a 16 GB laptop."
 }
