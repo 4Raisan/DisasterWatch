@@ -1,0 +1,180 @@
+{
+  "model": "logreg_tfidf",
+  "status": "measured",
+  "display_name": "Logistic regression",
+  "family": "classical",
+  "probability_method": "LogisticRegression.predict_proba (lbfgs)",
+  "hyperparameters": {
+    "tfidf": {
+      "lowercase": true,
+      "ngram_range": [
+        1,
+        2
+      ],
+      "min_df": 2,
+      "max_features": 20000,
+      "sublinear_tf": true,
+      "strip_accents": null,
+      "token_pattern": "[@#]?[A-Za-z0-9_]+",
+      "dtype": "float64"
+    },
+    "nb_alpha": null,
+    "logistic_regression": {
+      "alpha": 1.0,
+      "solver": "lbfgs",
+      "max_iter": 1000,
+      "random_state": 42
+    },
+    "linear_svc": null
+  },
+  "definitions": {
+    "train_loss": "log_loss of predict_proba on the training split after fit",
+    "train_accuracy": "accuracy of predict() on the training split after fit"
+  },
+  "train_loss": 0.4267427839549763,
+  "train_accuracy": 0.895,
+  "train_metrics": {
+    "n": 1800,
+    "accuracy": 0.895,
+    "precision_disaster": 0.9565217391304348,
+    "recall_disaster": 0.7782312925170068,
+    "f1_disaster": 0.8582145536384096,
+    "f1_macro": 0.8874222305024866,
+    "roc_auc": 0.9682974034684295,
+    "roc_auc_error": null,
+    "log_loss": 0.4267427839549763,
+    "tn": 1039,
+    "fp": 26,
+    "fn": 163,
+    "tp": 572,
+    "errors": 189,
+    "correct": 1611,
+    "accuracy_wilson95": [
+      0.8799868315946603,
+      0.9083307235609587
+    ],
+    "confusion_matrix_labels": [
+      0,
+      1
+    ],
+    "confusion_matrix": [
+      [
+        1039,
+        26
+      ],
+      [
+        163,
+        572
+      ]
+    ]
+  },
+  "validation_metrics": {
+    "n": 300,
+    "accuracy": 0.7733333333333333,
+    "precision_disaster": 0.8,
+    "recall_disaster": 0.5901639344262295,
+    "f1_disaster": 0.6792452830188679,
+    "f1_macro": 0.7519937755300525,
+    "roc_auc": 0.8638791674341499,
+    "roc_auc_error": null,
+    "log_loss": 0.5105431131904836,
+    "tn": 160,
+    "fp": 18,
+    "fn": 50,
+    "tp": 72,
+    "errors": 68,
+    "correct": 232,
+    "accuracy_wilson95": [
+      0.7226736931316665,
+      0.8170812318029047
+    ],
+    "confusion_matrix_labels": [
+      0,
+      1
+    ],
+    "confusion_matrix": [
+      [
+        160,
+        18
+      ],
+      [
+        50,
+        72
+      ]
+    ]
+  },
+  "test_metrics": {
+    "n": 250,
+    "accuracy": 0.748,
+    "precision_disaster": 0.76,
+    "recall_disaster": 0.5588235294117647,
+    "f1_disaster": 0.6440677966101694,
+    "f1_macro": 0.7245106784908433,
+    "roc_auc": 0.7990858505564388,
+    "roc_auc_error": null,
+    "log_loss": 0.5515096135220908,
+    "tn": 130,
+    "fp": 18,
+    "fn": 45,
+    "tp": 57,
+    "errors": 63,
+    "correct": 187,
+    "accuracy_wilson95": [
+      0.6907047090119511,
+      0.7977889027522356
+    ],
+    "confusion_matrix_labels": [
+      0,
+      1
+    ],
+    "confusion_matrix": [
+      [
+        130,
+        18
+      ],
+      [
+        45,
+        57
+      ]
+    ]
+  },
+  "train_seconds": 0.10182762499994169,
+  "inference": {
+    "device": "cpu",
+    "batch_size": 1,
+    "warmup_runs": 5,
+    "timed_runs": 20,
+    "median_seconds": 0.0004176434999862977,
+    "min_seconds": 0.00039879900009509583,
+    "max_seconds": 0.0004584719999911613,
+    "seconds": [
+      0.00044023200007359264,
+      0.00044101100002080784,
+      0.00041313999986414274,
+      0.00044074999982512963,
+      0.0004182870000022376,
+      0.0004066850001436251,
+      0.00040658600005372136,
+      0.00040672000000085973,
+      0.00042628000005606737,
+      0.0004137099999752536,
+      0.00041699999997035775,
+      0.00039879900009509583,
+      0.0004584719999911613,
+      0.00043714999992516823,
+      0.000418685000113328,
+      0.0004115330000331596,
+      0.000449645000117016,
+      0.0004259800000454561,
+      0.00040851600010682887,
+      0.0004041849999794067
+    ],
+    "includes_vectorizer": true
+  },
+  "model_size_bytes": 213709,
+  "model_path": "/agent/repos/DisasterWatch/models/logreg_tfidf/pipeline.joblib",
+  "rss_before_fit_bytes": 390381568,
+  "peak_rss_bytes": 402042880,
+  "gpu_vram": "not measured (classical model, CPU only)",
+  "vocab_size": 4665
+}

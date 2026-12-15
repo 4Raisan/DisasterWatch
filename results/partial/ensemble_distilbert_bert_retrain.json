@@ -1,0 +1,270 @@
+{
+  "model": "ensemble_distilbert_bert_retrain",
+  "status": "measured",
+  "display_name": "Ensemble (DistilBERT+BERT-base retrain)",
+  "family": "ensemble",
+  "probability_method": "Soft vote: distilbert_weight * P_distilbert + bert_base_retrain_weight * P_bert_base_retrain. Weights chosen by validation macro-F1 on a 0.1 grid before any test metric was computed.",
+  "hyperparameters": {
+    "members": [
+      "distilbert-base-uncased",
+      "bert-base-uncased"
+    ],
+    "member_keys": [
+      "distilbert",
+      "bert_base_retrain"
+    ],
+    "grid_step": 0.1,
+    "selection_metric": "validation macro-F1",
+    "tie_break": [
+      "validation accuracy",
+      "validation disaster F1",
+      "weight closer to 0.5"
+    ],
+    "threshold": 0.5,
+    "chosen": {
+      "distilbert_weight": 0.7,
+      "bert_base_retrain_weight": 0.3,
+      "val_f1_macro": 0.8647695881829425,
+      "val_accuracy": 0.87,
+      "val_f1_disaster": 0.8381742738589212
+    }
+  },
+  "weight_grid_validation_only": [
+    {
+      "distilbert_weight": 0.0,
+      "bert_base_retrain_weight": 1.0,
+      "val_f1_macro": 0.8553121124431583,
+      "val_accuracy": 0.86,
+      "val_f1_disaster": 0.8292682926829268
+    },
+    {
+      "distilbert_weight": 0.1,
+      "bert_base_retrain_weight": 0.9,
+      "val_f1_macro": 0.8553121124431583,
+      "val_accuracy": 0.86,
+      "val_f1_disaster": 0.8292682926829268
+    },
+    {
+      "distilbert_weight": 0.2,
+      "bert_base_retrain_weight": 0.8,
+      "val_f1_macro": 0.8585800517390054,
+      "val_accuracy": 0.8633333333333333,
+      "val_f1_disaster": 0.8326530612244898
+    },
+    {
+      "distilbert_weight": 0.3,
+      "bert_base_retrain_weight": 0.7,
+      "val_f1_macro": 0.8585800517390054,
+      "val_accuracy": 0.8633333333333333,
+      "val_f1_disaster": 0.8326530612244898
+    },
+    {
+      "distilbert_weight": 0.4,
+      "bert_base_retrain_weight": 0.6,
+      "val_f1_macro": 0.8585800517390054,
+      "val_accuracy": 0.8633333333333333,
+      "val_f1_disaster": 0.8326530612244898
+    },
+    {
+      "distilbert_weight": 0.5,
+      "bert_base_retrain_weight": 0.5,
+      "val_f1_macro": 0.8516815176774936,
+      "val_accuracy": 0.8566666666666667,
+      "val_f1_disaster": 0.8244897959183674
+    },
+    {
+      "distilbert_weight": 0.6,
+      "bert_base_retrain_weight": 0.4,
+      "val_f1_macro": 0.8549456621845644,
+      "val_accuracy": 0.86,
+      "val_f1_disaster": 0.8278688524590164
+    },
+    {
+      "distilbert_weight": 0.7,
+      "bert_base_retrain_weight": 0.3,
+      "val_f1_macro": 0.8647695881829425,
+      "val_accuracy": 0.87,
+      "val_f1_disaster": 0.8381742738589212
+    },
+    {
+      "distilbert_weight": 0.8,
+      "bert_base_retrain_weight": 0.2,
+      "val_f1_macro": 0.861489450113117,
+      "val_accuracy": 0.8666666666666667,
+      "val_f1_disaster": 0.8347107438016529
+    },
+    {
+      "distilbert_weight": 0.9,
+      "bert_base_retrain_weight": 0.1,
+      "val_f1_macro": 0.861489450113117,
+      "val_accuracy": 0.8666666666666667,
+      "val_f1_disaster": 0.8347107438016529
+    },
+    {
+      "distilbert_weight": 1.0,
+      "bert_base_retrain_weight": 0.0,
+      "val_f1_macro": 0.8643934213423892,
+      "val_accuracy": 0.87,
+      "val_f1_disaster": 0.8368200836820083
+    }
+  ],
+  "definitions": {
+    "train_loss": "log_loss of the frozen ensemble on the training split; weights were not fit to this loss",
+    "train_accuracy": "accuracy of the frozen ensemble on the training split",
+    "train_seconds": "wall clock of the validation weight search only, not member fine-tuning"
+  },
+  "train_loss": 0.24476970666302653,
+  "train_accuracy": 0.9166666666666666,
+  "train_metrics": {
+    "n": 1800,
+    "accuracy": 0.9166666666666666,
+    "precision_disaster": 0.922077922077922,
+    "recall_disaster": 0.8693877551020408,
+    "f1_disaster": 0.8949579831932774,
+    "f1_macro": 0.9129486048563071,
+    "roc_auc": 0.9597368337006164,
+    "roc_auc_error": null,
+    "log_loss": 0.24476970666302653,
+    "tn": 1011,
+    "fp": 54,
+    "fn": 96,
+    "tp": 639,
+    "errors": 150,
+    "correct": 1650,
+    "accuracy_wilson95": [
+      0.9029937203596804,
+      0.9285648821251496
+    ],
+    "confusion_matrix_labels": [
+      0,
+      1
+    ],
+    "confusion_matrix": [
+      [
+        1011,
+        54
+      ],
+      [
+        96,
+        639
+      ]
+    ]
+  },
+  "validation_metrics": {
+    "n": 300,
+    "accuracy": 0.87,
+    "precision_disaster": 0.8487394957983193,
+    "recall_disaster": 0.8278688524590164,
+    "f1_disaster": 0.8381742738589212,
+    "f1_macro": 0.8647695881829425,
+    "roc_auc": 0.9271965371154909,
+    "roc_auc_error": null,
+    "log_loss": 0.3277023764197647,
+    "tn": 160,
+    "fp": 18,
+    "fn": 21,
+    "tp": 101,
+    "errors": 39,
+    "correct": 261,
+    "accuracy_wilson95": [
+      0.8272186992368379,
+      0.9034251625648376
+    ],
+    "confusion_matrix_labels": [
+      0,
+      1
+    ],
+    "confusion_matrix": [
+      [
+        160,
+        18
+      ],
+      [
+        21,
+        101
+      ]
+    ]
+  },
+  "test_metrics": {
+    "n": 250,
+    "accuracy": 0.808,
+    "precision_disaster": 0.77,
+    "recall_disaster": 0.7549019607843137,
+    "f1_disaster": 0.7623762376237624,
+    "f1_macro": 0.8006512060602033,
+    "roc_auc": 0.8653948065712771,
+    "roc_auc_error": null,
+    "log_loss": 0.4757833792605089,
+    "tn": 125,
+    "fp": 23,
+    "fn": 25,
+    "tp": 77,
+    "errors": 48,
+    "correct": 202,
+    "accuracy_wilson95": [
+      0.7546609408206536,
+      0.8520166092735785
+    ],
+    "confusion_matrix_labels": [
+      0,
+      1
+    ],
+    "confusion_matrix": [
+      [
+        125,
+        23
+      ],
+      [
+        25,
+        77
+      ]
+    ]
+  },
+  "train_seconds": 0.03633706100026757,
+  "model_size_bytes": 707681720,
+  "model_size_note": "Sum of the two member directories. The ensemble adds only a weight JSON; member bytes are not a third copy of the weights.",
+  "weight_file_bytes": 169,
+  "peak_rss_bytes": 1040510976,
+  "rss_before_fit_bytes": 384606208,
+  "gpu_vram": "not measured (weight search is NumPy on CPU)",
+  "inference": {
+    "device": "cpu",
+    "batch_size": 1,
+    "warmup_runs": 5,
+    "timed_runs": 20,
+    "median_seconds": 0.030737260000023525,
+    "min_seconds": 0.029749786000138556,
+    "max_seconds": 0.035643895999783126,
+    "seconds": [
+      0.03074286400078563,
+      0.03121858400027122,
+      0.03181506600049033,
+      0.03073165599926142,
+      0.030808333999630122,
+      0.032164924000426254,
+      0.030803935000221827,
+      0.03174007300003723,
+      0.029930285000773438,
+      0.030385371000193118,
+      0.03013170199938031,
+      0.032160916999600886,
+      0.03028631500001211,
+      0.029749786000138556,
+      0.03162093799983268,
+      0.035643895999783126,
+      0.030390670000087994,
+      0.0304689149998012,
+      0.03007506199992349,
+      0.030435978000241448
+    ],
+    "includes_tokenization": true,
+    "sequential_member_forwards": true,
+    "members": [
+      "distilbert",
+      "bert_base_retrain"
+    ],
+    "rss_before_bytes": 384630784,
+    "peak_rss_bytes": 1040510976,
+    "note": "Both members are loaded and run one after the other on CPU. Median is the full soft vote."
+  }
+}

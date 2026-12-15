@@ -1,0 +1,207 @@
+{
+  "model": "bertweet",
+  "status": "measured",
+  "display_name": "BERTweet",
+  "family": "transformer",
+  "hf_name": "vinai/bertweet-base",
+  "probability_method": "softmax over the two-class head; positive class is index 1",
+  "hyperparameters": {
+    "pretrained": "vinai/bertweet-base",
+    "epochs": 2,
+    "max_length": 128,
+    "batch_size": 8,
+    "learning_rate": 2e-05,
+    "weight_decay": 0.01,
+    "warmup_ratio": 0.1,
+    "warmup_steps": 45,
+    "total_steps": 450,
+    "max_grad_norm": 1.0,
+    "optimizer": "torch.optim.AdamW",
+    "scheduler": "linear warmup then linear decay",
+    "mixed_precision": false,
+    "precision": "fp32",
+    "device": "cpu",
+    "threshold": 0.5,
+    "tokenizer": {
+      "class": "BertweetTokenizer",
+      "use_fast": false,
+      "normalization": true,
+      "note": "BERTweet slow tokenizer with normalization=True. Mentions become @USER. Tokens that start with 'http' (including the shared 'httpurl' replacement) become HTTPURL. Hashtags are kept."
+    },
+    "early_stopping": false,
+    "weights_used": "final epoch (no epoch was selected on the test set)"
+  },
+  "definitions": {
+    "train_loss": "mean cross-entropy over training examples in the last epoch, dropout on",
+    "train_accuracy": "argmax accuracy over the same last-epoch forwards, dropout on",
+    "train_accuracy_eval_mode": "full training-split pass after the last epoch, dropout off"
+  },
+  "epoch_history": [
+    {
+      "epoch": 1,
+      "train_loss": 0.5094848063588142,
+      "train_accuracy_dropout_on": 0.75,
+      "examples": 1800
+    },
+    {
+      "epoch": 2,
+      "train_loss": 0.36100326185425125,
+      "train_accuracy_dropout_on": 0.8716666666666667,
+      "examples": 1800
+    }
+  ],
+  "train_loss": 0.36100326185425125,
+  "train_accuracy": 0.8716666666666667,
+  "train_accuracy_eval_mode": 0.8977777777777778,
+  "train_metrics_eval_mode": {
+    "n": 1800,
+    "accuracy": 0.8977777777777778,
+    "precision_disaster": 0.9045521292217328,
+    "recall_disaster": 0.8380952380952381,
+    "f1_disaster": 0.8700564971751412,
+    "f1_macro": 0.8929037064630285,
+    "roc_auc": 0.9521158698221074,
+    "roc_auc_error": null,
+    "log_loss": 0.29311044272815273,
+    "tn": 1000,
+    "fp": 65,
+    "fn": 119,
+    "tp": 616,
+    "errors": 184,
+    "correct": 1616,
+    "accuracy_wilson95": [
+      0.8829247783020648,
+      0.9109365008701196
+    ],
+    "confusion_matrix_labels": [
+      0,
+      1
+    ],
+    "confusion_matrix": [
+      [
+        1000,
+        65
+      ],
+      [
+        119,
+        616
+      ]
+    ]
+  },
+  "validation_metrics": {
+    "n": 300,
+    "accuracy": 0.8766666666666667,
+    "precision_disaster": 0.8695652173913043,
+    "recall_disaster": 0.819672131147541,
+    "f1_disaster": 0.8438818565400844,
+    "f1_macro": 0.8709767409422184,
+    "roc_auc": 0.9296831829066127,
+    "roc_auc_error": null,
+    "log_loss": 0.3523772048610359,
+    "tn": 163,
+    "fp": 15,
+    "fn": 22,
+    "tp": 100,
+    "errors": 37,
+    "correct": 263,
+    "accuracy_wilson95": [
+      0.8346254157811881,
+      0.9091832002871845
+    ],
+    "confusion_matrix_labels": [
+      0,
+      1
+    ],
+    "confusion_matrix": [
+      [
+        163,
+        15
+      ],
+      [
+        22,
+        100
+      ]
+    ]
+  },
+  "test_metrics": {
+    "n": 250,
+    "accuracy": 0.792,
+    "precision_disaster": 0.7551020408163265,
+    "recall_disaster": 0.7254901960784313,
+    "f1_disaster": 0.74,
+    "f1_macro": 0.7833333333333333,
+    "roc_auc": 0.8355193428722841,
+    "roc_auc_error": null,
+    "log_loss": 0.5886773064936306,
+    "tn": 124,
+    "fp": 24,
+    "fn": 28,
+    "tp": 74,
+    "errors": 52,
+    "correct": 198,
+    "accuracy_wilson95": [
+      0.7374548978246092,
+      0.8377069353816109
+    ],
+    "confusion_matrix_labels": [
+      0,
+      1
+    ],
+    "confusion_matrix": [
+      [
+        124,
+        24
+      ],
+      [
+        28,
+        74
+      ]
+    ]
+  },
+  "train_seconds": 720.6588697980001,
+  "train_seconds_scope": "Wall clock of the fine-tuning loop only. Pretrained-weight download and the post-training eval/inference passes are excluded.",
+  "inference": {
+    "device": "cpu",
+    "batch_size": 1,
+    "warmup_runs": 5,
+    "timed_runs": 20,
+    "median_seconds": 0.015700106999815944,
+    "min_seconds": 0.015489862999856996,
+    "max_seconds": 0.023697143000163123,
+    "seconds": [
+      0.023697143000163123,
+      0.01806305600007363,
+      0.015830836999839448,
+      0.015683355000192023,
+      0.015533458999925642,
+      0.015610113000093406,
+      0.015607125000087763,
+      0.01578250000011394,
+      0.015623365999999805,
+      0.01575784300007399,
+      0.015711664000036762,
+      0.015709058999846093,
+      0.015640523999991274,
+      0.015740289999939705,
+      0.015691154999785795,
+      0.015671256000132416,
+      0.015489862999856996,
+      0.015815585999916948,
+      0.015750872000126037,
+      0.01560237499984396
+    ],
+    "includes_tokenization": true,
+    "note": "Timed on CPU after moving the trained model to CPU, even if training used CUDA."
+  },
+  "model_size_bytes": 541554854,
+  "model_path": "/agent/repos/DisasterWatch/models/bertweet",
+  "rss_before_load_bytes": 482713600,
+  "rss_after_load_bytes": 1074999296,
+  "peak_rss_bytes": 4159676416,
+  "gpu": {
+    "cuda_available": false,
+    "device_name": null,
+    "vram": "not measured (no CUDA device; nvidia-smi is not available and torch.cuda.is_available() is false)"
+  },
+  "finished_epochs": 2
+}
