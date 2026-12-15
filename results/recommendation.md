@@ -2,6 +2,17 @@ Use fine-tuned DistilBERT as the classifier. On the shared 250-tweet test split 
 
 Logistic regression stays in the project as the explanation baseline, not as the final classifier. Its coefficients and SHAP values are immediate and show the real linear cues (disaster content words mixed with pronouns and function words). The linear SVM had a training accuracy of 0.993 against a test accuracy of 0.756, so it is a weak choice for a demo even though its test F1 is the best of the three TF-IDF models. Naive Bayes' disaster recall was 0.44 (57 false negatives).
 
-`vinai/bertweet-base` was not fine-tuned: Hugging Face returned 401 because the repo is gated (`GatedRepoError` on `config.json`). The ensemble was not fit, because it needs that member. If a later Colab run, after the student accepts the model terms and sets `HF_TOKEN`, finishes BERTweet, the notebook will choose the soft-vote weight on validation macro-F1 and only then score the test split. No BERTweet or ensemble number is claimed from this run.
+`vinai/bertweet-base` was not fine-tuned. A retry on 15 Dec 2026 found no `HF_TOKEN` or `HUGGING_FACE_HUB_TOKEN` in the environment, so `huggingface-cli login` was not run. Hugging Face still returned HTTP 401 for `https://huggingface.co/vinai/bertweet-base/resolve/main/config.json` (request id `Root=1-6b211aa6-493b1d35131ec6550fb9e975`): "Access to model vinai/bertweet-base is restricted. You must have access to it and be authenticated to access it. Please log in."
+
+Hosts checked for the same weights did not return a complete checkpoint:
+
+- `https://public.vinai.io/BERTweet_base_fairseq.tar.gz` and `https://public.vinai.io/BERTweet_base_transformers.tar.gz`: curl: Could not resolve host: public.vinai.io
+- `https://hf-mirror.com/vinai/bertweet-base/resolve/main/config.json`: HTTP 308 to huggingface.co, then HTTP 401
+- `http://web.archive.org/web/20220312085051id_/https://public.vinai.io/BERTweet_base_fairseq.tar.gz`: warning 299 wayback content truncated by "time"; content-length 1237836670; downloaded 247698005 bytes; curl: (18) transfer closed with 990138665 bytes remaining to read. Partial md5 `4c4bf1a78a240c8215db290457826915`. The VinAI README md5 of the complete tarball is `692cd647e630c9f5de5d3a6ccfea6eb2`. The Wayback CDX index has no snapshot of `BERTweet_base_transformers.tar.gz`.
+- `https://pirateface.co/api/ws/vinai/bertweet-base/b349c1243407b0dcffeabb2337497477286e27ab/pytorch_model.bin`: HTTP 302 to the Hugging Face resolve URL, then HTTP 401
+- aria2c `magnet:?xt=urn:btih:8f9a96a0b2570efad5af2d7d72e37b7291a9790c`: metadata download not complete (0B), stopped by `--bt-stop-timeout`, exit status 7
+- `https://www.modelscope.cn/api/v1/models/vinai/bertweet-base`: HTTP 404, "获取模型信息失败，信息：record not found"
+
+No other architecture was trained in place of BERTweet. The ensemble was not fit, because `bertweet_validation_proba.npy` is missing. No BERTweet or ensemble test score is claimed.
 
 A free T4 was not used here, so T4 minutes are not measured. The same 2-epoch, length-128, batch-8 loop is in the notebook and turns on fp16 when CUDA is present. CPU inference for DistilBERT already ran offline with no API. The Streamlit file loads the three classical pipelines and was exercised with Streamlit's AppTest, not in a browser; it does not load DistilBERT yet. Adding that load is a small local change once `models/distilbert/` exists, and the measured 7.33 ms forward pass is in range for an on-demand button on a 16 GB laptop.
