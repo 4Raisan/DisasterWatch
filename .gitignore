@@ -13,7 +13,6 @@ models/**/*.h5
 *.pt
 *.onnx
 *.ckpt
-results/probs/
 results/logs/
 results/xai/*.html
 wandb/
