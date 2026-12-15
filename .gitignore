@@ -1,0 +1,24 @@
+.venv/
+__pycache__/
+*.pyc
+.ipynb_checkpoints/
+data/raw/
+data/hf_cache/
+# Fine-tuned transformer folders are hundreds of MB. Classical joblib pipelines are small and kept.
+models/distilbert/
+models/bert_base/
+models/bertweet/
+models/ensemble/
+models/**/*.safetensors
+models/**/*.bin
+models/**/*.h5
+*.safetensors
+*.bin
+*.pt
+*.onnx
+*.ckpt
+results/probs/
+results/logs/
+results/xai/*.html
+wandb/
+.cache/

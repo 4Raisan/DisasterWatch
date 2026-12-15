@@ -1,0 +1,207 @@
+{
+  "model": "distilbert",
+  "status": "measured",
+  "display_name": "DistilBERT",
+  "family": "transformer",
+  "hf_name": "distilbert-base-uncased",
+  "probability_method": "softmax over the two-class head; positive class is index 1",
+  "hyperparameters": {
+    "pretrained": "distilbert-base-uncased",
+    "epochs": 2,
+    "max_length": 128,
+    "batch_size": 8,
+    "learning_rate": 2e-05,
+    "weight_decay": 0.01,
+    "warmup_ratio": 0.1,
+    "warmup_steps": 45,
+    "total_steps": 450,
+    "max_grad_norm": 1.0,
+    "optimizer": "torch.optim.AdamW",
+    "scheduler": "linear warmup then linear decay",
+    "mixed_precision": false,
+    "precision": "fp32",
+    "device": "cpu",
+    "threshold": 0.5,
+    "tokenizer": {
+      "class": "DistilBertTokenizerFast",
+      "use_fast": true,
+      "normalization": false,
+      "note": "AutoTokenizer defaults. Uncased models lowercase inside the tokenizer."
+    },
+    "early_stopping": false,
+    "weights_used": "final epoch (no epoch was selected on the test set)"
+  },
+  "definitions": {
+    "train_loss": "mean cross-entropy over training examples in the last epoch, dropout on",
+    "train_accuracy": "argmax accuracy over the same last-epoch forwards, dropout on",
+    "train_accuracy_eval_mode": "full training-split pass after the last epoch, dropout off"
+  },
+  "epoch_history": [
+    {
+      "epoch": 1,
+      "train_loss": 0.5007465550634596,
+      "train_accuracy_dropout_on": 0.7677777777777778,
+      "examples": 1800
+    },
+    {
+      "epoch": 2,
+      "train_loss": 0.32924239969915814,
+      "train_accuracy_dropout_on": 0.8794444444444445,
+      "examples": 1800
+    }
+  ],
+  "train_loss": 0.32924239969915814,
+  "train_accuracy": 0.8794444444444445,
+  "train_accuracy_eval_mode": 0.9138888888888889,
+  "train_metrics_eval_mode": {
+    "n": 1800,
+    "accuracy": 0.9138888888888889,
+    "precision_disaster": 0.9166666666666666,
+    "recall_disaster": 0.8680272108843538,
+    "f1_disaster": 0.8916841369671559,
+    "f1_macro": 0.9101113169851915,
+    "roc_auc": 0.9533799623135639,
+    "roc_auc_error": null,
+    "log_loss": 0.25880277538635627,
+    "tn": 1007,
+    "fp": 58,
+    "fn": 97,
+    "tp": 638,
+    "errors": 155,
+    "correct": 1645,
+    "accuracy_wilson95": [
+      0.900031538886714,
+      0.9259833395815505
+    ],
+    "confusion_matrix_labels": [
+      0,
+      1
+    ],
+    "confusion_matrix": [
+      [
+        1007,
+        58
+      ],
+      [
+        97,
+        638
+      ]
+    ]
+  },
+  "validation_metrics": {
+    "n": 300,
+    "accuracy": 0.87,
+    "precision_disaster": 0.8547008547008547,
+    "recall_disaster": 0.819672131147541,
+    "f1_disaster": 0.8368200836820083,
+    "f1_macro": 0.8643934213423892,
+    "roc_auc": 0.9184932768465648,
+    "roc_auc_error": null,
+    "log_loss": 0.34917561772748446,
+    "tn": 161,
+    "fp": 17,
+    "fn": 22,
+    "tp": 100,
+    "errors": 39,
+    "correct": 261,
+    "accuracy_wilson95": [
+      0.8272186992368379,
+      0.9034251625648376
+    ],
+    "confusion_matrix_labels": [
+      0,
+      1
+    ],
+    "confusion_matrix": [
+      [
+        161,
+        17
+      ],
+      [
+        22,
+        100
+      ]
+    ]
+  },
+  "test_metrics": {
+    "n": 250,
+    "accuracy": 0.812,
+    "precision_disaster": 0.7777777777777778,
+    "recall_disaster": 0.7549019607843137,
+    "f1_disaster": 0.7661691542288557,
+    "f1_macro": 0.8044892593886753,
+    "roc_auc": 0.8583730789613142,
+    "roc_auc_error": null,
+    "log_loss": 0.49270768931411274,
+    "tn": 126,
+    "fp": 22,
+    "fn": 25,
+    "tp": 77,
+    "errors": 47,
+    "correct": 203,
+    "accuracy_wilson95": [
+      0.7589815771806265,
+      0.8555749021356085
+    ],
+    "confusion_matrix_labels": [
+      0,
+      1
+    ],
+    "confusion_matrix": [
+      [
+        126,
+        22
+      ],
+      [
+        25,
+        77
+      ]
+    ]
+  },
+  "train_seconds": 431.037380731,
+  "train_seconds_scope": "Wall clock of the fine-tuning loop only. Pretrained-weight download and the post-training eval/inference passes are excluded.",
+  "inference": {
+    "device": "cpu",
+    "batch_size": 1,
+    "warmup_runs": 5,
+    "timed_runs": 20,
+    "median_seconds": 0.007331261999979688,
+    "min_seconds": 0.007189271000015651,
+    "max_seconds": 0.010922113999868088,
+    "seconds": [
+      0.007471633000022848,
+      0.007399407000093561,
+      0.00734013800001776,
+      0.007444742000188853,
+      0.007374342000048273,
+      0.0072834739999052545,
+      0.007366460999946867,
+      0.0073696910001217475,
+      0.007438827999976638,
+      0.007211536999875534,
+      0.0072751349998725345,
+      0.00729268600002797,
+      0.007217604000061328,
+      0.007189271000015651,
+      0.007305621999876166,
+      0.0072141499999816006,
+      0.007202207000091221,
+      0.007333055999879434,
+      0.007329468000079942,
+      0.010922113999868088
+    ],
+    "includes_tokenization": true,
+    "note": "Timed on CPU after moving the trained model to CPU, even if training used CUDA."
+  },
+  "model_size_bytes": 268777760,
+  "model_path": "/agent/repos/DisasterWatch/models/distilbert",
+  "rss_before_load_bytes": 485466112,
+  "rss_after_load_bytes": 516972544,
+  "peak_rss_bytes": 2283634688,
+  "gpu": {
+    "cuda_available": false,
+    "device_name": null,
+    "vram": "not measured (no CUDA device; nvidia-smi is not available and torch.cuda.is_available() is false)"
+  },
+  "finished_epochs": 2
+}

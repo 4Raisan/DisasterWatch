@@ -1,0 +1,56 @@
+{
+  "examples": [
+    {
+      "id": 4768,
+      "target": 1,
+      "text": "Red Cross re-opens shelter at Bickleton School after 25 homes evacuated in &amp; around Roosevelt WA due to wildfire. #LiveOnK2",
+      "n_chars": 127,
+      "reason": "actual disaster description"
+    },
+    {
+      "id": 5524,
+      "target": 1,
+      "text": "Today (August 6th) is the 70th anniversary of A-Bomb 'Little Boy' been dropped on Hiroshima.70000 killed outright as the city was flattened",
+      "n_chars": 139,
+      "reason": "actual disaster description"
+    },
+    {
+      "id": 82,
+      "target": 0,
+      "text": "They sky was ablaze tonight in Los Angeles. I'm expecting IG and FB to be filled with sunset shots if I know my peeps!!",
+      "n_chars": 119,
+      "reason": "figurative or non-disaster ablaze"
+    },
+    {
+      "id": 2386,
+      "target": 0,
+      "text": "My portable closet has collapsed 3x and it finally broke and my mom said 'maybe u should get rid of some clothes' lol how about no",
+      "n_chars": 130,
+      "reason": "slang"
+    },
+    {
+      "id": 7952,
+      "target": 1,
+      "text": "Yay I can feel the wind gearing up for a rainstorm in #Vancouver!! Bring it on #drought #deadgrassandflowers #wildfires",
+      "n_chars": 119,
+      "reason": "hashtags"
+    },
+    {
+      "id": 62,
+      "target": 0,
+      "text": "Had an awesome time visiting the CFC head office the ancop site and ablaze. Thanks to Tita Vida for taking care of us ??",
+      "n_chars": 120,
+      "reason": "misleading or ambiguous disaster wording"
+    },
+    {
+      "id": 4356,
+      "target": 1,
+      "text": "Some of the aftershocks can be just as big as the initial earthquake.~ httpurl",
+      "n_chars": 78,
+      "reason": "earthquake wording (no not-disaster earthquake tweet is in this test split)"
+    }
+  ],
+  "selection_notes": [
+    "No held-out test tweet matched the rule for: non-disaster use of earthquake"
+  ]
+}

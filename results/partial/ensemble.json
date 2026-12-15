@@ -1,0 +1,7 @@
+{
+  "model": "ensemble",
+  "status": "failed",
+  "display_name": "Ensemble (DistilBERT+BERTweet)",
+  "error": "FileNotFoundError: Cannot build the ensemble: bertweet_validation_proba.npy is missing. The member model did not finish.",
+  "traceback": "Traceback (most recent call last):\n  File \"/agent/repos/DisasterWatch/scripts/train_one.py\", line 139, in main\n    result = train(args.model)\n             ^^^^^^^^^^^^^^^^^\n  File \"/agent/repos/DisasterWatch/scripts/train_one.py\", line 85, in train\n    raise FileNotFoundError(\nFileNotFoundError: Cannot build the ensemble: bertweet_validation_proba.npy is missing. The member model did not finish.\n"
+}

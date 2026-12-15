@@ -1,0 +1,11 @@
+{
+  "summary": "Exercised with Streamlit's AppTest on 15 Dec 2026 (UTC), not a manual browser session. A wildfire sentence was entered and Classify was clicked. Multinomial NB, logistic regression, and linear SVM all loaded from models/ and returned the disaster label, with P(disaster) 0.726, 0.713, and 0.954. The on-demand LIME checkbox rendered and was not clicked in this check. No paid API was called.",
+  "method": "streamlit.testing.v1.AppTest",
+  "browser_user_test": false,
+  "input": "Forest fire near the school, people are evacuating #wildfire",
+  "outputs": [
+    {"model": "multinomial_nb", "label": "disaster", "p_disaster": 0.726},
+    {"model": "logreg_tfidf", "label": "disaster", "p_disaster": 0.713},
+    {"model": "linear_svc", "label": "disaster", "p_disaster": 0.954}
+  ]
+}

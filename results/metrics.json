@@ -1,0 +1,2672 @@
+{
+  "dataset": {
+    "raw": {
+      "source_url": "https://raw.githubusercontent.com/Krishnarohith10/nlp-getting-started/master/train.csv",
+      "source_page": "https://github.com/Krishnarohith10/nlp-getting-started/blob/master/train.csv",
+      "kaggle_page": "https://www.kaggle.com/competitions/nlp-getting-started/data",
+      "path": "/agent/repos/DisasterWatch/data/raw/train.csv",
+      "bytes": 987712,
+      "rows": 7613,
+      "columns": [
+        "id",
+        "keyword",
+        "location",
+        "text",
+        "target"
+      ],
+      "class_counts_raw": {
+        "0": 4342,
+        "1": 3271
+      },
+      "id_min": 1,
+      "id_max": 10873,
+      "null_text": 0,
+      "null_keyword": 61,
+      "null_location": 2533,
+      "verified_against_known_kaggle_train_counts": true,
+      "note": "Labelled train.csv only. The Kaggle competition test.csv is unlabelled and is not used."
+    },
+    "cleaning": {
+      "rows_start": 7613,
+      "dropped_missing_or_blank_text": 0,
+      "dropped_empty_after_light_clean": 0,
+      "dropped_bad_target": 0,
+      "duplicate_raw_text_rows_before_conflict_filter": 110,
+      "conflicting_label_texts": 64,
+      "rows_removed_for_label_conflict": 228,
+      "rows_removed_as_duplicates": 476,
+      "rows_after_dedup": 6909,
+      "rows_removed_total": 704,
+      "class_counts_after_clean": {
+        "0": 4089,
+        "1": 2820
+      },
+      "cleaning_steps": [
+        "Drop rows with missing or blank text.",
+        "Replace http(s) and www URLs with the token 'httpurl'.",
+        "Collapse whitespace. Do not lowercase, stem, lemmatize, or delete hashtags, mentions, emoji, or slang.",
+        "Do not use keyword or location as model inputs.",
+        "Build a dedupe key from the casefolded cleaned text so capitalization variants cannot cross the split.",
+        "If one dedupe key has both labels, drop every row with that key.",
+        "If one dedupe key remains more than once with the same label, keep the lowest id."
+      ],
+      "dedup_check_before_minus_removed": 6909
+    },
+    "split": {
+      "seed": 42,
+      "use_practical_subset": true,
+      "positive_class": 1,
+      "positive_class_name": "disaster",
+      "cleaned_population": {
+        "n": 6909,
+        "class_counts": {
+          "0": 4089,
+          "1": 2820
+        },
+        "positive_rate": 0.40816326530612246
+      },
+      "protocol": "Stratified practical subset of 2350 cleaned rows (1800 train / 300 validation / 250 held-out test), seed 42.",
+      "target_sizes": {
+        "train": 1800,
+        "validation": 300,
+        "test": 250
+      },
+      "train": {
+        "n": 1800,
+        "class_counts": {
+          "0": 1065,
+          "1": 735
+        },
+        "positive_rate": 0.4083333333333333
+      },
+      "validation": {
+        "n": 300,
+        "class_counts": {
+          "0": 178,
+          "1": 122
+        },
+        "positive_rate": 0.4066666666666667
+      },
+      "test": {
+        "n": 250,
+        "class_counts": {
+          "0": 148,
+          "1": 102
+        },
+        "positive_rate": 0.408
+      },
+      "inference_example": {
+        "id": 4,
+        "text": "Forest fire near La Ronge Sask. Canada",
+        "n_chars": 38
+      }
+    },
+    "features": {
+      "input": "cleaned tweet text only",
+      "unused_columns": [
+        "keyword",
+        "location"
+      ],
+      "target": "target (1 = disaster, 0 = not disaster)"
+    }
+  },
+  "environment": {
+    "python": "3.12.3",
+    "platform": "Linux-6.12.115+-x86_64-with-glibc2.39",
+    "processor": "x86_64",
+    "cpu_count": 4,
+    "ram_total_bytes": 16780607488,
+    "cuda": {
+      "cuda_available": false,
+      "device_name": null,
+      "vram": "not measured (no CUDA device; nvidia-smi is not available and torch.cuda.is_available() is false)"
+    },
+    "numpy": "2.5.5",
+    "pandas": "3.1.2",
+    "sklearn": "1.10.0",
+    "torch": "2.15.0+cpu",
+    "transformers": "4.57.6",
+    "shap": "0.54.1",
+    "lime": "present"
+  },
+  "hyperparameters": {
+    "seed": 42,
+    "practical_subset": true,
+    "train_n": 1800,
+    "val_n": 300,
+    "test_n": 250,
+    "tfidf": {
+      "lowercase": true,
+      "ngram_range": [
+        1,
+        2
+      ],
+      "min_df": 2,
+      "max_features": 20000,
+      "sublinear_tf": true,
+      "strip_accents": null,
+      "token_pattern": "[@#]?[A-Za-z0-9_]+",
+      "dtype": "float64"
+    },
+    "nb_alpha": 1.0,
+    "logistic_regression": {
+      "alpha": 1.0,
+      "solver": "lbfgs",
+      "max_iter": 1000,
+      "random_state": 42
+    },
+    "linear_svc": {
+      "C": 1.0,
+      "dual": "auto",
+      "max_iter": 5000,
+      "random_state": 42
+    },
+    "svm_calibration": {
+      "method": "sigmoid",
+      "cv": 3,
+      "ensemble": false
+    },
+    "transformer_models": {
+      "distilbert": "distilbert-base-uncased",
+      "bert_base": "bert-base-uncased",
+      "bertweet": "vinai/bertweet-base"
+    },
+    "epochs": 2,
+    "max_length": 128,
+    "batch_size": 8,
+    "learning_rate": 2e-05,
+    "weight_decay": 0.01,
+    "warmup_ratio": 0.1,
+    "max_grad_norm": 1.0,
+    "mixed_precision": "fp16 autocast only when CUDA is available; otherwise fp32",
+    "ensemble_grid_step": 0.1,
+    "decision_threshold": 0.5
+  },
+  "models": [
+    {
+      "model": "multinomial_nb",
+      "status": "measured",
+      "display_name": "Multinomial NB",
+      "family": "classical",
+      "probability_method": "MultinomialNB.predict_proba",
+      "hyperparameters": {
+        "tfidf": {
+          "lowercase": true,
+          "ngram_range": [
+            1,
+            2
+          ],
+          "min_df": 2,
+          "max_features": 20000,
+          "sublinear_tf": true,
+          "strip_accents": null,
+          "token_pattern": "[@#]?[A-Za-z0-9_]+",
+          "dtype": "float64"
+        },
+        "nb_alpha": 1.0,
+        "logistic_regression": null,
+        "linear_svc": null
+      },
+      "definitions": {
+        "train_loss": "log_loss of predict_proba on the training split after fit",
+        "train_accuracy": "accuracy of predict() on the training split after fit"
+      },
+      "train_loss": 0.34945187420882573,
+      "train_accuracy": 0.8822222222222222,
+      "train_metrics": {
+        "n": 1800,
+        "accuracy": 0.8822222222222222,
+        "precision_disaster": 0.972875226039783,
+        "recall_disaster": 0.7319727891156462,
+        "f1_disaster": 0.8354037267080745,
+        "f1_macro": 0.8718541124889854,
+        "roc_auc": 0.9642183258279838,
+        "roc_auc_error": null,
+        "log_loss": 0.34945187420882573,
+        "tn": 1050,
+        "fp": 15,
+        "fn": 197,
+        "tp": 538,
+        "errors": 212,
+        "correct": 1588,
+        "accuracy_wilson95": [
+          0.8665102527332849,
+          0.8963061719461327
+        ],
+        "confusion_matrix_labels": [
+          0,
+          1
+        ],
+        "confusion_matrix": [
+          [
+            1050,
+            15
+          ],
+          [
+            197,
+            538
+          ]
+        ]
+      },
+      "validation_metrics": {
+        "n": 300,
+        "accuracy": 0.7733333333333333,
+        "precision_disaster": 0.8857142857142857,
+        "recall_disaster": 0.5081967213114754,
+        "f1_disaster": 0.6458333333333334,
+        "f1_macro": 0.7395833333333334,
+        "roc_auc": 0.86705654816725,
+        "roc_auc_error": null,
+        "log_loss": 0.48497119064620314,
+        "tn": 170,
+        "fp": 8,
+        "fn": 60,
+        "tp": 62,
+        "errors": 68,
+        "correct": 232,
+        "accuracy_wilson95": [
+          0.7226736931316665,
+          0.8170812318029047
+        ],
+        "confusion_matrix_labels": [
+          0,
+          1
+        ],
+        "confusion_matrix": [
+          [
+            170,
+            8
+          ],
+          [
+            60,
+            62
+          ]
+        ]
+      },
+      "test_metrics": {
+        "n": 250,
+        "accuracy": 0.728,
+        "precision_disaster": 0.8035714285714286,
+        "recall_disaster": 0.4411764705882353,
+        "f1_disaster": 0.569620253164557,
+        "f1_macro": 0.6853949219039159,
+        "roc_auc": 0.8016030736618972,
+        "roc_auc_error": null,
+        "log_loss": 0.5375573123396398,
+        "tn": 137,
+        "fp": 11,
+        "fn": 57,
+        "tp": 45,
+        "errors": 68,
+        "correct": 182,
+        "accuracy_wilson95": [
+          0.66969832089097,
+          0.7794006447632017
+        ],
+        "confusion_matrix_labels": [
+          0,
+          1
+        ],
+        "confusion_matrix": [
+          [
+            137,
+            11
+          ],
+          [
+            57,
+            45
+          ]
+        ]
+      },
+      "train_seconds": 0.08750897599998098,
+      "inference": {
+        "device": "cpu",
+        "batch_size": 1,
+        "warmup_runs": 5,
+        "timed_runs": 20,
+        "median_seconds": 0.0007231789999195826,
+        "min_seconds": 0.0005324690000634291,
+        "max_seconds": 0.0008776740000939753,
+        "seconds": [
+          0.00064459899999747,
+          0.0008776740000939753,
+          0.0006336540000120294,
+          0.0005325920001268969,
+          0.0007188549998318194,
+          0.000777730000208976,
+          0.0006930549998287461,
+          0.0005648730000302749,
+          0.0007375300001513097,
+          0.0007571209998786799,
+          0.0007596410000587639,
+          0.0007061839999096264,
+          0.0006258879998313205,
+          0.0007654060000277241,
+          0.0006131400000413123,
+          0.0007886710000093444,
+          0.0007412449999719684,
+          0.0007282890001079068,
+          0.0005324690000634291,
+          0.0007275030000073457
+        ],
+        "includes_vectorizer": true
+      },
+      "model_size_bytes": 325578,
+      "model_path": "/agent/repos/DisasterWatch/models/multinomial_nb/pipeline.joblib",
+      "rss_before_fit_bytes": 390713344,
+      "peak_rss_bytes": 400678912,
+      "gpu_vram": "not measured (classical model, CPU only)",
+      "vocab_size": 4665
+    },
+    {
+      "model": "logreg_tfidf",
+      "status": "measured",
+      "display_name": "Logistic regression",
+      "family": "classical",
+      "probability_method": "LogisticRegression.predict_proba (lbfgs)",
+      "hyperparameters": {
+        "tfidf": {
+          "lowercase": true,
+          "ngram_range": [
+            1,
+            2
+          ],
+          "min_df": 2,
+          "max_features": 20000,
+          "sublinear_tf": true,
+          "strip_accents": null,
+          "token_pattern": "[@#]?[A-Za-z0-9_]+",
+          "dtype": "float64"
+        },
+        "nb_alpha": null,
+        "logistic_regression": {
+          "alpha": 1.0,
+          "solver": "lbfgs",
+          "max_iter": 1000,
+          "random_state": 42
+        },
+        "linear_svc": null
+      },
+      "definitions": {
+        "train_loss": "log_loss of predict_proba on the training split after fit",
+        "train_accuracy": "accuracy of predict() on the training split after fit"
+      },
+      "train_loss": 0.4267427839549763,
+      "train_accuracy": 0.895,
+      "train_metrics": {
+        "n": 1800,
+        "accuracy": 0.895,
+        "precision_disaster": 0.9565217391304348,
+        "recall_disaster": 0.7782312925170068,
+        "f1_disaster": 0.8582145536384096,
+        "f1_macro": 0.8874222305024866,
+        "roc_auc": 0.9682974034684295,
+        "roc_auc_error": null,
+        "log_loss": 0.4267427839549763,
+        "tn": 1039,
+        "fp": 26,
+        "fn": 163,
+        "tp": 572,
+        "errors": 189,
+        "correct": 1611,
+        "accuracy_wilson95": [
+          0.8799868315946603,
+          0.9083307235609587
+        ],
+        "confusion_matrix_labels": [
+          0,
+          1
+        ],
+        "confusion_matrix": [
+          [
+            1039,
+            26
+          ],
+          [
+            163,
+            572
+          ]
+        ]
+      },
+      "validation_metrics": {
+        "n": 300,
+        "accuracy": 0.7733333333333333,
+        "precision_disaster": 0.8,
+        "recall_disaster": 0.5901639344262295,
+        "f1_disaster": 0.6792452830188679,
+        "f1_macro": 0.7519937755300525,
+        "roc_auc": 0.8638791674341499,
+        "roc_auc_error": null,
+        "log_loss": 0.5105431131904836,
+        "tn": 160,
+        "fp": 18,
+        "fn": 50,
+        "tp": 72,
+        "errors": 68,
+        "correct": 232,
+        "accuracy_wilson95": [
+          0.7226736931316665,
+          0.8170812318029047
+        ],
+        "confusion_matrix_labels": [
+          0,
+          1
+        ],
+        "confusion_matrix": [
+          [
+            160,
+            18
+          ],
+          [
+            50,
+            72
+          ]
+        ]
+      },
+      "test_metrics": {
+        "n": 250,
+        "accuracy": 0.748,
+        "precision_disaster": 0.76,
+        "recall_disaster": 0.5588235294117647,
+        "f1_disaster": 0.6440677966101694,
+        "f1_macro": 0.7245106784908433,
+        "roc_auc": 0.7990858505564388,
+        "roc_auc_error": null,
+        "log_loss": 0.5515096135220908,
+        "tn": 130,
+        "fp": 18,
+        "fn": 45,
+        "tp": 57,
+        "errors": 63,
+        "correct": 187,
+        "accuracy_wilson95": [
+          0.6907047090119511,
+          0.7977889027522356
+        ],
+        "confusion_matrix_labels": [
+          0,
+          1
+        ],
+        "confusion_matrix": [
+          [
+            130,
+            18
+          ],
+          [
+            45,
+            57
+          ]
+        ]
+      },
+      "train_seconds": 0.10182762499994169,
+      "inference": {
+        "device": "cpu",
+        "batch_size": 1,
+        "warmup_runs": 5,
+        "timed_runs": 20,
+        "median_seconds": 0.0004176434999862977,
+        "min_seconds": 0.00039879900009509583,
+        "max_seconds": 0.0004584719999911613,
+        "seconds": [
+          0.00044023200007359264,
+          0.00044101100002080784,
+          0.00041313999986414274,
+          0.00044074999982512963,
+          0.0004182870000022376,
+          0.0004066850001436251,
+          0.00040658600005372136,
+          0.00040672000000085973,
+          0.00042628000005606737,
+          0.0004137099999752536,
+          0.00041699999997035775,
+          0.00039879900009509583,
+          0.0004584719999911613,
+          0.00043714999992516823,
+          0.000418685000113328,
+          0.0004115330000331596,
+          0.000449645000117016,
+          0.0004259800000454561,
+          0.00040851600010682887,
+          0.0004041849999794067
+        ],
+        "includes_vectorizer": true
+      },
+      "model_size_bytes": 213709,
+      "model_path": "/agent/repos/DisasterWatch/models/logreg_tfidf/pipeline.joblib",
+      "rss_before_fit_bytes": 390381568,
+      "peak_rss_bytes": 402042880,
+      "gpu_vram": "not measured (classical model, CPU only)",
+      "vocab_size": 4665
+    },
+    {
+      "model": "linear_svc",
+      "status": "measured",
+      "display_name": "Linear SVM",
+      "family": "classical",
+      "probability_method": "CalibratedClassifierCV sigmoid, cv=3, ensemble=False, fit on the training split only. The base LinearSVC is refit on all training rows; the calibrator is fit on out-of-fold decision scores. ROC-AUC uses calibrated predict_proba[:, 1]. Test rows are not used.",
+      "hyperparameters": {
+        "tfidf": {
+          "lowercase": true,
+          "ngram_range": [
+            1,
+            2
+          ],
+          "min_df": 2,
+          "max_features": 20000,
+          "sublinear_tf": true,
+          "strip_accents": null,
+          "token_pattern": "[@#]?[A-Za-z0-9_]+",
+          "dtype": "float64"
+        },
+        "nb_alpha": null,
+        "logistic_regression": null,
+        "linear_svc": {
+          "calibration": {
+            "method": "sigmoid",
+            "cv": 3,
+            "ensemble": false
+          },
+          "base_estimator": "LinearSVC",
+          "base_params": {
+            "C": 1.0,
+            "dual": "auto",
+            "max_iter": 5000,
+            "random_state": 42
+          },
+          "ensemble_flag": false
+        }
+      },
+      "definitions": {
+        "train_loss": "log_loss of predict_proba on the training split after fit",
+        "train_accuracy": "accuracy of predict() on the training split after fit"
+      },
+      "train_loss": 0.1681090198772699,
+      "train_accuracy": 0.9927777777777778,
+      "train_metrics": {
+        "n": 1800,
+        "accuracy": 0.9927777777777778,
+        "precision_disaster": 0.9958791208791209,
+        "recall_disaster": 0.9863945578231292,
+        "f1_disaster": 0.9911141490088858,
+        "f1_macro": 0.9925154273355146,
+        "roc_auc": 0.9991938935198493,
+        "roc_auc_error": null,
+        "log_loss": 0.1681090198772699,
+        "tn": 1062,
+        "fp": 3,
+        "fn": 10,
+        "tp": 725,
+        "errors": 13,
+        "correct": 1787,
+        "accuracy_wilson95": [
+          0.9876821768285005,
+          0.9957744637102253
+        ],
+        "confusion_matrix_labels": [
+          0,
+          1
+        ],
+        "confusion_matrix": [
+          [
+            1062,
+            3
+          ],
+          [
+            10,
+            725
+          ]
+        ]
+      },
+      "validation_metrics": {
+        "n": 300,
+        "accuracy": 0.7766666666666666,
+        "precision_disaster": 0.7522935779816514,
+        "recall_disaster": 0.6721311475409836,
+        "f1_disaster": 0.70995670995671,
+        "f1_macro": 0.7641924471192765,
+        "roc_auc": 0.8471633818382759,
+        "roc_auc_error": null,
+        "log_loss": 0.4718845274636312,
+        "tn": 151,
+        "fp": 27,
+        "fn": 40,
+        "tp": 82,
+        "errors": 67,
+        "correct": 233,
+        "accuracy_wilson95": [
+          0.726207930343667,
+          0.8201293717242524
+        ],
+        "confusion_matrix_labels": [
+          0,
+          1
+        ],
+        "confusion_matrix": [
+          [
+            151,
+            27
+          ],
+          [
+            40,
+            82
+          ]
+        ]
+      },
+      "test_metrics": {
+        "n": 250,
+        "accuracy": 0.756,
+        "precision_disaster": 0.7303370786516854,
+        "recall_disaster": 0.6372549019607843,
+        "f1_disaster": 0.680628272251309,
+        "f1_macro": 0.7416086345075315,
+        "roc_auc": 0.7839825119236883,
+        "roc_auc_error": null,
+        "log_loss": 0.5645538988247977,
+        "tn": 124,
+        "fp": 24,
+        "fn": 37,
+        "tp": 65,
+        "errors": 61,
+        "correct": 189,
+        "accuracy_wilson95": [
+          0.699147815859017,
+          0.8051036543491759
+        ],
+        "confusion_matrix_labels": [
+          0,
+          1
+        ],
+        "confusion_matrix": [
+          [
+            124,
+            24
+          ],
+          [
+            37,
+            65
+          ]
+        ]
+      },
+      "train_seconds": 0.09592290899990985,
+      "inference": {
+        "device": "cpu",
+        "batch_size": 1,
+        "warmup_runs": 5,
+        "timed_runs": 20,
+        "median_seconds": 0.0011155299999927593,
+        "min_seconds": 0.0008160639999914565,
+        "max_seconds": 0.0013258530000257451,
+        "seconds": [
+          0.0008871069999258907,
+          0.0008652480000819196,
+          0.0008160639999914565,
+          0.0008487100001275394,
+          0.0008873850001691608,
+          0.0011132990000533027,
+          0.0011907810001048347,
+          0.001090492000002996,
+          0.0009540629998809891,
+          0.0011074070000631764,
+          0.0011501239998779056,
+          0.0011512419998780388,
+          0.0010943340000721946,
+          0.0011177609999322158,
+          0.0012028799999370676,
+          0.0012061550000908028,
+          0.0012034830001539376,
+          0.0011448489999565936,
+          0.001267820000066422,
+          0.0013258530000257451
+        ],
+        "includes_vectorizer": true
+      },
+      "model_size_bytes": 214138,
+      "model_path": "/agent/repos/DisasterWatch/models/linear_svc/pipeline.joblib",
+      "rss_before_fit_bytes": 390619136,
+      "peak_rss_bytes": 401842176,
+      "gpu_vram": "not measured (classical model, CPU only)",
+      "vocab_size": 4665
+    },
+    {
+      "model": "distilbert",
+      "status": "measured",
+      "display_name": "DistilBERT",
+      "family": "transformer",
+      "hf_name": "distilbert-base-uncased",
+      "probability_method": "softmax over the two-class head; positive class is index 1",
+      "hyperparameters": {
+        "pretrained": "distilbert-base-uncased",
+        "epochs": 2,
+        "max_length": 128,
+        "batch_size": 8,
+        "learning_rate": 2e-05,
+        "weight_decay": 0.01,
+        "warmup_ratio": 0.1,
+        "warmup_steps": 45,
+        "total_steps": 450,
+        "max_grad_norm": 1.0,
+        "optimizer": "torch.optim.AdamW",
+        "scheduler": "linear warmup then linear decay",
+        "mixed_precision": false,
+        "precision": "fp32",
+        "device": "cpu",
+        "threshold": 0.5,
+        "tokenizer": {
+          "class": "DistilBertTokenizerFast",
+          "use_fast": true,
+          "normalization": false,
+          "note": "AutoTokenizer defaults. Uncased models lowercase inside the tokenizer."
+        },
+        "early_stopping": false,
+        "weights_used": "final epoch (no epoch was selected on the test set)"
+      },
+      "definitions": {
+        "train_loss": "mean cross-entropy over training examples in the last epoch, dropout on",
+        "train_accuracy": "argmax accuracy over the same last-epoch forwards, dropout on",
+        "train_accuracy_eval_mode": "full training-split pass after the last epoch, dropout off"
+      },
+      "epoch_history": [
+        {
+          "epoch": 1,
+          "train_loss": 0.5007465550634596,
+          "train_accuracy_dropout_on": 0.7677777777777778,
+          "examples": 1800
+        },
+        {
+          "epoch": 2,
+          "train_loss": 0.32924239969915814,
+          "train_accuracy_dropout_on": 0.8794444444444445,
+          "examples": 1800
+        }
+      ],
+      "train_loss": 0.32924239969915814,
+      "train_accuracy": 0.8794444444444445,
+      "train_accuracy_eval_mode": 0.9138888888888889,
+      "train_metrics_eval_mode": {
+        "n": 1800,
+        "accuracy": 0.9138888888888889,
+        "precision_disaster": 0.9166666666666666,
+        "recall_disaster": 0.8680272108843538,
+        "f1_disaster": 0.8916841369671559,
+        "f1_macro": 0.9101113169851915,
+        "roc_auc": 0.9533799623135639,
+        "roc_auc_error": null,
+        "log_loss": 0.25880277538635627,
+        "tn": 1007,
+        "fp": 58,
+        "fn": 97,
+        "tp": 638,
+        "errors": 155,
+        "correct": 1645,
+        "accuracy_wilson95": [
+          0.900031538886714,
+          0.9259833395815505
+        ],
+        "confusion_matrix_labels": [
+          0,
+          1
+        ],
+        "confusion_matrix": [
+          [
+            1007,
+            58
+          ],
+          [
+            97,
+            638
+          ]
+        ]
+      },
+      "validation_metrics": {
+        "n": 300,
+        "accuracy": 0.87,
+        "precision_disaster": 0.8547008547008547,
+        "recall_disaster": 0.819672131147541,
+        "f1_disaster": 0.8368200836820083,
+        "f1_macro": 0.8643934213423892,
+        "roc_auc": 0.9184932768465648,
+        "roc_auc_error": null,
+        "log_loss": 0.34917561772748446,
+        "tn": 161,
+        "fp": 17,
+        "fn": 22,
+        "tp": 100,
+        "errors": 39,
+        "correct": 261,
+        "accuracy_wilson95": [
+          0.8272186992368379,
+          0.9034251625648376
+        ],
+        "confusion_matrix_labels": [
+          0,
+          1
+        ],
+        "confusion_matrix": [
+          [
+            161,
+            17
+          ],
+          [
+            22,
+            100
+          ]
+        ]
+      },
+      "test_metrics": {
+        "n": 250,
+        "accuracy": 0.812,
+        "precision_disaster": 0.7777777777777778,
+        "recall_disaster": 0.7549019607843137,
+        "f1_disaster": 0.7661691542288557,
+        "f1_macro": 0.8044892593886753,
+        "roc_auc": 0.8583730789613142,
+        "roc_auc_error": null,
+        "log_loss": 0.49270768931411274,
+        "tn": 126,
+        "fp": 22,
+        "fn": 25,
+        "tp": 77,
+        "errors": 47,
+        "correct": 203,
+        "accuracy_wilson95": [
+          0.7589815771806265,
+          0.8555749021356085
+        ],
+        "confusion_matrix_labels": [
+          0,
+          1
+        ],
+        "confusion_matrix": [
+          [
+            126,
+            22
+          ],
+          [
+            25,
+            77
+          ]
+        ]
+      },
+      "train_seconds": 431.037380731,
+      "train_seconds_scope": "Wall clock of the fine-tuning loop only. Pretrained-weight download and the post-training eval/inference passes are excluded.",
+      "inference": {
+        "device": "cpu",
+        "batch_size": 1,
+        "warmup_runs": 5,
+        "timed_runs": 20,
+        "median_seconds": 0.007331261999979688,
+        "min_seconds": 0.007189271000015651,
+        "max_seconds": 0.010922113999868088,
+        "seconds": [
+          0.007471633000022848,
+          0.007399407000093561,
+          0.00734013800001776,
+          0.007444742000188853,
+          0.007374342000048273,
+          0.0072834739999052545,
+          0.007366460999946867,
+          0.0073696910001217475,
+          0.007438827999976638,
+          0.007211536999875534,
+          0.0072751349998725345,
+          0.00729268600002797,
+          0.007217604000061328,
+          0.007189271000015651,
+          0.007305621999876166,
+          0.0072141499999816006,
+          0.007202207000091221,
+          0.007333055999879434,
+          0.007329468000079942,
+          0.010922113999868088
+        ],
+        "includes_tokenization": true,
+        "note": "Timed on CPU after moving the trained model to CPU, even if training used CUDA."
+      },
+      "model_size_bytes": 268777760,
+      "model_path": "/agent/repos/DisasterWatch/models/distilbert",
+      "rss_before_load_bytes": 485466112,
+      "rss_after_load_bytes": 516972544,
+      "peak_rss_bytes": 2283634688,
+      "gpu": {
+        "cuda_available": false,
+        "device_name": null,
+        "vram": "not measured (no CUDA device; nvidia-smi is not available and torch.cuda.is_available() is false)"
+      },
+      "finished_epochs": 2
+    },
+    {
+      "model": "bert_base",
+      "status": "measured",
+      "display_name": "BERT-base",
+      "family": "transformer",
+      "hf_name": "bert-base-uncased",
+      "probability_method": "softmax over the two-class head; positive class is index 1",
+      "hyperparameters": {
+        "pretrained": "bert-base-uncased",
+        "epochs": 2,
+        "max_length": 128,
+        "batch_size": 8,
+        "learning_rate": 2e-05,
+        "weight_decay": 0.01,
+        "warmup_ratio": 0.1,
+        "warmup_steps": 45,
+        "total_steps": 450,
+        "max_grad_norm": 1.0,
+        "optimizer": "torch.optim.AdamW",
+        "scheduler": "linear warmup then linear decay",
+        "mixed_precision": false,
+        "precision": "fp32",
+        "device": "cpu",
+        "threshold": 0.5,
+        "tokenizer": {
+          "class": "BertTokenizerFast",
+          "use_fast": true,
+          "normalization": false,
+          "note": "AutoTokenizer defaults. Uncased models lowercase inside the tokenizer."
+        },
+        "early_stopping": false,
+        "weights_used": "final epoch (no epoch was selected on the test set)"
+      },
+      "definitions": {
+        "train_loss": "mean cross-entropy over training examples in the last epoch, dropout on",
+        "train_accuracy": "argmax accuracy over the same last-epoch forwards, dropout on",
+        "train_accuracy_eval_mode": "full training-split pass after the last epoch, dropout off"
+      },
+      "epoch_history": [
+        {
+          "epoch": 1,
+          "train_loss": 0.5134333347280821,
+          "train_accuracy_dropout_on": 0.755,
+          "examples": 1800
+        },
+        {
+          "epoch": 2,
+          "train_loss": 0.3379793417453766,
+          "train_accuracy_dropout_on": 0.8794444444444445,
+          "examples": 1800
+        }
+      ],
+      "train_loss": 0.3379793417453766,
+      "train_accuracy": 0.8794444444444445,
+      "train_accuracy_eval_mode": 0.9138888888888889,
+      "train_metrics_eval_mode": {
+        "n": 1800,
+        "accuracy": 0.9138888888888889,
+        "precision_disaster": 0.9131054131054132,
+        "recall_disaster": 0.8721088435374149,
+        "f1_disaster": 0.8921363952679193,
+        "f1_macro": 0.9102383317070064,
+        "roc_auc": 0.9555721631375554,
+        "roc_auc_error": null,
+        "log_loss": 0.2512462414301195,
+        "tn": 1004,
+        "fp": 61,
+        "fn": 94,
+        "tp": 641,
+        "errors": 155,
+        "correct": 1645,
+        "accuracy_wilson95": [
+          0.900031538886714,
+          0.9259833395815505
+        ],
+        "confusion_matrix_labels": [
+          0,
+          1
+        ],
+        "confusion_matrix": [
+          [
+            1004,
+            61
+          ],
+          [
+            94,
+            641
+          ]
+        ]
+      },
+      "validation_metrics": {
+        "n": 300,
+        "accuracy": 0.86,
+        "precision_disaster": 0.8225806451612904,
+        "recall_disaster": 0.8360655737704918,
+        "f1_disaster": 0.8292682926829268,
+        "f1_macro": 0.8553121124431583,
+        "roc_auc": 0.9229139804752258,
+        "roc_auc_error": null,
+        "log_loss": 0.3521390224894631,
+        "tn": 156,
+        "fp": 22,
+        "fn": 20,
+        "tp": 102,
+        "errors": 42,
+        "correct": 258,
+        "accuracy_wilson95": [
+          0.8161675002526941,
+          0.8947292301489361
+        ],
+        "confusion_matrix_labels": [
+          0,
+          1
+        ],
+        "confusion_matrix": [
+          [
+            156,
+            22
+          ],
+          [
+            20,
+            102
+          ]
+        ]
+      },
+      "test_metrics": {
+        "n": 250,
+        "accuracy": 0.808,
+        "precision_disaster": 0.7647058823529411,
+        "recall_disaster": 0.7647058823529411,
+        "f1_disaster": 0.7647058823529411,
+        "f1_macro": 0.8012718600953894,
+        "roc_auc": 0.8623476417594065,
+        "roc_auc_error": null,
+        "log_loss": 0.4951521078253921,
+        "tn": 124,
+        "fp": 24,
+        "fn": 24,
+        "tp": 78,
+        "errors": 48,
+        "correct": 202,
+        "accuracy_wilson95": [
+          0.7546609408206536,
+          0.8520166092735785
+        ],
+        "confusion_matrix_labels": [
+          0,
+          1
+        ],
+        "confusion_matrix": [
+          [
+            124,
+            24
+          ],
+          [
+            24,
+            78
+          ]
+        ]
+      },
+      "train_seconds": 744.9450545180002,
+      "train_seconds_scope": "Wall clock of the fine-tuning loop only. Pretrained-weight download and the post-training eval/inference passes are excluded.",
+      "inference": {
+        "device": "cpu",
+        "batch_size": 1,
+        "warmup_runs": 5,
+        "timed_runs": 20,
+        "median_seconds": 0.01929122199999256,
+        "min_seconds": 0.018662768000012875,
+        "max_seconds": 0.020664288000261877,
+        "seconds": [
+          0.019815739000023314,
+          0.01892940700008694,
+          0.018902186000104848,
+          0.018897919999744772,
+          0.018662768000012875,
+          0.018836249000287353,
+          0.020572140999775,
+          0.020664288000261877,
+          0.019281487000171182,
+          0.019574676000047475,
+          0.019444444999862753,
+          0.019269931000053475,
+          0.01917332399989391,
+          0.018997726000179682,
+          0.019117141999686282,
+          0.0194097270000384,
+          0.019300956999813934,
+          0.01935004500001014,
+          0.01946694900016155,
+          0.019338058000357705
+        ],
+        "includes_tokenization": true,
+        "note": "Timed on CPU after moving the trained model to CPU, even if training used CUDA."
+      },
+      "model_size_bytes": 438903960,
+      "model_path": "/agent/repos/DisasterWatch/models/bert_base",
+      "rss_before_load_bytes": 485822464,
+      "rss_after_load_bytes": 537714688,
+      "peak_rss_bytes": 3603542016,
+      "gpu": {
+        "cuda_available": false,
+        "device_name": null,
+        "vram": "not measured (no CUDA device; nvidia-smi is not available and torch.cuda.is_available() is false)"
+      },
+      "finished_epochs": 2
+    },
+    {
+      "model": "bertweet",
+      "status": "failed",
+      "display_name": "BERTweet",
+      "error": "OSError: You are trying to access a gated repo.\nMake sure to have access to it at https://huggingface.co/vinai/bertweet-base.\n401 Client Error. (Request ID: Root=1-6b21122b-00a6ae1b784ad159148772be;93b8da68-7868-4e8a-87f1-ab629f64bb8a)\n\nCannot access gated repo for url https://huggingface.co/vinai/bertweet-base/resolve/main/config.json.\nAccess to model vinai/bertweet-base is restricted. You must have access to it and be authenticated to access it. Please log in.",
+      "traceback": "Traceback (most recent call last):\n  File \"/agent/repos/DisasterWatch/.venv/lib/python3.12/site-packages/huggingface_hub/utils/_http.py\", line 403, in hf_raise_for_status\n    response.raise_for_status()\n  File \"/agent/repos/DisasterWatch/.venv/lib/python3.12/site-packages/requests/models.py\", line 1167, in raise_for_status\n    raise HTTPError(http_error_msg, response=self)\nrequests.exceptions.HTTPError: 401 Client Error: Unauthorized for url: https://huggingface.co/vinai/bertweet-base/resolve/main/config.json\n\nThe above exception was the direct cause of the following exception:\n\nTraceback (most recent call last):\n  File \"/agent/repos/DisasterWatch/.venv/lib/python3.12/site-packages/transformers/utils/hub.py\", line 479, in cached_files\n    hf_hub_download(\n  File \"/agent/repos/DisasterWatch/.venv/lib/python3.12/site-packages/huggingface_hub/utils/_validators.py\", line 114, in _inner_fn\n    return fn(*args, **kwargs)\n           ^^^^^^^^^^^^^^^^^^^\n  File \"/agent/repos/DisasterWatch/.venv/lib/python3.12/site-packages/huggingface_hub/file_download.py\", line 1014, in hf_hub_download\n    return _hf_hub_download_to_cache_dir(\n           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/agent/repos/DisasterWatch/.venv/lib/python3.12/site-packages/huggingface_hub/file_download.py\", line 1121, in _hf_hub_download_to_cache_dir\n    _raise_on_head_call_error(head_call_error, force_download, local_files_only)\n  File \"/agent/repos/DisasterWatch/.venv/lib/python3.12/site-packages/huggingface_hub/file_download.py\", line 1662, in _raise_on_head_call_error\n    raise head_call_error\n  File \"/agent/repos/DisasterWatch/.venv/lib/python3.12/site-packages/huggingface_hub/file_download.py\", line 1550, in _get_metadata_or_catch_error\n    metadata = get_hf_file_metadata(\n               ^^^^^^^^^^^^^^^^^^^^^\n  File \"/agent/repos/DisasterWatch/.venv/lib/python3.12/site-packages/huggingface_hub/utils/_validators.py\", line 114, in _inner_fn\n    return fn(*args, **kwargs)\n           ^^^^^^^^^^^^^^^^^^^\n  File \"/agent/repos/DisasterWatch/.venv/lib/python3.12/site-packages/huggingface_hub/file_download.py\", line 1467, in get_hf_file_metadata\n    r = _request_wrapper(\n        ^^^^^^^^^^^^^^^^^\n  File \"/agent/repos/DisasterWatch/.venv/lib/python3.12/site-packages/huggingface_hub/file_download.py\", line 283, in _request_wrapper\n    response = _request_wrapper(\n               ^^^^^^^^^^^^^^^^^\n  File \"/agent/repos/DisasterWatch/.venv/lib/python3.12/site-packages/huggingface_hub/file_download.py\", line 307, in _request_wrapper\n    hf_raise_for_status(response)\n  File \"/agent/repos/DisasterWatch/.venv/lib/python3.12/site-packages/huggingface_hub/utils/_http.py\", line 420, in hf_raise_for_status\n    raise _format(GatedRepoError, message, response) from e\nhuggingface_hub.errors.GatedRepoError: 401 Client Error. (Request ID: Root=1-6b21122b-00a6ae1b784ad159148772be;93b8da68-7868-4e8a-87f1-ab629f64bb8a)\n\nCannot access gated repo for url https://huggingface.co/vinai/bertweet-base/resolve/main/config.json.\nAccess to model vinai/bertweet-base is restricted. You must have access to it and be authenticated to access it. Please log in.\n\nThe above exception was the direct cause of the following exception:\n\nTraceback (most recent call last):\n  File \"/agent/repos/DisasterWatch/scripts/train_one.py\", line 139, in main\n    result = train(args.model)\n             ^^^^^^^^^^^^^^^^^\n  File \"/agent/repos/DisasterWatch/scripts/train_one.py\", line 67, in train\n    result = train_transformer(model_key, train_df, val_df, test_df, inference_text)\n             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/agent/repos/DisasterWatch/src/disasterwatch/transformer.py\", line 322, in train_transformer\n    result = _train_once(model_key, hf_name, train, val, test, inference_text, batch_size)\n             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/agent/repos/DisasterWatch/src/disasterwatch/transformer.py\", line 124, in _train_once\n    tokenizer, tokenizer_meta = _load_tokenizer(hf_name)\n                                ^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/agent/repos/DisasterWatch/src/disasterwatch/transformer.py\", line 28, in _load_tokenizer\n    tokenizer = AutoTokenizer.from_pretrained(\n                ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/agent/repos/DisasterWatch/.venv/lib/python3.12/site-packages/transformers/models/auto/tokenization_auto.py\", line 1109, in from_pretrained\n    config = AutoConfig.from_pretrained(\n             ^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/agent/repos/DisasterWatch/.venv/lib/python3.12/site-packages/transformers/models/auto/configuration_auto.py\", line 1332, in from_pretrained\n    config_dict, unused_kwargs = PretrainedConfig.get_config_dict(pretrained_model_name_or_path, **kwargs)\n                                 ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/agent/repos/DisasterWatch/.venv/lib/python3.12/site-packages/transformers/configuration_utils.py\", line 662, in get_config_dict\n    config_dict, kwargs = cls._get_config_dict(pretrained_model_name_or_path, **kwargs)\n                          ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/agent/repos/DisasterWatch/.venv/lib/python3.12/site-packages/transformers/configuration_utils.py\", line 721, in _get_config_dict\n    resolved_config_file = cached_file(\n                           ^^^^^^^^^^^^\n  File \"/agent/repos/DisasterWatch/.venv/lib/python3.12/site-packages/transformers/utils/hub.py\", line 322, in cached_file\n    file = cached_files(path_or_repo_id=path_or_repo_id, filenames=[filename], **kwargs)\n           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/agent/repos/DisasterWatch/.venv/lib/python3.12/site-packages/transformers/utils/hub.py\", line 543, in cached_files\n    raise OSError(\nOSError: You are trying to access a gated repo.\nMake sure to have access to it at https://huggingface.co/vinai/bertweet-base.\n401 Client Error. (Request ID: Root=1-6b21122b-00a6ae1b784ad159148772be;93b8da68-7868-4e8a-87f1-ab629f64bb8a)\n\nCannot access gated repo for url https://huggingface.co/vinai/bertweet-base/resolve/main/config.json.\nAccess to model vinai/bertweet-base is restricted. You must have access to it and be authenticated to access it. Please log in.\n"
+    },
+    {
+      "model": "ensemble",
+      "status": "failed",
+      "display_name": "Ensemble (DistilBERT+BERTweet)",
+      "error": "FileNotFoundError: Cannot build the ensemble: bertweet_validation_proba.npy is missing. The member model did not finish.",
+      "traceback": "Traceback (most recent call last):\n  File \"/agent/repos/DisasterWatch/scripts/train_one.py\", line 139, in main\n    result = train(args.model)\n             ^^^^^^^^^^^^^^^^^\n  File \"/agent/repos/DisasterWatch/scripts/train_one.py\", line 85, in train\n    raise FileNotFoundError(\nFileNotFoundError: Cannot build the ensemble: bertweet_validation_proba.npy is missing. The member model did not finish.\n"
+    }
+  ],
+  "xai": {
+    "split": "heldout_test only",
+    "selection_notes": [
+      "No held-out test tweet matched the rule for: non-disaster use of earthquake"
+    ],
+    "examples": [
+      {
+        "id": 4768,
+        "target": 1,
+        "text": "Red Cross re-opens shelter at Bickleton School after 25 homes evacuated in &amp; around Roosevelt WA due to wildfire. #LiveOnK2",
+        "n_chars": 127,
+        "reason": "actual disaster description"
+      },
+      {
+        "id": 5524,
+        "target": 1,
+        "text": "Today (August 6th) is the 70th anniversary of A-Bomb 'Little Boy' been dropped on Hiroshima.70000 killed outright as the city was flattened",
+        "n_chars": 139,
+        "reason": "actual disaster description"
+      },
+      {
+        "id": 82,
+        "target": 0,
+        "text": "They sky was ablaze tonight in Los Angeles. I'm expecting IG and FB to be filled with sunset shots if I know my peeps!!",
+        "n_chars": 119,
+        "reason": "figurative or non-disaster ablaze"
+      },
+      {
+        "id": 2386,
+        "target": 0,
+        "text": "My portable closet has collapsed 3x and it finally broke and my mom said 'maybe u should get rid of some clothes' lol how about no",
+        "n_chars": 130,
+        "reason": "slang"
+      },
+      {
+        "id": 7952,
+        "target": 1,
+        "text": "Yay I can feel the wind gearing up for a rainstorm in #Vancouver!! Bring it on #drought #deadgrassandflowers #wildfires",
+        "n_chars": 119,
+        "reason": "hashtags"
+      },
+      {
+        "id": 62,
+        "target": 0,
+        "text": "Had an awesome time visiting the CFC head office the ancop site and ablaze. Thanks to Tita Vida for taking care of us ??",
+        "n_chars": 120,
+        "reason": "misleading or ambiguous disaster wording"
+      },
+      {
+        "id": 4356,
+        "target": 1,
+        "text": "Some of the aftershocks can be just as big as the initial earthquake.~ httpurl",
+        "n_chars": 78,
+        "reason": "earthquake wording (no not-disaster earthquake tweet is in this test split)"
+      }
+    ],
+    "methods": {
+      "lime_logreg": {
+        "status": "measured",
+        "model": "logreg_tfidf",
+        "num_samples": 800,
+        "total_seconds": 1.0093470019996857,
+        "examples": [
+          {
+            "id": 4768,
+            "target": 1,
+            "reason": "actual disaster description",
+            "text": "Red Cross re-opens shelter at Bickleton School after 25 homes evacuated in &amp; around Roosevelt WA due to wildfire. #LiveOnK2",
+            "seconds": 0.03404102000013154,
+            "num_samples": 800,
+            "predicted_positive_probability": 0.7178252693605116,
+            "predicted_label": 1,
+            "top_weights_for_disaster_class": [
+              {
+                "token": "in",
+                "weight": 0.06488537601468558
+              },
+              {
+                "token": "after",
+                "weight": 0.06086516955396192
+              },
+              {
+                "token": "evacuated",
+                "weight": 0.04797083283856353
+              },
+              {
+                "token": "homes",
+                "weight": 0.046937567098045134
+              },
+              {
+                "token": "wildfire",
+                "weight": 0.040396015925661125
+              },
+              {
+                "token": "WA",
+                "weight": -0.04004653161433478
+              },
+              {
+                "token": "due",
+                "weight": 0.034143848346603035
+              },
+              {
+                "token": "re",
+                "weight": -0.03364803355518277
+              },
+              {
+                "token": "Cross",
+                "weight": -0.03205147352271617
+              },
+              {
+                "token": "amp",
+                "weight": 0.012900454451269078
+              },
+              {
+                "token": "around",
+                "weight": 0.01263689713295697
+              },
+              {
+                "token": "to",
+                "weight": -0.01151761402020639
+              }
+            ],
+            "html": "/agent/repos/DisasterWatch/results/xai/lime_logreg_4768.html",
+            "png": "/agent/repos/DisasterWatch/results/xai/lime_logreg_4768.png"
+          },
+          {
+            "id": 5524,
+            "target": 1,
+            "reason": "actual disaster description",
+            "text": "Today (August 6th) is the 70th anniversary of A-Bomb 'Little Boy' been dropped on Hiroshima.70000 killed outright as the city was flattened",
+            "seconds": 0.026864291000038065,
+            "num_samples": 800,
+            "predicted_positive_probability": 0.5894024621652637,
+            "predicted_label": 1,
+            "top_weights_for_disaster_class": [
+              {
+                "token": "flattened",
+                "weight": -0.058437817805156486
+              },
+              {
+                "token": "Hiroshima",
+                "weight": 0.057881732675071025
+              },
+              {
+                "token": "killed",
+                "weight": 0.05461138663951448
+              },
+              {
+                "token": "the",
+                "weight": -0.04794136758369187
+              },
+              {
+                "token": "of",
+                "weight": 0.04209057045196209
+              },
+              {
+                "token": "city",
+                "weight": 0.039191912758886206
+              },
+              {
+                "token": "Bomb",
+                "weight": 0.022814811785463567
+              },
+              {
+                "token": "on",
+                "weight": 0.02158786219291504
+              },
+              {
+                "token": "anniversary",
+                "weight": 0.021472795512216442
+              },
+              {
+                "token": "as",
+                "weight": -0.020210392861773976
+              },
+              {
+                "token": "is",
+                "weight": -0.018831454720962107
+              },
+              {
+                "token": "been",
+                "weight": -0.01619342785566178
+              }
+            ],
+            "html": "/agent/repos/DisasterWatch/results/xai/lime_logreg_5524.html",
+            "png": "/agent/repos/DisasterWatch/results/xai/lime_logreg_5524.png"
+          },
+          {
+            "id": 82,
+            "target": 0,
+            "reason": "figurative or non-disaster ablaze",
+            "text": "They sky was ablaze tonight in Los Angeles. I'm expecting IG and FB to be filled with sunset shots if I know my peeps!!",
+            "seconds": 0.026932595999824116,
+            "num_samples": 800,
+            "predicted_positive_probability": 0.1342558437574352,
+            "predicted_label": 0,
+            "top_weights_for_disaster_class": [
+              {
+                "token": "I",
+                "weight": -0.11393094390373558
+              },
+              {
+                "token": "my",
+                "weight": -0.06478953714568977
+              },
+              {
+                "token": "in",
+                "weight": 0.05793214306756701
+              },
+              {
+                "token": "m",
+                "weight": -0.033378150618167325
+              },
+              {
+                "token": "They",
+                "weight": -0.027921683850863795
+              },
+              {
+                "token": "and",
+                "weight": -0.021218884908411468
+              },
+              {
+                "token": "was",
+                "weight": 0.01949032676536467
+              },
+              {
+                "token": "sunset",
+                "weight": 0.019065325835279378
+              },
+              {
+                "token": "to",
+                "weight": -0.017529077600182578
+              },
+              {
+                "token": "with",
+                "weight": -0.015271309660355541
+              },
+              {
+                "token": "tonight",
+                "weight": 0.013852142672147525
+              },
+              {
+                "token": "ablaze",
+                "weight": 0.01083134199389813
+              }
+            ],
+            "html": "/agent/repos/DisasterWatch/results/xai/lime_logreg_82.html",
+            "png": "/agent/repos/DisasterWatch/results/xai/lime_logreg_82.png"
+          },
+          {
+            "id": 2386,
+            "target": 0,
+            "reason": "slang",
+            "text": "My portable closet has collapsed 3x and it finally broke and my mom said 'maybe u should get rid of some clothes' lol how about no",
+            "seconds": 0.02705643199988117,
+            "num_samples": 800,
+            "predicted_positive_probability": 0.2520323524010132,
+            "predicted_label": 0,
+            "top_weights_for_disaster_class": [
+              {
+                "token": "My",
+                "weight": -0.05789900874452664
+              },
+              {
+                "token": "collapsed",
+                "weight": 0.05719605949859346
+              },
+              {
+                "token": "my",
+                "weight": -0.05169704098786246
+              },
+              {
+                "token": "about",
+                "weight": -0.032587533720715864
+              },
+              {
+                "token": "should",
+                "weight": -0.028810005384651203
+              },
+              {
+                "token": "of",
+                "weight": 0.023590644692456843
+              },
+              {
+                "token": "how",
+                "weight": -0.022435774400746167
+              },
+              {
+                "token": "u",
+                "weight": 0.020519572232558344
+              },
+              {
+                "token": "get",
+                "weight": -0.019214781367009087
+              },
+              {
+                "token": "no",
+                "weight": 0.01872337086014631
+              },
+              {
+                "token": "some",
+                "weight": 0.015071301985019887
+              },
+              {
+                "token": "said",
+                "weight": 0.01319859873662012
+              }
+            ],
+            "html": "/agent/repos/DisasterWatch/results/xai/lime_logreg_2386.html",
+            "png": "/agent/repos/DisasterWatch/results/xai/lime_logreg_2386.png"
+          },
+          {
+            "id": 7952,
+            "target": 1,
+            "reason": "hashtags",
+            "text": "Yay I can feel the wind gearing up for a rainstorm in #Vancouver!! Bring it on #drought #deadgrassandflowers #wildfires",
+            "seconds": 0.02403839999988122,
+            "num_samples": 800,
+            "predicted_positive_probability": 0.28610245663841816,
+            "predicted_label": 0,
+            "top_weights_for_disaster_class": [
+              {
+                "token": "I",
+                "weight": -0.1156573242729427
+              },
+              {
+                "token": "up",
+                "weight": -0.0710898827769118
+              },
+              {
+                "token": "in",
+                "weight": 0.06945277465988457
+              },
+              {
+                "token": "wind",
+                "weight": 0.060782215789021064
+              },
+              {
+                "token": "can",
+                "weight": -0.04822110544372712
+              },
+              {
+                "token": "feel",
+                "weight": -0.03395562648212352
+              },
+              {
+                "token": "on",
+                "weight": 0.032994848085802664
+              },
+              {
+                "token": "it",
+                "weight": -0.03243921268835655
+              },
+              {
+                "token": "rainstorm",
+                "weight": 0.02015744099822099
+              },
+              {
+                "token": "a",
+                "weight": 0.014893117534713275
+              },
+              {
+                "token": "the",
+                "weight": 0.01057268043221157
+              },
+              {
+                "token": "drought",
+                "weight": 0.010442266870787373
+              }
+            ],
+            "html": "/agent/repos/DisasterWatch/results/xai/lime_logreg_7952.html",
+            "png": "/agent/repos/DisasterWatch/results/xai/lime_logreg_7952.png"
+          },
+          {
+            "id": 62,
+            "target": 0,
+            "reason": "misleading or ambiguous disaster wording",
+            "text": "Had an awesome time visiting the CFC head office the ancop site and ablaze. Thanks to Tita Vida for taking care of us ??",
+            "seconds": 0.026264150000315567,
+            "num_samples": 800,
+            "predicted_positive_probability": 0.2997570766032154,
+            "predicted_label": 0,
+            "top_weights_for_disaster_class": [
+              {
+                "token": "head",
+                "weight": -0.03717264847541569
+              },
+              {
+                "token": "time",
+                "weight": -0.032794835591377094
+              },
+              {
+                "token": "and",
+                "weight": -0.02396134646109304
+              },
+              {
+                "token": "awesome",
+                "weight": -0.02305583452707595
+              },
+              {
+                "token": "of",
+                "weight": 0.022844357529322356
+              },
+              {
+                "token": "to",
+                "weight": -0.021671232363112754
+              },
+              {
+                "token": "taking",
+                "weight": 0.0194574956066044
+              },
+              {
+                "token": "an",
+                "weight": 0.018514178687649516
+              },
+              {
+                "token": "Thanks",
+                "weight": -0.01826479516023911
+              },
+              {
+                "token": "the",
+                "weight": -0.015543313007055436
+              },
+              {
+                "token": "site",
+                "weight": 0.014608946441417879
+              },
+              {
+                "token": "ablaze",
+                "weight": 0.01292515114096947
+              }
+            ],
+            "html": "/agent/repos/DisasterWatch/results/xai/lime_logreg_62.html",
+            "png": "/agent/repos/DisasterWatch/results/xai/lime_logreg_62.png"
+          },
+          {
+            "id": 4356,
+            "target": 1,
+            "reason": "earthquake wording (no not-disaster earthquake tweet is in this test split)",
+            "text": "Some of the aftershocks can be just as big as the initial earthquake.~ httpurl",
+            "seconds": 0.021208952000051795,
+            "num_samples": 800,
+            "predicted_positive_probability": 0.41841531620693834,
+            "predicted_label": 0,
+            "top_weights_for_disaster_class": [
+              {
+                "token": "can",
+                "weight": -0.06602371913398536
+              },
+              {
+                "token": "earthquake",
+                "weight": 0.06241296940251111
+              },
+              {
+                "token": "just",
+                "weight": -0.06090893198549268
+              },
+              {
+                "token": "of",
+                "weight": 0.05087504350334668
+              },
+              {
+                "token": "the",
+                "weight": -0.05048970362749028
+              },
+              {
+                "token": "Some",
+                "weight": 0.04730239151900808
+              },
+              {
+                "token": "as",
+                "weight": -0.041191349247405744
+              },
+              {
+                "token": "httpurl",
+                "weight": 0.039178187404265416
+              },
+              {
+                "token": "initial",
+                "weight": 0.03337643132570249
+              },
+              {
+                "token": "be",
+                "weight": -0.02933157828773082
+              },
+              {
+                "token": "big",
+                "weight": -0.007891284396588963
+              },
+              {
+                "token": "aftershocks",
+                "weight": -0.0004408488621489986
+              }
+            ],
+            "html": "/agent/repos/DisasterWatch/results/xai/lime_logreg_4356.html",
+            "png": "/agent/repos/DisasterWatch/results/xai/lime_logreg_4356.png"
+          }
+        ]
+      },
+      "coefficients": {
+        "status": "measured",
+        "model": "logreg_tfidf",
+        "seconds": 0.0004232580004099873,
+        "top_positive_disaster": [
+          {
+            "ngram": "in",
+            "coefficient": 2.1213824068315006
+          },
+          {
+            "ngram": "fire",
+            "coefficient": 1.4892681929941434
+          },
+          {
+            "ngram": "fires",
+            "coefficient": 1.3750511678059743
+          },
+          {
+            "ngram": "california",
+            "coefficient": 1.3622538098010573
+          },
+          {
+            "ngram": "httpurl",
+            "coefficient": 1.3446960049395973
+          },
+          {
+            "ngram": "after",
+            "coefficient": 1.186335316325154
+          },
+          {
+            "ngram": "in the",
+            "coefficient": 1.0985810968537988
+          },
+          {
+            "ngram": "explosion",
+            "coefficient": 1.050160481807842
+          },
+          {
+            "ngram": "train",
+            "coefficient": 1.0222320733714825
+          },
+          {
+            "ngram": "heat",
+            "coefficient": 0.9830120274458043
+          },
+          {
+            "ngram": "nuclear",
+            "coefficient": 0.9776984646019883
+          },
+          {
+            "ngram": "of",
+            "coefficient": 0.9724872324747887
+          },
+          {
+            "ngram": "killed",
+            "coefficient": 0.9615412049088055
+          },
+          {
+            "ngram": "over",
+            "coefficient": 0.9445504435002531
+          },
+          {
+            "ngram": "storm",
+            "coefficient": 0.9396296575317605
+          }
+        ],
+        "top_negative_disaster": [
+          {
+            "ngram": "i",
+            "coefficient": -2.7388940453089825
+          },
+          {
+            "ngram": "you",
+            "coefficient": -2.5005111781583493
+          },
+          {
+            "ngram": "my",
+            "coefficient": -1.9609236556793983
+          },
+          {
+            "ngram": "me",
+            "coefficient": -1.236148825060998
+          },
+          {
+            "ngram": "good",
+            "coefficient": -1.0369182543019422
+          },
+          {
+            "ngram": "up",
+            "coefficient": -1.0155063680698042
+          },
+          {
+            "ngram": "song",
+            "coefficient": -1.003081673329303
+          },
+          {
+            "ngram": "his",
+            "coefficient": -0.9784252269319558
+          },
+          {
+            "ngram": "destruction",
+            "coefficient": -0.9492399496724704
+          },
+          {
+            "ngram": "so",
+            "coefficient": -0.9388251196766566
+          },
+          {
+            "ngram": "what",
+            "coefficient": -0.8831247053841523
+          },
+          {
+            "ngram": "new",
+            "coefficient": -0.8826711014516775
+          },
+          {
+            "ngram": "your",
+            "coefficient": -0.8644616644997049
+          },
+          {
+            "ngram": "let",
+            "coefficient": -0.854056334912063
+          },
+          {
+            "ngram": "want",
+            "coefficient": -0.8496152241999222
+          }
+        ],
+        "note": "Coefficients are in TF-IDF n-gram space (1-2 grams), not raw token space.",
+        "png": "/agent/repos/DisasterWatch/results/xai/logreg_coefficients.png"
+      },
+      "shap_logreg": {
+        "status": "measured",
+        "model": "logreg_tfidf",
+        "explainer": "shap.LinearExplainer",
+        "shap_version": "0.54.1",
+        "background_rows": 80,
+        "total_seconds": 0.031108258000131173,
+        "png": "/agent/repos/DisasterWatch/results/xai/shap_logreg_example.png",
+        "examples": [
+          {
+            "id": 4768,
+            "target": 1,
+            "reason": "actual disaster description",
+            "text": "Red Cross re-opens shelter at Bickleton School after 25 homes evacuated in &amp; around Roosevelt WA due to wildfire. #LiveOnK2",
+            "seconds": 0.003934266999749525,
+            "top_shap": [
+              {
+                "ngram": "after",
+                "shap": 0.20700438752884032
+              },
+              {
+                "ngram": "evacuated",
+                "shap": 0.20353935007886317
+              },
+              {
+                "ngram": "homes",
+                "shap": 0.19447965700880343
+              },
+              {
+                "ngram": "in",
+                "shap": 0.19138999670247625
+              },
+              {
+                "ngram": "wildfire",
+                "shap": 0.180557647484285
+              },
+              {
+                "ngram": "due to",
+                "shap": 0.11563163210885402
+              },
+              {
+                "ngram": "due",
+                "shap": 0.11563163210885402
+              },
+              {
+                "ngram": "re",
+                "shap": -0.09218359579783672
+              },
+              {
+                "ngram": "httpurl",
+                "shap": -0.08507649108031856
+              },
+              {
+                "ngram": "around",
+                "shap": 0.07789985597625587
+              },
+              {
+                "ngram": "i",
+                "shap": 0.0725914308204663
+              },
+              {
+                "ngram": "school",
+                "shap": 0.07117641634388537
+              }
+            ]
+          },
+          {
+            "id": 5524,
+            "target": 1,
+            "reason": "actual disaster description",
+            "text": "Today (August 6th) is the 70th anniversary of A-Bomb 'Little Boy' been dropped on Hiroshima.70000 killed outright as the city was flattened",
+            "seconds": 0.00474858499956099,
+            "top_shap": [
+              {
+                "ngram": "hiroshima",
+                "shap": 0.17483676762402683
+              },
+              {
+                "ngram": "killed",
+                "shap": 0.17403065006410845
+              },
+              {
+                "ngram": "flattened",
+                "shap": -0.15080445589739694
+              },
+              {
+                "ngram": "city",
+                "shap": 0.12520070625245772
+              },
+              {
+                "ngram": "httpurl",
+                "shap": -0.08507649108031856
+              },
+              {
+                "ngram": "anniversary of",
+                "shap": 0.07802537349811153
+              },
+              {
+                "ngram": "i",
+                "shap": 0.0725914308204663
+              },
+              {
+                "ngram": "bomb",
+                "shap": 0.06611672219312927
+              },
+              {
+                "ngram": "on",
+                "shap": 0.06605043030147947
+              },
+              {
+                "ngram": "is the",
+                "shap": -0.06408782240158187
+              },
+              {
+                "ngram": "of",
+                "shap": 0.05877565136198296
+              },
+              {
+                "ngram": "as the",
+                "shap": -0.052018997650737614
+              }
+            ]
+          },
+          {
+            "id": 82,
+            "target": 0,
+            "reason": "figurative or non-disaster ablaze",
+            "text": "They sky was ablaze tonight in Los Angeles. I'm expecting IG and FB to be filled with sunset shots if I know my peeps!!",
+            "seconds": 0.003644433000317804,
+            "top_shap": [
+              {
+                "ngram": "i",
+                "shap": -0.47508617470245745
+              },
+              {
+                "ngram": "my",
+                "shap": -0.29270966755433664
+              },
+              {
+                "ngram": "in",
+                "shap": 0.1969844555349312
+              },
+              {
+                "ngram": "i m",
+                "shap": -0.1346248252583299
+              },
+              {
+                "ngram": "they",
+                "shap": -0.12710565408249638
+              },
+              {
+                "ngram": "m",
+                "shap": -0.11878725349899892
+              },
+              {
+                "ngram": "sky",
+                "shap": -0.11007864587450068
+              },
+              {
+                "ngram": "know",
+                "shap": -0.09069365532447513
+              },
+              {
+                "ngram": "httpurl",
+                "shap": -0.08507649108031856
+              },
+              {
+                "ngram": "with",
+                "shap": -0.07805458333603943
+              },
+              {
+                "ngram": "if i",
+                "shap": -0.07661631499568163
+              },
+              {
+                "ngram": "and",
+                "shap": -0.0738273196195329
+              }
+            ]
+          },
+          {
+            "id": 2386,
+            "target": 0,
+            "reason": "slang",
+            "text": "My portable closet has collapsed 3x and it finally broke and my mom said 'maybe u should get rid of some clothes' lol how about no",
+            "seconds": 0.0034198979997199785,
+            "top_shap": [
+              {
+                "ngram": "my",
+                "shap": -0.4377670943473026
+              },
+              {
+                "ngram": "collapsed",
+                "shap": 0.21413295332584836
+              },
+              {
+                "ngram": "about",
+                "shap": -0.12357746066616615
+              },
+              {
+                "ngram": "should",
+                "shap": -0.1169264352714988
+              },
+              {
+                "ngram": "and",
+                "shap": -0.11656558089997013
+              },
+              {
+                "ngram": "broke",
+                "shap": -0.09024398097118842
+              },
+              {
+                "ngram": "httpurl",
+                "shap": -0.08507649108031856
+              },
+              {
+                "ngram": "how",
+                "shap": -0.08268503399181061
+              },
+              {
+                "ngram": "u",
+                "shap": 0.08154958452204367
+              },
+              {
+                "ngram": "it",
+                "shap": -0.07924776575295985
+              },
+              {
+                "ngram": "get",
+                "shap": -0.07463982372058682
+              },
+              {
+                "ngram": "of",
+                "shap": 0.07314562011626309
+              }
+            ]
+          },
+          {
+            "id": 7952,
+            "target": 1,
+            "reason": "hashtags",
+            "text": "Yay I can feel the wind gearing up for a rainstorm in #Vancouver!! Bring it on #drought #deadgrassandflowers #wildfires",
+            "seconds": 0.0030536670001310995,
+            "top_shap": [
+              {
+                "ngram": "i",
+                "shap": -0.2596147249984774
+              },
+              {
+                "ngram": "in",
+                "shap": 0.20339528237621515
+              },
+              {
+                "ngram": "up",
+                "shap": -0.19914828715788874
+              },
+              {
+                "ngram": "can",
+                "shap": -0.15710491176761926
+              },
+              {
+                "ngram": "feel",
+                "shap": -0.11997835382491819
+              },
+              {
+                "ngram": "up for",
+                "shap": -0.11310992699263223
+              },
+              {
+                "ngram": "wind",
+                "shap": 0.10896469020906602
+              },
+              {
+                "ngram": "i can",
+                "shap": -0.09679624754554528
+              },
+              {
+                "ngram": "it",
+                "shap": -0.09654392218430514
+              },
+              {
+                "ngram": "on",
+                "shap": 0.09530759165014457
+              },
+              {
+                "ngram": "the wind",
+                "shap": 0.09095423643878611
+              },
+              {
+                "ngram": "httpurl",
+                "shap": -0.08507649108031856
+              }
+            ]
+          },
+          {
+            "id": 62,
+            "target": 0,
+            "reason": "misleading or ambiguous disaster wording",
+            "text": "Had an awesome time visiting the CFC head office the ancop site and ablaze. Thanks to Tita Vida for taking care of us ??",
+            "seconds": 0.003328216999761935,
+            "top_shap": [
+              {
+                "ngram": "head",
+                "shap": -0.1424721295886568
+              },
+              {
+                "ngram": "time",
+                "shap": -0.12644696018880244
+              },
+              {
+                "ngram": "awesome",
+                "shap": -0.10620165646783823
+              },
+              {
+                "ngram": "of us",
+                "shap": -0.0963464837813303
+              },
+              {
+                "ngram": "of",
+                "shap": 0.08942918422152976
+              },
+              {
+                "ngram": "thanks",
+                "shap": -0.08570728646277481
+              },
+              {
+                "ngram": "httpurl",
+                "shap": -0.08507649108031856
+              },
+              {
+                "ngram": "and",
+                "shap": -0.07522734570915364
+              },
+              {
+                "ngram": "i",
+                "shap": 0.0725914308204663
+              },
+              {
+                "ngram": "to",
+                "shap": -0.06419126861018266
+              },
+              {
+                "ngram": "an",
+                "shap": 0.05204898963818591
+              },
+              {
+                "ngram": "the",
+                "shap": -0.04893693777057523
+              }
+            ]
+          },
+          {
+            "id": 4356,
+            "target": 1,
+            "reason": "earthquake wording (no not-disaster earthquake tweet is in this test split)",
+            "text": "Some of the aftershocks can be just as big as the initial earthquake.~ httpurl",
+            "seconds": 0.003045086999918567,
+            "top_shap": [
+              {
+                "ngram": "earthquake",
+                "shap": 0.2014916567162651
+              },
+              {
+                "ngram": "can",
+                "shap": -0.14999293980836487
+              },
+              {
+                "ngram": "just",
+                "shap": -0.13091053352439047
+              },
+              {
+                "ngram": "some of",
+                "shap": 0.12142300320210744
+              },
+              {
+                "ngram": "initial",
+                "shap": 0.11222750037239404
+              },
+              {
+                "ngram": "of",
+                "shap": 0.08565528975459452
+              },
+              {
+                "ngram": "i",
+                "shap": 0.0725914308204663
+              },
+              {
+                "ngram": "as the",
+                "shap": -0.0688490203434627
+              },
+              {
+                "ngram": "some",
+                "shap": 0.05955098233294398
+              },
+              {
+                "ngram": "just as",
+                "shap": -0.05667863460339894
+              },
+              {
+                "ngram": "of the",
+                "shap": -0.04989474942527209
+              },
+              {
+                "ngram": "the",
+                "shap": -0.0469029878388509
+              }
+            ]
+          }
+        ],
+        "note": "Local SHAP values are in the same TF-IDF n-gram space as the coefficients."
+      },
+      "lime_distilbert": {
+        "status": "measured",
+        "model": "distilbert",
+        "num_samples": 100,
+        "total_seconds": 4.930437147000248,
+        "examples": [
+          {
+            "id": 4768,
+            "target": 1,
+            "reason": "actual disaster description",
+            "text": "Red Cross re-opens shelter at Bickleton School after 25 homes evacuated in &amp; around Roosevelt WA due to wildfire. #LiveOnK2",
+            "seconds": 0.6409761590002745,
+            "num_samples": 100,
+            "predicted_positive_probability": 0.979249894618988,
+            "predicted_label": 1,
+            "top_weights_for_disaster_class": [
+              {
+                "token": "wildfire",
+                "weight": 0.23983890384300935
+              },
+              {
+                "token": "evacuated",
+                "weight": 0.17041889638765947
+              },
+              {
+                "token": "homes",
+                "weight": 0.14255320654197004
+              },
+              {
+                "token": "Roosevelt",
+                "weight": -0.10520253394488019
+              },
+              {
+                "token": "shelter",
+                "weight": 0.09967666062720265
+              },
+              {
+                "token": "due",
+                "weight": -0.0807009284561433
+              },
+              {
+                "token": "after",
+                "weight": 0.07725125979719692
+              },
+              {
+                "token": "around",
+                "weight": -0.07249252173248187
+              },
+              {
+                "token": "25",
+                "weight": 0.07161633819848452
+              },
+              {
+                "token": "School",
+                "weight": 0.06584034807948312
+              },
+              {
+                "token": "Cross",
+                "weight": 0.04378070754560666
+              },
+              {
+                "token": "amp",
+                "weight": -0.028420628183273844
+              }
+            ],
+            "html": "/agent/repos/DisasterWatch/results/xai/lime_distilbert_4768.html",
+            "png": "/agent/repos/DisasterWatch/results/xai/lime_distilbert_4768.png"
+          },
+          {
+            "id": 5524,
+            "target": 1,
+            "reason": "actual disaster description",
+            "text": "Today (August 6th) is the 70th anniversary of A-Bomb 'Little Boy' been dropped on Hiroshima.70000 killed outright as the city was flattened",
+            "seconds": 0.5408172809998177,
+            "num_samples": 100,
+            "predicted_positive_probability": 0.9766863584518433,
+            "predicted_label": 1,
+            "top_weights_for_disaster_class": [
+              {
+                "token": "killed",
+                "weight": 0.21682454239447566
+              },
+              {
+                "token": "Hiroshima",
+                "weight": 0.14652128016952956
+              },
+              {
+                "token": "Bomb",
+                "weight": 0.1383921839929695
+              },
+              {
+                "token": "flattened",
+                "weight": 0.11166694004256372
+              },
+              {
+                "token": "70000",
+                "weight": 0.08947980053172068
+              },
+              {
+                "token": "anniversary",
+                "weight": -0.08748943975990174
+              },
+              {
+                "token": "been",
+                "weight": -0.08062740404319359
+              },
+              {
+                "token": "A",
+                "weight": -0.06621800910239381
+              },
+              {
+                "token": "on",
+                "weight": 0.05672188342028843
+              },
+              {
+                "token": "the",
+                "weight": -0.04764724575388345
+              },
+              {
+                "token": "was",
+                "weight": 0.042032678252717476
+              },
+              {
+                "token": "is",
+                "weight": 0.03963952422666337
+              }
+            ],
+            "html": "/agent/repos/DisasterWatch/results/xai/lime_distilbert_5524.html",
+            "png": "/agent/repos/DisasterWatch/results/xai/lime_distilbert_5524.png"
+          },
+          {
+            "id": 82,
+            "target": 0,
+            "reason": "figurative or non-disaster ablaze",
+            "text": "They sky was ablaze tonight in Los Angeles. I'm expecting IG and FB to be filled with sunset shots if I know my peeps!!",
+            "seconds": 0.6509405759998117,
+            "num_samples": 100,
+            "predicted_positive_probability": 0.08375526964664459,
+            "predicted_label": 0,
+            "top_weights_for_disaster_class": [
+              {
+                "token": "They",
+                "weight": -0.044252619389534446
+              },
+              {
+                "token": "ablaze",
+                "weight": 0.04008256178426359
+              },
+              {
+                "token": "sunset",
+                "weight": 0.025341125191020667
+              },
+              {
+                "token": "sky",
+                "weight": 0.023848945941289838
+              },
+              {
+                "token": "shots",
+                "weight": -0.02295246663713974
+              },
+              {
+                "token": "was",
+                "weight": 0.021396957352280508
+              },
+              {
+                "token": "with",
+                "weight": -0.01546305485394688
+              },
+              {
+                "token": "Angeles",
+                "weight": 0.015338177417617109
+              },
+              {
+                "token": "in",
+                "weight": 0.013747263525841581
+              },
+              {
+                "token": "expecting",
+                "weight": 0.012328930235706474
+              },
+              {
+                "token": "know",
+                "weight": 0.010769414214805277
+              },
+              {
+                "token": "my",
+                "weight": -0.008696385354751151
+              }
+            ],
+            "html": "/agent/repos/DisasterWatch/results/xai/lime_distilbert_82.html",
+            "png": "/agent/repos/DisasterWatch/results/xai/lime_distilbert_82.png"
+          },
+          {
+            "id": 2386,
+            "target": 0,
+            "reason": "slang",
+            "text": "My portable closet has collapsed 3x and it finally broke and my mom said 'maybe u should get rid of some clothes' lol how about no",
+            "seconds": 0.5477219600002172,
+            "num_samples": 100,
+            "predicted_positive_probability": 0.04801664128899574,
+            "predicted_label": 0,
+            "top_weights_for_disaster_class": [
+              {
+                "token": "and",
+                "weight": 0.013843900322795505
+              },
+              {
+                "token": "collapsed",
+                "weight": 0.010364432202116016
+              },
+              {
+                "token": "clothes",
+                "weight": -0.009407128468813275
+              },
+              {
+                "token": "should",
+                "weight": -0.008470333931186812
+              },
+              {
+                "token": "closet",
+                "weight": 0.007990409359719789
+              },
+              {
+                "token": "3x",
+                "weight": -0.007699837597088402
+              },
+              {
+                "token": "finally",
+                "weight": -0.006365040914256273
+              },
+              {
+                "token": "mom",
+                "weight": 0.005737431462557579
+              },
+              {
+                "token": "maybe",
+                "weight": -0.0055915306320778
+              },
+              {
+                "token": "has",
+                "weight": -0.005521951432100344
+              },
+              {
+                "token": "lol",
+                "weight": -0.004301803462259087
+              },
+              {
+                "token": "said",
+                "weight": 0.0032890425926855034
+              }
+            ],
+            "html": "/agent/repos/DisasterWatch/results/xai/lime_distilbert_2386.html",
+            "png": "/agent/repos/DisasterWatch/results/xai/lime_distilbert_2386.png"
+          },
+          {
+            "id": 7952,
+            "target": 1,
+            "reason": "hashtags",
+            "text": "Yay I can feel the wind gearing up for a rainstorm in #Vancouver!! Bring it on #drought #deadgrassandflowers #wildfires",
+            "seconds": 0.5630682940000042,
+            "num_samples": 100,
+            "predicted_positive_probability": 0.9672397375106812,
+            "predicted_label": 1,
+            "top_weights_for_disaster_class": [
+              {
+                "token": "wildfires",
+                "weight": 0.2774453100029708
+              },
+              {
+                "token": "rainstorm",
+                "weight": 0.2351289486789586
+              },
+              {
+                "token": "feel",
+                "weight": 0.09683323999586606
+              },
+              {
+                "token": "it",
+                "weight": 0.08240048836197139
+              },
+              {
+                "token": "the",
+                "weight": 0.0802800222848879
+              },
+              {
+                "token": "Vancouver",
+                "weight": 0.0754986890553063
+              },
+              {
+                "token": "drought",
+                "weight": 0.0726567033270031
+              },
+              {
+                "token": "on",
+                "weight": -0.06462772770506414
+              },
+              {
+                "token": "can",
+                "weight": -0.052740863979245024
+              },
+              {
+                "token": "up",
+                "weight": -0.04903980297447644
+              },
+              {
+                "token": "Yay",
+                "weight": 0.043477854031893526
+              },
+              {
+                "token": "deadgrassandflowers",
+                "weight": -0.03065868655557119
+              }
+            ],
+            "html": "/agent/repos/DisasterWatch/results/xai/lime_distilbert_7952.html",
+            "png": "/agent/repos/DisasterWatch/results/xai/lime_distilbert_7952.png"
+          },
+          {
+            "id": 62,
+            "target": 0,
+            "reason": "misleading or ambiguous disaster wording",
+            "text": "Had an awesome time visiting the CFC head office the ancop site and ablaze. Thanks to Tita Vida for taking care of us ??",
+            "seconds": 0.5322904320000816,
+            "num_samples": 100,
+            "predicted_positive_probability": 0.06860952079296112,
+            "predicted_label": 0,
+            "top_weights_for_disaster_class": [
+              {
+                "token": "CFC",
+                "weight": 0.058071295452913216
+              },
+              {
+                "token": "ablaze",
+                "weight": 0.05440353840183785
+              },
+              {
+                "token": "awesome",
+                "weight": -0.05312525889168913
+              },
+              {
+                "token": "site",
+                "weight": 0.051349749928042546
+              },
+              {
+                "token": "an",
+                "weight": -0.046867064370315764
+              },
+              {
+                "token": "and",
+                "weight": -0.04043033889741025
+              },
+              {
+                "token": "ancop",
+                "weight": -0.034196831936177195
+              },
+              {
+                "token": "visiting",
+                "weight": 0.03157861343528923
+              },
+              {
+                "token": "Vida",
+                "weight": -0.0311581934350082
+              },
+              {
+                "token": "Had",
+                "weight": 0.02106465277919747
+              },
+              {
+                "token": "for",
+                "weight": -0.019857967634390957
+              },
+              {
+                "token": "head",
+                "weight": -0.016420558950650286
+              }
+            ],
+            "html": "/agent/repos/DisasterWatch/results/xai/lime_distilbert_62.html",
+            "png": "/agent/repos/DisasterWatch/results/xai/lime_distilbert_62.png"
+          },
+          {
+            "id": 4356,
+            "target": 1,
+            "reason": "earthquake wording (no not-disaster earthquake tweet is in this test split)",
+            "text": "Some of the aftershocks can be just as big as the initial earthquake.~ httpurl",
+            "seconds": 0.364094464000118,
+            "num_samples": 100,
+            "predicted_positive_probability": 0.9654631614685059,
+            "predicted_label": 1,
+            "top_weights_for_disaster_class": [
+              {
+                "token": "earthquake",
+                "weight": 0.7977816025294324
+              },
+              {
+                "token": "httpurl",
+                "weight": 0.030490624113119855
+              },
+              {
+                "token": "as",
+                "weight": 0.0265140189861744
+              },
+              {
+                "token": "of",
+                "weight": 0.022177451680937835
+              },
+              {
+                "token": "the",
+                "weight": 0.020554138402164756
+              },
+              {
+                "token": "Some",
+                "weight": 0.01940406980050197
+              },
+              {
+                "token": "be",
+                "weight": -0.011764955986549336
+              },
+              {
+                "token": "can",
+                "weight": -0.010863606729380346
+              },
+              {
+                "token": "aftershocks",
+                "weight": 0.009829391075601669
+              },
+              {
+                "token": "big",
+                "weight": -0.00722883323855009
+              },
+              {
+                "token": "initial",
+                "weight": 0.002127133248755182
+              },
+              {
+                "token": "just",
+                "weight": -0.0011106285385069387
+              }
+            ],
+            "html": "/agent/repos/DisasterWatch/results/xai/lime_distilbert_4356.html",
+            "png": "/agent/repos/DisasterWatch/results/xai/lime_distilbert_4356.png"
+          }
+        ]
+      },
+      "lime_ensemble": {
+        "status": "not_run",
+        "error": "Ensemble LIME needs both fine-tuned members and a frozen validation weight."
+      }
+    }
+  },
+  "streamlit": {
+    "summary": "Exercised with Streamlit's AppTest on 15 Dec 2026 (UTC), not a manual browser session. A wildfire sentence was entered and Classify was clicked. Multinomial NB, logistic regression, and linear SVM all loaded from models/ and returned the disaster label, with P(disaster) 0.726, 0.713, and 0.954. The on-demand LIME checkbox rendered and was not clicked in this check. No paid API was called.",
+    "method": "streamlit.testing.v1.AppTest",
+    "browser_user_test": false,
+    "input": "Forest fire near the school, people are evacuating #wildfire",
+    "outputs": [
+      {
+        "model": "multinomial_nb",
+        "label": "disaster",
+        "p_disaster": 0.726
+      },
+      {
+        "model": "logreg_tfidf",
+        "label": "disaster",
+        "p_disaster": 0.713
+      },
+      {
+        "model": "linear_svc",
+        "label": "disaster",
+        "p_disaster": 0.954
+      }
+    ]
+  },
+  "recommendation": "Use fine-tuned DistilBERT as the classifier. On the shared 250-tweet test split it had the highest measured accuracy (0.812) and disaster F1 (0.766): 47 errors, against 48 for BERT-base, 61 for the calibrated linear SVM, 63 for logistic regression, and 68 for Naive Bayes. Training on this 4-vCPU machine took 431 s in fp32 (the fine-tuning loop only), the saved model is 256 MB, CPU inference was 7.33 ms per tweet, and peak process RSS was 2,178 MB. BERT-base was within one test error but took 745 s, 419 MB on disk, and 19.3 ms per tweet. The 95% Wilson intervals for accuracy overlap (DistilBERT about 0.76–0.86, SVM about 0.70–0.81, logistic regression about 0.69–0.80), so this test set does not separate them cleanly; the recommendation follows the measured point estimates plus the cost gap, not a claim of a significant difference.\n\nLogistic regression stays in the project as the explanation baseline, not as the final classifier. Its coefficients and SHAP values are immediate and show the real linear cues (disaster content words mixed with pronouns and function words). The linear SVM had a training accuracy of 0.993 against a test accuracy of 0.756, so it is a weak choice for a demo even though its test F1 is the best of the three TF-IDF models. Naive Bayes' disaster recall was 0.44 (57 false negatives).\n\n`vinai/bertweet-base` was not fine-tuned: Hugging Face returned 401 because the repo is gated (`GatedRepoError` on `config.json`). The ensemble was not fit, because it needs that member. If a later Colab run, after the student accepts the model terms and sets `HF_TOKEN`, finishes BERTweet, the notebook will choose the soft-vote weight on validation macro-F1 and only then score the test split. No BERTweet or ensemble number is claimed from this run.\n\nA free T4 was not used here, so T4 minutes are not measured. The same 2-epoch, length-128, batch-8 loop is in the notebook and turns on fp16 when CUDA is present. CPU inference for DistilBERT already ran offline with no API. The Streamlit file loads the three classical pipelines and was exercised with Streamlit's AppTest, not in a browser; it does not load DistilBERT yet. Adding that load is a small local change once `models/distilbert/` exists, and the measured 7.33 ms forward pass is in range for an on-demand button on a 16 GB laptop."
+}
