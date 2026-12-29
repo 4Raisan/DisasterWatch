@@ -1,0 +1,270 @@
+{
+  "model": "ensemble_bert_retrain_bertweet",
+  "status": "measured",
+  "display_name": "Ensemble (BERT-base retrain+BERTweet)",
+  "family": "ensemble",
+  "probability_method": "Soft vote: bert_base_retrain_weight * P_bert_base_retrain + bertweet_weight * P_bertweet. Weights chosen by validation macro-F1 on a 0.1 grid before any test metric was computed.",
+  "hyperparameters": {
+    "members": [
+      "bert-base-uncased",
+      "vinai/bertweet-base"
+    ],
+    "member_keys": [
+      "bert_base_retrain",
+      "bertweet"
+    ],
+    "grid_step": 0.1,
+    "selection_metric": "validation macro-F1",
+    "tie_break": [
+      "validation accuracy",
+      "validation disaster F1",
+      "weight closer to 0.5"
+    ],
+    "threshold": 0.5,
+    "chosen": {
+      "bert_base_retrain_weight": 0.6,
+      "bertweet_weight": 0.4,
+      "val_f1_macro": 0.8713476048632923,
+      "val_accuracy": 0.8766666666666667,
+      "val_f1_disaster": 0.8451882845188284
+    }
+  },
+  "weight_grid_validation_only": [
+    {
+      "bert_base_retrain_weight": 0.0,
+      "bertweet_weight": 1.0,
+      "val_f1_macro": 0.8709767409422184,
+      "val_accuracy": 0.8766666666666667,
+      "val_f1_disaster": 0.8438818565400844
+    },
+    {
+      "bert_base_retrain_weight": 0.1,
+      "bertweet_weight": 0.9,
+      "val_f1_macro": 0.8676818793815869,
+      "val_accuracy": 0.8733333333333333,
+      "val_f1_disaster": 0.8403361344537815
+    },
+    {
+      "bert_base_retrain_weight": 0.2,
+      "bertweet_weight": 0.8,
+      "val_f1_macro": 0.8676818793815869,
+      "val_accuracy": 0.8733333333333333,
+      "val_f1_disaster": 0.8403361344537815
+    },
+    {
+      "bert_base_retrain_weight": 0.3,
+      "bertweet_weight": 0.7,
+      "val_f1_macro": 0.8709767409422184,
+      "val_accuracy": 0.8766666666666667,
+      "val_f1_disaster": 0.8438818565400844
+    },
+    {
+      "bert_base_retrain_weight": 0.4,
+      "bertweet_weight": 0.6,
+      "val_f1_macro": 0.8676818793815869,
+      "val_accuracy": 0.8733333333333333,
+      "val_f1_disaster": 0.8403361344537815
+    },
+    {
+      "bert_base_retrain_weight": 0.5,
+      "bertweet_weight": 0.5,
+      "val_f1_macro": 0.861489450113117,
+      "val_accuracy": 0.8666666666666667,
+      "val_f1_disaster": 0.8347107438016529
+    },
+    {
+      "bert_base_retrain_weight": 0.6,
+      "bertweet_weight": 0.4,
+      "val_f1_macro": 0.8713476048632923,
+      "val_accuracy": 0.8766666666666667,
+      "val_f1_disaster": 0.8451882845188284
+    },
+    {
+      "bert_base_retrain_weight": 0.7,
+      "bertweet_weight": 0.3,
+      "val_f1_macro": 0.8651312376802573,
+      "val_accuracy": 0.87,
+      "val_f1_disaster": 0.8395061728395061
+    },
+    {
+      "bert_base_retrain_weight": 0.8,
+      "bertweet_weight": 0.2,
+      "val_f1_macro": 0.8585800517390054,
+      "val_accuracy": 0.8633333333333333,
+      "val_f1_disaster": 0.8326530612244898
+    },
+    {
+      "bert_base_retrain_weight": 0.9,
+      "bertweet_weight": 0.1,
+      "val_f1_macro": 0.8553121124431583,
+      "val_accuracy": 0.86,
+      "val_f1_disaster": 0.8292682926829268
+    },
+    {
+      "bert_base_retrain_weight": 1.0,
+      "bertweet_weight": 0.0,
+      "val_f1_macro": 0.8553121124431583,
+      "val_accuracy": 0.86,
+      "val_f1_disaster": 0.8292682926829268
+    }
+  ],
+  "definitions": {
+    "train_loss": "log_loss of the frozen ensemble on the training split; weights were not fit to this loss",
+    "train_accuracy": "accuracy of the frozen ensemble on the training split",
+    "train_seconds": "wall clock of the validation weight search only, not member fine-tuning"
+  },
+  "train_loss": 0.2408593696328051,
+  "train_accuracy": 0.9105555555555556,
+  "train_metrics": {
+    "n": 1800,
+    "accuracy": 0.9105555555555556,
+    "precision_disaster": 0.9135446685878963,
+    "recall_disaster": 0.8625850340136054,
+    "f1_disaster": 0.887333799860042,
+    "f1_macro": 0.9065872131497354,
+    "roc_auc": 0.9623084538979912,
+    "roc_auc_error": null,
+    "log_loss": 0.2408593696328051,
+    "tn": 1005,
+    "fp": 60,
+    "fn": 101,
+    "tp": 634,
+    "errors": 161,
+    "correct": 1639,
+    "accuracy_wilson95": [
+      0.8964821823798064,
+      0.9228802272685797
+    ],
+    "confusion_matrix_labels": [
+      0,
+      1
+    ],
+    "confusion_matrix": [
+      [
+        1005,
+        60
+      ],
+      [
+        101,
+        634
+      ]
+    ]
+  },
+  "validation_metrics": {
+    "n": 300,
+    "accuracy": 0.8766666666666667,
+    "precision_disaster": 0.8632478632478633,
+    "recall_disaster": 0.8278688524590164,
+    "f1_disaster": 0.8451882845188284,
+    "f1_macro": 0.8713476048632923,
+    "roc_auc": 0.933919690550746,
+    "roc_auc_error": null,
+    "log_loss": 0.3208124123693041,
+    "tn": 162,
+    "fp": 16,
+    "fn": 21,
+    "tp": 101,
+    "errors": 37,
+    "correct": 263,
+    "accuracy_wilson95": [
+      0.8346254157811881,
+      0.9091832002871845
+    ],
+    "confusion_matrix_labels": [
+      0,
+      1
+    ],
+    "confusion_matrix": [
+      [
+        162,
+        16
+      ],
+      [
+        21,
+        101
+      ]
+    ]
+  },
+  "test_metrics": {
+    "n": 250,
+    "accuracy": 0.812,
+    "precision_disaster": 0.7777777777777778,
+    "recall_disaster": 0.7549019607843137,
+    "f1_disaster": 0.7661691542288557,
+    "f1_macro": 0.8044892593886753,
+    "roc_auc": 0.8685744568097509,
+    "roc_auc_error": null,
+    "log_loss": 0.48860113654330634,
+    "tn": 126,
+    "fp": 22,
+    "fn": 25,
+    "tp": 77,
+    "errors": 47,
+    "correct": 203,
+    "accuracy_wilson95": [
+      0.7589815771806265,
+      0.8555749021356085
+    ],
+    "confusion_matrix_labels": [
+      0,
+      1
+    ],
+    "confusion_matrix": [
+      [
+        126,
+        22
+      ],
+      [
+        25,
+        77
+      ]
+    ]
+  },
+  "train_seconds": 0.03418919300020207,
+  "model_size_bytes": 980458814,
+  "model_size_note": "Sum of the two member directories. The ensemble adds only a weight JSON; member bytes are not a third copy of the weights.",
+  "weight_file_bytes": 181,
+  "peak_rss_bytes": 1236946944,
+  "rss_before_fit_bytes": 384487424,
+  "gpu_vram": "not measured (weight search is NumPy on CPU)",
+  "inference": {
+    "device": "cpu",
+    "batch_size": 1,
+    "warmup_runs": 5,
+    "timed_runs": 20,
+    "median_seconds": 0.04621844850043999,
+    "min_seconds": 0.043037346999881265,
+    "max_seconds": 0.054968072000519896,
+    "seconds": [
+      0.054968072000519896,
+      0.04471600699980627,
+      0.04445492600007128,
+      0.043673864000083995,
+      0.05035892999967473,
+      0.04527820399925986,
+      0.04733853000016097,
+      0.043037346999881265,
+      0.04871123599968996,
+      0.04679122400011693,
+      0.04324095300034969,
+      0.05146907400012424,
+      0.04487889400024869,
+      0.04953879099957703,
+      0.045645673000763054,
+      0.04332571099985216,
+      0.05106715399961104,
+      0.044857902000330796,
+      0.0470591509993028,
+      0.04687263300002087
+    ],
+    "includes_tokenization": true,
+    "sequential_member_forwards": true,
+    "members": [
+      "bert_base_retrain",
+      "bertweet"
+    ],
+    "rss_before_bytes": 384507904,
+    "peak_rss_bytes": 1236946944,
+    "note": "Both members are loaded and run one after the other on CPU. Median is the full soft vote."
+  }
+}

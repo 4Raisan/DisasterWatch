@@ -1,0 +1,207 @@
+{
+  "model": "bert_base",
+  "status": "measured",
+  "display_name": "BERT-base",
+  "family": "transformer",
+  "hf_name": "bert-base-uncased",
+  "probability_method": "softmax over the two-class head; positive class is index 1",
+  "hyperparameters": {
+    "pretrained": "bert-base-uncased",
+    "epochs": 2,
+    "max_length": 128,
+    "batch_size": 8,
+    "learning_rate": 2e-05,
+    "weight_decay": 0.01,
+    "warmup_ratio": 0.1,
+    "warmup_steps": 45,
+    "total_steps": 450,
+    "max_grad_norm": 1.0,
+    "optimizer": "torch.optim.AdamW",
+    "scheduler": "linear warmup then linear decay",
+    "mixed_precision": false,
+    "precision": "fp32",
+    "device": "cpu",
+    "threshold": 0.5,
+    "tokenizer": {
+      "class": "BertTokenizerFast",
+      "use_fast": true,
+      "normalization": false,
+      "note": "AutoTokenizer defaults. Uncased models lowercase inside the tokenizer."
+    },
+    "early_stopping": false,
+    "weights_used": "final epoch (no epoch was selected on the test set)"
+  },
+  "definitions": {
+    "train_loss": "mean cross-entropy over training examples in the last epoch, dropout on",
+    "train_accuracy": "argmax accuracy over the same last-epoch forwards, dropout on",
+    "train_accuracy_eval_mode": "full training-split pass after the last epoch, dropout off"
+  },
+  "epoch_history": [
+    {
+      "epoch": 1,
+      "train_loss": 0.5134333347280821,
+      "train_accuracy_dropout_on": 0.755,
+      "examples": 1800
+    },
+    {
+      "epoch": 2,
+      "train_loss": 0.3379793417453766,
+      "train_accuracy_dropout_on": 0.8794444444444445,
+      "examples": 1800
+    }
+  ],
+  "train_loss": 0.3379793417453766,
+  "train_accuracy": 0.8794444444444445,
+  "train_accuracy_eval_mode": 0.9138888888888889,
+  "train_metrics_eval_mode": {
+    "n": 1800,
+    "accuracy": 0.9138888888888889,
+    "precision_disaster": 0.9131054131054132,
+    "recall_disaster": 0.8721088435374149,
+    "f1_disaster": 0.8921363952679193,
+    "f1_macro": 0.9102383317070064,
+    "roc_auc": 0.9555721631375554,
+    "roc_auc_error": null,
+    "log_loss": 0.2512462414301195,
+    "tn": 1004,
+    "fp": 61,
+    "fn": 94,
+    "tp": 641,
+    "errors": 155,
+    "correct": 1645,
+    "accuracy_wilson95": [
+      0.900031538886714,
+      0.9259833395815505
+    ],
+    "confusion_matrix_labels": [
+      0,
+      1
+    ],
+    "confusion_matrix": [
+      [
+        1004,
+        61
+      ],
+      [
+        94,
+        641
+      ]
+    ]
+  },
+  "validation_metrics": {
+    "n": 300,
+    "accuracy": 0.86,
+    "precision_disaster": 0.8225806451612904,
+    "recall_disaster": 0.8360655737704918,
+    "f1_disaster": 0.8292682926829268,
+    "f1_macro": 0.8553121124431583,
+    "roc_auc": 0.9229139804752258,
+    "roc_auc_error": null,
+    "log_loss": 0.3521390224894631,
+    "tn": 156,
+    "fp": 22,
+    "fn": 20,
+    "tp": 102,
+    "errors": 42,
+    "correct": 258,
+    "accuracy_wilson95": [
+      0.8161675002526941,
+      0.8947292301489361
+    ],
+    "confusion_matrix_labels": [
+      0,
+      1
+    ],
+    "confusion_matrix": [
+      [
+        156,
+        22
+      ],
+      [
+        20,
+        102
+      ]
+    ]
+  },
+  "test_metrics": {
+    "n": 250,
+    "accuracy": 0.808,
+    "precision_disaster": 0.7647058823529411,
+    "recall_disaster": 0.7647058823529411,
+    "f1_disaster": 0.7647058823529411,
+    "f1_macro": 0.8012718600953894,
+    "roc_auc": 0.8623476417594065,
+    "roc_auc_error": null,
+    "log_loss": 0.4951521078253921,
+    "tn": 124,
+    "fp": 24,
+    "fn": 24,
+    "tp": 78,
+    "errors": 48,
+    "correct": 202,
+    "accuracy_wilson95": [
+      0.7546609408206536,
+      0.8520166092735785
+    ],
+    "confusion_matrix_labels": [
+      0,
+      1
+    ],
+    "confusion_matrix": [
+      [
+        124,
+        24
+      ],
+      [
+        24,
+        78
+      ]
+    ]
+  },
+  "train_seconds": 744.9450545180002,
+  "train_seconds_scope": "Wall clock of the fine-tuning loop only. Pretrained-weight download and the post-training eval/inference passes are excluded.",
+  "inference": {
+    "device": "cpu",
+    "batch_size": 1,
+    "warmup_runs": 5,
+    "timed_runs": 20,
+    "median_seconds": 0.01929122199999256,
+    "min_seconds": 0.018662768000012875,
+    "max_seconds": 0.020664288000261877,
+    "seconds": [
+      0.019815739000023314,
+      0.01892940700008694,
+      0.018902186000104848,
+      0.018897919999744772,
+      0.018662768000012875,
+      0.018836249000287353,
+      0.020572140999775,
+      0.020664288000261877,
+      0.019281487000171182,
+      0.019574676000047475,
+      0.019444444999862753,
+      0.019269931000053475,
+      0.01917332399989391,
+      0.018997726000179682,
+      0.019117141999686282,
+      0.0194097270000384,
+      0.019300956999813934,
+      0.01935004500001014,
+      0.01946694900016155,
+      0.019338058000357705
+    ],
+    "includes_tokenization": true,
+    "note": "Timed on CPU after moving the trained model to CPU, even if training used CUDA."
+  },
+  "model_size_bytes": 438903960,
+  "model_path": "/agent/repos/DisasterWatch/models/bert_base",
+  "rss_before_load_bytes": 485822464,
+  "rss_after_load_bytes": 537714688,
+  "peak_rss_bytes": 3603542016,
+  "gpu": {
+    "cuda_available": false,
+    "device_name": null,
+    "vram": "not measured (no CUDA device; nvidia-smi is not available and torch.cuda.is_available() is false)"
+  },
+  "finished_epochs": 2
+}

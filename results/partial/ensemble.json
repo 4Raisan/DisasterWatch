@@ -1,0 +1,262 @@
+{
+  "model": "ensemble",
+  "status": "measured",
+  "display_name": "Ensemble (DistilBERT+BERTweet)",
+  "family": "ensemble",
+  "probability_method": "Soft vote: distilbert_weight * P_distilbert + bertweet_weight * P_bertweet. Weights chosen by validation macro-F1 on a 0.1 grid before any test metric was computed.",
+  "hyperparameters": {
+    "members": [
+      "distilbert-base-uncased",
+      "vinai/bertweet-base"
+    ],
+    "grid_step": 0.1,
+    "selection_metric": "validation macro-F1",
+    "tie_break": [
+      "validation accuracy",
+      "validation disaster F1",
+      "weight closer to 0.5"
+    ],
+    "threshold": 0.5,
+    "chosen": {
+      "distilbert_weight": 0.0,
+      "bertweet_weight": 1.0,
+      "val_f1_macro": 0.8709767409422184,
+      "val_accuracy": 0.8766666666666667,
+      "val_f1_disaster": 0.8438818565400844
+    }
+  },
+  "weight_grid_validation_only": [
+    {
+      "distilbert_weight": 0.0,
+      "bertweet_weight": 1.0,
+      "val_f1_macro": 0.8709767409422184,
+      "val_accuracy": 0.8766666666666667,
+      "val_f1_disaster": 0.8438818565400844
+    },
+    {
+      "distilbert_weight": 0.1,
+      "bertweet_weight": 0.9,
+      "val_f1_macro": 0.8676818793815869,
+      "val_accuracy": 0.8733333333333333,
+      "val_f1_disaster": 0.8403361344537815
+    },
+    {
+      "distilbert_weight": 0.2,
+      "bertweet_weight": 0.8,
+      "val_f1_macro": 0.864002510722879,
+      "val_accuracy": 0.87,
+      "val_f1_disaster": 0.8354430379746836
+    },
+    {
+      "distilbert_weight": 0.3,
+      "bertweet_weight": 0.7,
+      "val_f1_macro": 0.8672937232259266,
+      "val_accuracy": 0.8733333333333333,
+      "val_f1_disaster": 0.8389830508474576
+    },
+    {
+      "distilbert_weight": 0.4,
+      "bertweet_weight": 0.6,
+      "val_f1_macro": 0.8672937232259266,
+      "val_accuracy": 0.8733333333333333,
+      "val_f1_disaster": 0.8389830508474576
+    },
+    {
+      "distilbert_weight": 0.5,
+      "bertweet_weight": 0.5,
+      "val_f1_macro": 0.864002510722879,
+      "val_accuracy": 0.87,
+      "val_f1_disaster": 0.8354430379746836
+    },
+    {
+      "distilbert_weight": 0.6,
+      "bertweet_weight": 0.4,
+      "val_f1_macro": 0.8676818793815869,
+      "val_accuracy": 0.8733333333333333,
+      "val_f1_disaster": 0.8403361344537815
+    },
+    {
+      "distilbert_weight": 0.7,
+      "bertweet_weight": 0.3,
+      "val_f1_macro": 0.8676818793815869,
+      "val_accuracy": 0.8733333333333333,
+      "val_f1_disaster": 0.8403361344537815
+    },
+    {
+      "distilbert_weight": 0.8,
+      "bertweet_weight": 0.2,
+      "val_f1_macro": 0.8676818793815869,
+      "val_accuracy": 0.8733333333333333,
+      "val_f1_disaster": 0.8403361344537815
+    },
+    {
+      "distilbert_weight": 0.9,
+      "bertweet_weight": 0.1,
+      "val_f1_macro": 0.8647695881829425,
+      "val_accuracy": 0.87,
+      "val_f1_disaster": 0.8381742738589212
+    },
+    {
+      "distilbert_weight": 1.0,
+      "bertweet_weight": 0.0,
+      "val_f1_macro": 0.8643934213423892,
+      "val_accuracy": 0.87,
+      "val_f1_disaster": 0.8368200836820083
+    }
+  ],
+  "definitions": {
+    "train_loss": "log_loss of the frozen ensemble on the training split; weights were not fit to this loss",
+    "train_accuracy": "accuracy of the frozen ensemble on the training split",
+    "train_seconds": "wall clock of the validation weight search only, not member fine-tuning"
+  },
+  "train_loss": 0.29311044272815273,
+  "train_accuracy": 0.8977777777777778,
+  "train_metrics": {
+    "n": 1800,
+    "accuracy": 0.8977777777777778,
+    "precision_disaster": 0.9045521292217328,
+    "recall_disaster": 0.8380952380952381,
+    "f1_disaster": 0.8700564971751412,
+    "f1_macro": 0.8929037064630285,
+    "roc_auc": 0.9521158698221074,
+    "roc_auc_error": null,
+    "log_loss": 0.29311044272815273,
+    "tn": 1000,
+    "fp": 65,
+    "fn": 119,
+    "tp": 616,
+    "errors": 184,
+    "correct": 1616,
+    "accuracy_wilson95": [
+      0.8829247783020648,
+      0.9109365008701196
+    ],
+    "confusion_matrix_labels": [
+      0,
+      1
+    ],
+    "confusion_matrix": [
+      [
+        1000,
+        65
+      ],
+      [
+        119,
+        616
+      ]
+    ]
+  },
+  "validation_metrics": {
+    "n": 300,
+    "accuracy": 0.8766666666666667,
+    "precision_disaster": 0.8695652173913043,
+    "recall_disaster": 0.819672131147541,
+    "f1_disaster": 0.8438818565400844,
+    "f1_macro": 0.8709767409422184,
+    "roc_auc": 0.9296831829066127,
+    "roc_auc_error": null,
+    "log_loss": 0.3523772048610359,
+    "tn": 163,
+    "fp": 15,
+    "fn": 22,
+    "tp": 100,
+    "errors": 37,
+    "correct": 263,
+    "accuracy_wilson95": [
+      0.8346254157811881,
+      0.9091832002871845
+    ],
+    "confusion_matrix_labels": [
+      0,
+      1
+    ],
+    "confusion_matrix": [
+      [
+        163,
+        15
+      ],
+      [
+        22,
+        100
+      ]
+    ]
+  },
+  "test_metrics": {
+    "n": 250,
+    "accuracy": 0.792,
+    "precision_disaster": 0.7551020408163265,
+    "recall_disaster": 0.7254901960784313,
+    "f1_disaster": 0.74,
+    "f1_macro": 0.7833333333333333,
+    "roc_auc": 0.8355193428722841,
+    "roc_auc_error": null,
+    "log_loss": 0.5886773064936306,
+    "tn": 124,
+    "fp": 24,
+    "fn": 28,
+    "tp": 74,
+    "errors": 52,
+    "correct": 198,
+    "accuracy_wilson95": [
+      0.7374548978246092,
+      0.8377069353816109
+    ],
+    "confusion_matrix_labels": [
+      0,
+      1
+    ],
+    "confusion_matrix": [
+      [
+        124,
+        24
+      ],
+      [
+        28,
+        74
+      ]
+    ]
+  },
+  "train_seconds": 0.0315894580000986,
+  "model_size_bytes": 810332614,
+  "model_size_note": "Sum of the two member directories. The ensemble adds only a weight JSON; member bytes are not a third copy of the weights.",
+  "weight_file_bytes": 174,
+  "peak_rss_bytes": 1065848832,
+  "rss_before_fit_bytes": 384806912,
+  "gpu_vram": "not measured (weight search is NumPy on CPU)",
+  "inference": {
+    "device": "cpu",
+    "batch_size": 1,
+    "warmup_runs": 5,
+    "timed_runs": 20,
+    "median_seconds": 0.02771621299984872,
+    "min_seconds": 0.026566243000161194,
+    "max_seconds": 0.03198219099999733,
+    "seconds": [
+      0.027938177000123687,
+      0.028223881000030815,
+      0.027704495999842038,
+      0.02960559699999976,
+      0.02793499300014446,
+      0.027692674000036277,
+      0.02803747799998746,
+      0.02739012299980459,
+      0.03198219099999733,
+      0.031371314000125494,
+      0.028059943000016574,
+      0.027772931000072276,
+      0.027727929999855405,
+      0.027059407000024294,
+      0.026566243000161194,
+      0.027113966999877448,
+      0.02701437700011411,
+      0.027032962000021143,
+      0.02673080700014907,
+      0.026687757999980022
+    ],
+    "includes_tokenization": true,
+    "sequential_member_forwards": true,
+    "rss_before_bytes": 384823296,
+    "peak_rss_bytes": 1065848832,
+    "note": "Both members are loaded and run one after the other on CPU. Median is the full soft vote."
+  }
+}

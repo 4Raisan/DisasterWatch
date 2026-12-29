@@ -1,0 +1,189 @@
+{
+  "model": "linear_svc",
+  "status": "measured",
+  "display_name": "Linear SVM",
+  "family": "classical",
+  "probability_method": "CalibratedClassifierCV sigmoid, cv=3, ensemble=False, fit on the training split only. The base LinearSVC is refit on all training rows; the calibrator is fit on out-of-fold decision scores. ROC-AUC uses calibrated predict_proba[:, 1]. Test rows are not used.",
+  "hyperparameters": {
+    "tfidf": {
+      "lowercase": true,
+      "ngram_range": [
+        1,
+        2
+      ],
+      "min_df": 2,
+      "max_features": 20000,
+      "sublinear_tf": true,
+      "strip_accents": null,
+      "token_pattern": "[@#]?[A-Za-z0-9_]+",
+      "dtype": "float64"
+    },
+    "nb_alpha": null,
+    "logistic_regression": null,
+    "linear_svc": {
+      "calibration": {
+        "method": "sigmoid",
+        "cv": 3,
+        "ensemble": false
+      },
+      "base_estimator": "LinearSVC",
+      "base_params": {
+        "C": 1.0,
+        "dual": "auto",
+        "max_iter": 5000,
+        "random_state": 42
+      },
+      "ensemble_flag": false
+    }
+  },
+  "definitions": {
+    "train_loss": "log_loss of predict_proba on the training split after fit",
+    "train_accuracy": "accuracy of predict() on the training split after fit"
+  },
+  "train_loss": 0.1681090198772699,
+  "train_accuracy": 0.9927777777777778,
+  "train_metrics": {
+    "n": 1800,
+    "accuracy": 0.9927777777777778,
+    "precision_disaster": 0.9958791208791209,
+    "recall_disaster": 0.9863945578231292,
+    "f1_disaster": 0.9911141490088858,
+    "f1_macro": 0.9925154273355146,
+    "roc_auc": 0.9991938935198493,
+    "roc_auc_error": null,
+    "log_loss": 0.1681090198772699,
+    "tn": 1062,
+    "fp": 3,
+    "fn": 10,
+    "tp": 725,
+    "errors": 13,
+    "correct": 1787,
+    "accuracy_wilson95": [
+      0.9876821768285005,
+      0.9957744637102253
+    ],
+    "confusion_matrix_labels": [
+      0,
+      1
+    ],
+    "confusion_matrix": [
+      [
+        1062,
+        3
+      ],
+      [
+        10,
+        725
+      ]
+    ]
+  },
+  "validation_metrics": {
+    "n": 300,
+    "accuracy": 0.7766666666666666,
+    "precision_disaster": 0.7522935779816514,
+    "recall_disaster": 0.6721311475409836,
+    "f1_disaster": 0.70995670995671,
+    "f1_macro": 0.7641924471192765,
+    "roc_auc": 0.8471633818382759,
+    "roc_auc_error": null,
+    "log_loss": 0.4718845274636312,
+    "tn": 151,
+    "fp": 27,
+    "fn": 40,
+    "tp": 82,
+    "errors": 67,
+    "correct": 233,
+    "accuracy_wilson95": [
+      0.726207930343667,
+      0.8201293717242524
+    ],
+    "confusion_matrix_labels": [
+      0,
+      1
+    ],
+    "confusion_matrix": [
+      [
+        151,
+        27
+      ],
+      [
+        40,
+        82
+      ]
+    ]
+  },
+  "test_metrics": {
+    "n": 250,
+    "accuracy": 0.756,
+    "precision_disaster": 0.7303370786516854,
+    "recall_disaster": 0.6372549019607843,
+    "f1_disaster": 0.680628272251309,
+    "f1_macro": 0.7416086345075315,
+    "roc_auc": 0.7839825119236883,
+    "roc_auc_error": null,
+    "log_loss": 0.5645538988247977,
+    "tn": 124,
+    "fp": 24,
+    "fn": 37,
+    "tp": 65,
+    "errors": 61,
+    "correct": 189,
+    "accuracy_wilson95": [
+      0.699147815859017,
+      0.8051036543491759
+    ],
+    "confusion_matrix_labels": [
+      0,
+      1
+    ],
+    "confusion_matrix": [
+      [
+        124,
+        24
+      ],
+      [
+        37,
+        65
+      ]
+    ]
+  },
+  "train_seconds": 0.09592290899990985,
+  "inference": {
+    "device": "cpu",
+    "batch_size": 1,
+    "warmup_runs": 5,
+    "timed_runs": 20,
+    "median_seconds": 0.0011155299999927593,
+    "min_seconds": 0.0008160639999914565,
+    "max_seconds": 0.0013258530000257451,
+    "seconds": [
+      0.0008871069999258907,
+      0.0008652480000819196,
+      0.0008160639999914565,
+      0.0008487100001275394,
+      0.0008873850001691608,
+      0.0011132990000533027,
+      0.0011907810001048347,
+      0.001090492000002996,
+      0.0009540629998809891,
+      0.0011074070000631764,
+      0.0011501239998779056,
+      0.0011512419998780388,
+      0.0010943340000721946,
+      0.0011177609999322158,
+      0.0012028799999370676,
+      0.0012061550000908028,
+      0.0012034830001539376,
+      0.0011448489999565936,
+      0.001267820000066422,
+      0.0013258530000257451
+    ],
+    "includes_vectorizer": true
+  },
+  "model_size_bytes": 214138,
+  "model_path": "/agent/repos/DisasterWatch/models/linear_svc/pipeline.joblib",
+  "rss_before_fit_bytes": 390619136,
+  "peak_rss_bytes": 401842176,
+  "gpu_vram": "not measured (classical model, CPU only)",
+  "vocab_size": 4665
+}

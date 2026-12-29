@@ -1,0 +1,175 @@
+{
+  "model": "multinomial_nb",
+  "status": "measured",
+  "display_name": "Multinomial NB",
+  "family": "classical",
+  "probability_method": "MultinomialNB.predict_proba",
+  "hyperparameters": {
+    "tfidf": {
+      "lowercase": true,
+      "ngram_range": [
+        1,
+        2
+      ],
+      "min_df": 2,
+      "max_features": 20000,
+      "sublinear_tf": true,
+      "strip_accents": null,
+      "token_pattern": "[@#]?[A-Za-z0-9_]+",
+      "dtype": "float64"
+    },
+    "nb_alpha": 1.0,
+    "logistic_regression": null,
+    "linear_svc": null
+  },
+  "definitions": {
+    "train_loss": "log_loss of predict_proba on the training split after fit",
+    "train_accuracy": "accuracy of predict() on the training split after fit"
+  },
+  "train_loss": 0.34945187420882573,
+  "train_accuracy": 0.8822222222222222,
+  "train_metrics": {
+    "n": 1800,
+    "accuracy": 0.8822222222222222,
+    "precision_disaster": 0.972875226039783,
+    "recall_disaster": 0.7319727891156462,
+    "f1_disaster": 0.8354037267080745,
+    "f1_macro": 0.8718541124889854,
+    "roc_auc": 0.9642183258279838,
+    "roc_auc_error": null,
+    "log_loss": 0.34945187420882573,
+    "tn": 1050,
+    "fp": 15,
+    "fn": 197,
+    "tp": 538,
+    "errors": 212,
+    "correct": 1588,
+    "accuracy_wilson95": [
+      0.8665102527332849,
+      0.8963061719461327
+    ],
+    "confusion_matrix_labels": [
+      0,
+      1
+    ],
+    "confusion_matrix": [
+      [
+        1050,
+        15
+      ],
+      [
+        197,
+        538
+      ]
+    ]
+  },
+  "validation_metrics": {
+    "n": 300,
+    "accuracy": 0.7733333333333333,
+    "precision_disaster": 0.8857142857142857,
+    "recall_disaster": 0.5081967213114754,
+    "f1_disaster": 0.6458333333333334,
+    "f1_macro": 0.7395833333333334,
+    "roc_auc": 0.86705654816725,
+    "roc_auc_error": null,
+    "log_loss": 0.48497119064620314,
+    "tn": 170,
+    "fp": 8,
+    "fn": 60,
+    "tp": 62,
+    "errors": 68,
+    "correct": 232,
+    "accuracy_wilson95": [
+      0.7226736931316665,
+      0.8170812318029047
+    ],
+    "confusion_matrix_labels": [
+      0,
+      1
+    ],
+    "confusion_matrix": [
+      [
+        170,
+        8
+      ],
+      [
+        60,
+        62
+      ]
+    ]
+  },
+  "test_metrics": {
+    "n": 250,
+    "accuracy": 0.728,
+    "precision_disaster": 0.8035714285714286,
+    "recall_disaster": 0.4411764705882353,
+    "f1_disaster": 0.569620253164557,
+    "f1_macro": 0.6853949219039159,
+    "roc_auc": 0.8016030736618972,
+    "roc_auc_error": null,
+    "log_loss": 0.5375573123396398,
+    "tn": 137,
+    "fp": 11,
+    "fn": 57,
+    "tp": 45,
+    "errors": 68,
+    "correct": 182,
+    "accuracy_wilson95": [
+      0.66969832089097,
+      0.7794006447632017
+    ],
+    "confusion_matrix_labels": [
+      0,
+      1
+    ],
+    "confusion_matrix": [
+      [
+        137,
+        11
+      ],
+      [
+        57,
+        45
+      ]
+    ]
+  },
+  "train_seconds": 0.08750897599998098,
+  "inference": {
+    "device": "cpu",
+    "batch_size": 1,
+    "warmup_runs": 5,
+    "timed_runs": 20,
+    "median_seconds": 0.0007231789999195826,
+    "min_seconds": 0.0005324690000634291,
+    "max_seconds": 0.0008776740000939753,
+    "seconds": [
+      0.00064459899999747,
+      0.0008776740000939753,
+      0.0006336540000120294,
+      0.0005325920001268969,
+      0.0007188549998318194,
+      0.000777730000208976,
+      0.0006930549998287461,
+      0.0005648730000302749,
+      0.0007375300001513097,
+      0.0007571209998786799,
+      0.0007596410000587639,
+      0.0007061839999096264,
+      0.0006258879998313205,
+      0.0007654060000277241,
+      0.0006131400000413123,
+      0.0007886710000093444,
+      0.0007412449999719684,
+      0.0007282890001079068,
+      0.0005324690000634291,
+      0.0007275030000073457
+    ],
+    "includes_vectorizer": true
+  },
+  "model_size_bytes": 325578,
+  "model_path": "/agent/repos/DisasterWatch/models/multinomial_nb/pipeline.joblib",
+  "rss_before_fit_bytes": 390713344,
+  "peak_rss_bytes": 400678912,
+  "gpu_vram": "not measured (classical model, CPU only)",
+  "vocab_size": 4665
+}

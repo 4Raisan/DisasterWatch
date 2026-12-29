@@ -1,0 +1,1489 @@
+{
+  "split": "heldout_test only",
+  "selection_notes": [
+    "No held-out test tweet matched the rule for: non-disaster use of earthquake"
+  ],
+  "examples": [
+    {
+      "id": 4768,
+      "target": 1,
+      "text": "Red Cross re-opens shelter at Bickleton School after 25 homes evacuated in &amp; around Roosevelt WA due to wildfire. #LiveOnK2",
+      "n_chars": 127,
+      "reason": "actual disaster description"
+    },
+    {
+      "id": 5524,
+      "target": 1,
+      "text": "Today (August 6th) is the 70th anniversary of A-Bomb 'Little Boy' been dropped on Hiroshima.70000 killed outright as the city was flattened",
+      "n_chars": 139,
+      "reason": "actual disaster description"
+    },
+    {
+      "id": 82,
+      "target": 0,
+      "text": "They sky was ablaze tonight in Los Angeles. I'm expecting IG and FB to be filled with sunset shots if I know my peeps!!",
+      "n_chars": 119,
+      "reason": "figurative or non-disaster ablaze"
+    },
+    {
+      "id": 2386,
+      "target": 0,
+      "text": "My portable closet has collapsed 3x and it finally broke and my mom said 'maybe u should get rid of some clothes' lol how about no",
+      "n_chars": 130,
+      "reason": "slang"
+    },
+    {
+      "id": 7952,
+      "target": 1,
+      "text": "Yay I can feel the wind gearing up for a rainstorm in #Vancouver!! Bring it on #drought #deadgrassandflowers #wildfires",
+      "n_chars": 119,
+      "reason": "hashtags"
+    },
+    {
+      "id": 62,
+      "target": 0,
+      "text": "Had an awesome time visiting the CFC head office the ancop site and ablaze. Thanks to Tita Vida for taking care of us ??",
+      "n_chars": 120,
+      "reason": "misleading or ambiguous disaster wording"
+    },
+    {
+      "id": 4356,
+      "target": 1,
+      "text": "Some of the aftershocks can be just as big as the initial earthquake.~ httpurl",
+      "n_chars": 78,
+      "reason": "earthquake wording (no not-disaster earthquake tweet is in this test split)"
+    }
+  ],
+  "methods": {
+    "lime_logreg": {
+      "status": "measured",
+      "model": "logreg_tfidf",
+      "num_samples": 800,
+      "total_seconds": 1.0093470019996857,
+      "examples": [
+        {
+          "id": 4768,
+          "target": 1,
+          "reason": "actual disaster description",
+          "text": "Red Cross re-opens shelter at Bickleton School after 25 homes evacuated in &amp; around Roosevelt WA due to wildfire. #LiveOnK2",
+          "seconds": 0.03404102000013154,
+          "num_samples": 800,
+          "predicted_positive_probability": 0.7178252693605116,
+          "predicted_label": 1,
+          "top_weights_for_disaster_class": [
+            {
+              "token": "in",
+              "weight": 0.06488537601468558
+            },
+            {
+              "token": "after",
+              "weight": 0.06086516955396192
+            },
+            {
+              "token": "evacuated",
+              "weight": 0.04797083283856353
+            },
+            {
+              "token": "homes",
+              "weight": 0.046937567098045134
+            },
+            {
+              "token": "wildfire",
+              "weight": 0.040396015925661125
+            },
+            {
+              "token": "WA",
+              "weight": -0.04004653161433478
+            },
+            {
+              "token": "due",
+              "weight": 0.034143848346603035
+            },
+            {
+              "token": "re",
+              "weight": -0.03364803355518277
+            },
+            {
+              "token": "Cross",
+              "weight": -0.03205147352271617
+            },
+            {
+              "token": "amp",
+              "weight": 0.012900454451269078
+            },
+            {
+              "token": "around",
+              "weight": 0.01263689713295697
+            },
+            {
+              "token": "to",
+              "weight": -0.01151761402020639
+            }
+          ],
+          "html": "/agent/repos/DisasterWatch/results/xai/lime_logreg_4768.html",
+          "png": "/agent/repos/DisasterWatch/results/xai/lime_logreg_4768.png"
+        },
+        {
+          "id": 5524,
+          "target": 1,
+          "reason": "actual disaster description",
+          "text": "Today (August 6th) is the 70th anniversary of A-Bomb 'Little Boy' been dropped on Hiroshima.70000 killed outright as the city was flattened",
+          "seconds": 0.026864291000038065,
+          "num_samples": 800,
+          "predicted_positive_probability": 0.5894024621652637,
+          "predicted_label": 1,
+          "top_weights_for_disaster_class": [
+            {
+              "token": "flattened",
+              "weight": -0.058437817805156486
+            },
+            {
+              "token": "Hiroshima",
+              "weight": 0.057881732675071025
+            },
+            {
+              "token": "killed",
+              "weight": 0.05461138663951448
+            },
+            {
+              "token": "the",
+              "weight": -0.04794136758369187
+            },
+            {
+              "token": "of",
+              "weight": 0.04209057045196209
+            },
+            {
+              "token": "city",
+              "weight": 0.039191912758886206
+            },
+            {
+              "token": "Bomb",
+              "weight": 0.022814811785463567
+            },
+            {
+              "token": "on",
+              "weight": 0.02158786219291504
+            },
+            {
+              "token": "anniversary",
+              "weight": 0.021472795512216442
+            },
+            {
+              "token": "as",
+              "weight": -0.020210392861773976
+            },
+            {
+              "token": "is",
+              "weight": -0.018831454720962107
+            },
+            {
+              "token": "been",
+              "weight": -0.01619342785566178
+            }
+          ],
+          "html": "/agent/repos/DisasterWatch/results/xai/lime_logreg_5524.html",
+          "png": "/agent/repos/DisasterWatch/results/xai/lime_logreg_5524.png"
+        },
+        {
+          "id": 82,
+          "target": 0,
+          "reason": "figurative or non-disaster ablaze",
+          "text": "They sky was ablaze tonight in Los Angeles. I'm expecting IG and FB to be filled with sunset shots if I know my peeps!!",
+          "seconds": 0.026932595999824116,
+          "num_samples": 800,
+          "predicted_positive_probability": 0.1342558437574352,
+          "predicted_label": 0,
+          "top_weights_for_disaster_class": [
+            {
+              "token": "I",
+              "weight": -0.11393094390373558
+            },
+            {
+              "token": "my",
+              "weight": -0.06478953714568977
+            },
+            {
+              "token": "in",
+              "weight": 0.05793214306756701
+            },
+            {
+              "token": "m",
+              "weight": -0.033378150618167325
+            },
+            {
+              "token": "They",
+              "weight": -0.027921683850863795
+            },
+            {
+              "token": "and",
+              "weight": -0.021218884908411468
+            },
+            {
+              "token": "was",
+              "weight": 0.01949032676536467
+            },
+            {
+              "token": "sunset",
+              "weight": 0.019065325835279378
+            },
+            {
+              "token": "to",
+              "weight": -0.017529077600182578
+            },
+            {
+              "token": "with",
+              "weight": -0.015271309660355541
+            },
+            {
+              "token": "tonight",
+              "weight": 0.013852142672147525
+            },
+            {
+              "token": "ablaze",
+              "weight": 0.01083134199389813
+            }
+          ],
+          "html": "/agent/repos/DisasterWatch/results/xai/lime_logreg_82.html",
+          "png": "/agent/repos/DisasterWatch/results/xai/lime_logreg_82.png"
+        },
+        {
+          "id": 2386,
+          "target": 0,
+          "reason": "slang",
+          "text": "My portable closet has collapsed 3x and it finally broke and my mom said 'maybe u should get rid of some clothes' lol how about no",
+          "seconds": 0.02705643199988117,
+          "num_samples": 800,
+          "predicted_positive_probability": 0.2520323524010132,
+          "predicted_label": 0,
+          "top_weights_for_disaster_class": [
+            {
+              "token": "My",
+              "weight": -0.05789900874452664
+            },
+            {
+              "token": "collapsed",
+              "weight": 0.05719605949859346
+            },
+            {
+              "token": "my",
+              "weight": -0.05169704098786246
+            },
+            {
+              "token": "about",
+              "weight": -0.032587533720715864
+            },
+            {
+              "token": "should",
+              "weight": -0.028810005384651203
+            },
+            {
+              "token": "of",
+              "weight": 0.023590644692456843
+            },
+            {
+              "token": "how",
+              "weight": -0.022435774400746167
+            },
+            {
+              "token": "u",
+              "weight": 0.020519572232558344
+            },
+            {
+              "token": "get",
+              "weight": -0.019214781367009087
+            },
+            {
+              "token": "no",
+              "weight": 0.01872337086014631
+            },
+            {
+              "token": "some",
+              "weight": 0.015071301985019887
+            },
+            {
+              "token": "said",
+              "weight": 0.01319859873662012
+            }
+          ],
+          "html": "/agent/repos/DisasterWatch/results/xai/lime_logreg_2386.html",
+          "png": "/agent/repos/DisasterWatch/results/xai/lime_logreg_2386.png"
+        },
+        {
+          "id": 7952,
+          "target": 1,
+          "reason": "hashtags",
+          "text": "Yay I can feel the wind gearing up for a rainstorm in #Vancouver!! Bring it on #drought #deadgrassandflowers #wildfires",
+          "seconds": 0.02403839999988122,
+          "num_samples": 800,
+          "predicted_positive_probability": 0.28610245663841816,
+          "predicted_label": 0,
+          "top_weights_for_disaster_class": [
+            {
+              "token": "I",
+              "weight": -0.1156573242729427
+            },
+            {
+              "token": "up",
+              "weight": -0.0710898827769118
+            },
+            {
+              "token": "in",
+              "weight": 0.06945277465988457
+            },
+            {
+              "token": "wind",
+              "weight": 0.060782215789021064
+            },
+            {
+              "token": "can",
+              "weight": -0.04822110544372712
+            },
+            {
+              "token": "feel",
+              "weight": -0.03395562648212352
+            },
+            {
+              "token": "on",
+              "weight": 0.032994848085802664
+            },
+            {
+              "token": "it",
+              "weight": -0.03243921268835655
+            },
+            {
+              "token": "rainstorm",
+              "weight": 0.02015744099822099
+            },
+            {
+              "token": "a",
+              "weight": 0.014893117534713275
+            },
+            {
+              "token": "the",
+              "weight": 0.01057268043221157
+            },
+            {
+              "token": "drought",
+              "weight": 0.010442266870787373
+            }
+          ],
+          "html": "/agent/repos/DisasterWatch/results/xai/lime_logreg_7952.html",
+          "png": "/agent/repos/DisasterWatch/results/xai/lime_logreg_7952.png"
+        },
+        {
+          "id": 62,
+          "target": 0,
+          "reason": "misleading or ambiguous disaster wording",
+          "text": "Had an awesome time visiting the CFC head office the ancop site and ablaze. Thanks to Tita Vida for taking care of us ??",
+          "seconds": 0.026264150000315567,
+          "num_samples": 800,
+          "predicted_positive_probability": 0.2997570766032154,
+          "predicted_label": 0,
+          "top_weights_for_disaster_class": [
+            {
+              "token": "head",
+              "weight": -0.03717264847541569
+            },
+            {
+              "token": "time",
+              "weight": -0.032794835591377094
+            },
+            {
+              "token": "and",
+              "weight": -0.02396134646109304
+            },
+            {
+              "token": "awesome",
+              "weight": -0.02305583452707595
+            },
+            {
+              "token": "of",
+              "weight": 0.022844357529322356
+            },
+            {
+              "token": "to",
+              "weight": -0.021671232363112754
+            },
+            {
+              "token": "taking",
+              "weight": 0.0194574956066044
+            },
+            {
+              "token": "an",
+              "weight": 0.018514178687649516
+            },
+            {
+              "token": "Thanks",
+              "weight": -0.01826479516023911
+            },
+            {
+              "token": "the",
+              "weight": -0.015543313007055436
+            },
+            {
+              "token": "site",
+              "weight": 0.014608946441417879
+            },
+            {
+              "token": "ablaze",
+              "weight": 0.01292515114096947
+            }
+          ],
+          "html": "/agent/repos/DisasterWatch/results/xai/lime_logreg_62.html",
+          "png": "/agent/repos/DisasterWatch/results/xai/lime_logreg_62.png"
+        },
+        {
+          "id": 4356,
+          "target": 1,
+          "reason": "earthquake wording (no not-disaster earthquake tweet is in this test split)",
+          "text": "Some of the aftershocks can be just as big as the initial earthquake.~ httpurl",
+          "seconds": 0.021208952000051795,
+          "num_samples": 800,
+          "predicted_positive_probability": 0.41841531620693834,
+          "predicted_label": 0,
+          "top_weights_for_disaster_class": [
+            {
+              "token": "can",
+              "weight": -0.06602371913398536
+            },
+            {
+              "token": "earthquake",
+              "weight": 0.06241296940251111
+            },
+            {
+              "token": "just",
+              "weight": -0.06090893198549268
+            },
+            {
+              "token": "of",
+              "weight": 0.05087504350334668
+            },
+            {
+              "token": "the",
+              "weight": -0.05048970362749028
+            },
+            {
+              "token": "Some",
+              "weight": 0.04730239151900808
+            },
+            {
+              "token": "as",
+              "weight": -0.041191349247405744
+            },
+            {
+              "token": "httpurl",
+              "weight": 0.039178187404265416
+            },
+            {
+              "token": "initial",
+              "weight": 0.03337643132570249
+            },
+            {
+              "token": "be",
+              "weight": -0.02933157828773082
+            },
+            {
+              "token": "big",
+              "weight": -0.007891284396588963
+            },
+            {
+              "token": "aftershocks",
+              "weight": -0.0004408488621489986
+            }
+          ],
+          "html": "/agent/repos/DisasterWatch/results/xai/lime_logreg_4356.html",
+          "png": "/agent/repos/DisasterWatch/results/xai/lime_logreg_4356.png"
+        }
+      ]
+    },
+    "coefficients": {
+      "status": "measured",
+      "model": "logreg_tfidf",
+      "seconds": 0.0004232580004099873,
+      "top_positive_disaster": [
+        {
+          "ngram": "in",
+          "coefficient": 2.1213824068315006
+        },
+        {
+          "ngram": "fire",
+          "coefficient": 1.4892681929941434
+        },
+        {
+          "ngram": "fires",
+          "coefficient": 1.3750511678059743
+        },
+        {
+          "ngram": "california",
+          "coefficient": 1.3622538098010573
+        },
+        {
+          "ngram": "httpurl",
+          "coefficient": 1.3446960049395973
+        },
+        {
+          "ngram": "after",
+          "coefficient": 1.186335316325154
+        },
+        {
+          "ngram": "in the",
+          "coefficient": 1.0985810968537988
+        },
+        {
+          "ngram": "explosion",
+          "coefficient": 1.050160481807842
+        },
+        {
+          "ngram": "train",
+          "coefficient": 1.0222320733714825
+        },
+        {
+          "ngram": "heat",
+          "coefficient": 0.9830120274458043
+        },
+        {
+          "ngram": "nuclear",
+          "coefficient": 0.9776984646019883
+        },
+        {
+          "ngram": "of",
+          "coefficient": 0.9724872324747887
+        },
+        {
+          "ngram": "killed",
+          "coefficient": 0.9615412049088055
+        },
+        {
+          "ngram": "over",
+          "coefficient": 0.9445504435002531
+        },
+        {
+          "ngram": "storm",
+          "coefficient": 0.9396296575317605
+        }
+      ],
+      "top_negative_disaster": [
+        {
+          "ngram": "i",
+          "coefficient": -2.7388940453089825
+        },
+        {
+          "ngram": "you",
+          "coefficient": -2.5005111781583493
+        },
+        {
+          "ngram": "my",
+          "coefficient": -1.9609236556793983
+        },
+        {
+          "ngram": "me",
+          "coefficient": -1.236148825060998
+        },
+        {
+          "ngram": "good",
+          "coefficient": -1.0369182543019422
+        },
+        {
+          "ngram": "up",
+          "coefficient": -1.0155063680698042
+        },
+        {
+          "ngram": "song",
+          "coefficient": -1.003081673329303
+        },
+        {
+          "ngram": "his",
+          "coefficient": -0.9784252269319558
+        },
+        {
+          "ngram": "destruction",
+          "coefficient": -0.9492399496724704
+        },
+        {
+          "ngram": "so",
+          "coefficient": -0.9388251196766566
+        },
+        {
+          "ngram": "what",
+          "coefficient": -0.8831247053841523
+        },
+        {
+          "ngram": "new",
+          "coefficient": -0.8826711014516775
+        },
+        {
+          "ngram": "your",
+          "coefficient": -0.8644616644997049
+        },
+        {
+          "ngram": "let",
+          "coefficient": -0.854056334912063
+        },
+        {
+          "ngram": "want",
+          "coefficient": -0.8496152241999222
+        }
+      ],
+      "note": "Coefficients are in TF-IDF n-gram space (1-2 grams), not raw token space.",
+      "png": "/agent/repos/DisasterWatch/results/xai/logreg_coefficients.png"
+    },
+    "shap_logreg": {
+      "status": "measured",
+      "model": "logreg_tfidf",
+      "explainer": "shap.LinearExplainer",
+      "shap_version": "0.54.1",
+      "background_rows": 80,
+      "total_seconds": 0.031108258000131173,
+      "png": "/agent/repos/DisasterWatch/results/xai/shap_logreg_example.png",
+      "examples": [
+        {
+          "id": 4768,
+          "target": 1,
+          "reason": "actual disaster description",
+          "text": "Red Cross re-opens shelter at Bickleton School after 25 homes evacuated in &amp; around Roosevelt WA due to wildfire. #LiveOnK2",
+          "seconds": 0.003934266999749525,
+          "top_shap": [
+            {
+              "ngram": "after",
+              "shap": 0.20700438752884032
+            },
+            {
+              "ngram": "evacuated",
+              "shap": 0.20353935007886317
+            },
+            {
+              "ngram": "homes",
+              "shap": 0.19447965700880343
+            },
+            {
+              "ngram": "in",
+              "shap": 0.19138999670247625
+            },
+            {
+              "ngram": "wildfire",
+              "shap": 0.180557647484285
+            },
+            {
+              "ngram": "due to",
+              "shap": 0.11563163210885402
+            },
+            {
+              "ngram": "due",
+              "shap": 0.11563163210885402
+            },
+            {
+              "ngram": "re",
+              "shap": -0.09218359579783672
+            },
+            {
+              "ngram": "httpurl",
+              "shap": -0.08507649108031856
+            },
+            {
+              "ngram": "around",
+              "shap": 0.07789985597625587
+            },
+            {
+              "ngram": "i",
+              "shap": 0.0725914308204663
+            },
+            {
+              "ngram": "school",
+              "shap": 0.07117641634388537
+            }
+          ]
+        },
+        {
+          "id": 5524,
+          "target": 1,
+          "reason": "actual disaster description",
+          "text": "Today (August 6th) is the 70th anniversary of A-Bomb 'Little Boy' been dropped on Hiroshima.70000 killed outright as the city was flattened",
+          "seconds": 0.00474858499956099,
+          "top_shap": [
+            {
+              "ngram": "hiroshima",
+              "shap": 0.17483676762402683
+            },
+            {
+              "ngram": "killed",
+              "shap": 0.17403065006410845
+            },
+            {
+              "ngram": "flattened",
+              "shap": -0.15080445589739694
+            },
+            {
+              "ngram": "city",
+              "shap": 0.12520070625245772
+            },
+            {
+              "ngram": "httpurl",
+              "shap": -0.08507649108031856
+            },
+            {
+              "ngram": "anniversary of",
+              "shap": 0.07802537349811153
+            },
+            {
+              "ngram": "i",
+              "shap": 0.0725914308204663
+            },
+            {
+              "ngram": "bomb",
+              "shap": 0.06611672219312927
+            },
+            {
+              "ngram": "on",
+              "shap": 0.06605043030147947
+            },
+            {
+              "ngram": "is the",
+              "shap": -0.06408782240158187
+            },
+            {
+              "ngram": "of",
+              "shap": 0.05877565136198296
+            },
+            {
+              "ngram": "as the",
+              "shap": -0.052018997650737614
+            }
+          ]
+        },
+        {
+          "id": 82,
+          "target": 0,
+          "reason": "figurative or non-disaster ablaze",
+          "text": "They sky was ablaze tonight in Los Angeles. I'm expecting IG and FB to be filled with sunset shots if I know my peeps!!",
+          "seconds": 0.003644433000317804,
+          "top_shap": [
+            {
+              "ngram": "i",
+              "shap": -0.47508617470245745
+            },
+            {
+              "ngram": "my",
+              "shap": -0.29270966755433664
+            },
+            {
+              "ngram": "in",
+              "shap": 0.1969844555349312
+            },
+            {
+              "ngram": "i m",
+              "shap": -0.1346248252583299
+            },
+            {
+              "ngram": "they",
+              "shap": -0.12710565408249638
+            },
+            {
+              "ngram": "m",
+              "shap": -0.11878725349899892
+            },
+            {
+              "ngram": "sky",
+              "shap": -0.11007864587450068
+            },
+            {
+              "ngram": "know",
+              "shap": -0.09069365532447513
+            },
+            {
+              "ngram": "httpurl",
+              "shap": -0.08507649108031856
+            },
+            {
+              "ngram": "with",
+              "shap": -0.07805458333603943
+            },
+            {
+              "ngram": "if i",
+              "shap": -0.07661631499568163
+            },
+            {
+              "ngram": "and",
+              "shap": -0.0738273196195329
+            }
+          ]
+        },
+        {
+          "id": 2386,
+          "target": 0,
+          "reason": "slang",
+          "text": "My portable closet has collapsed 3x and it finally broke and my mom said 'maybe u should get rid of some clothes' lol how about no",
+          "seconds": 0.0034198979997199785,
+          "top_shap": [
+            {
+              "ngram": "my",
+              "shap": -0.4377670943473026
+            },
+            {
+              "ngram": "collapsed",
+              "shap": 0.21413295332584836
+            },
+            {
+              "ngram": "about",
+              "shap": -0.12357746066616615
+            },
+            {
+              "ngram": "should",
+              "shap": -0.1169264352714988
+            },
+            {
+              "ngram": "and",
+              "shap": -0.11656558089997013
+            },
+            {
+              "ngram": "broke",
+              "shap": -0.09024398097118842
+            },
+            {
+              "ngram": "httpurl",
+              "shap": -0.08507649108031856
+            },
+            {
+              "ngram": "how",
+              "shap": -0.08268503399181061
+            },
+            {
+              "ngram": "u",
+              "shap": 0.08154958452204367
+            },
+            {
+              "ngram": "it",
+              "shap": -0.07924776575295985
+            },
+            {
+              "ngram": "get",
+              "shap": -0.07463982372058682
+            },
+            {
+              "ngram": "of",
+              "shap": 0.07314562011626309
+            }
+          ]
+        },
+        {
+          "id": 7952,
+          "target": 1,
+          "reason": "hashtags",
+          "text": "Yay I can feel the wind gearing up for a rainstorm in #Vancouver!! Bring it on #drought #deadgrassandflowers #wildfires",
+          "seconds": 0.0030536670001310995,
+          "top_shap": [
+            {
+              "ngram": "i",
+              "shap": -0.2596147249984774
+            },
+            {
+              "ngram": "in",
+              "shap": 0.20339528237621515
+            },
+            {
+              "ngram": "up",
+              "shap": -0.19914828715788874
+            },
+            {
+              "ngram": "can",
+              "shap": -0.15710491176761926
+            },
+            {
+              "ngram": "feel",
+              "shap": -0.11997835382491819
+            },
+            {
+              "ngram": "up for",
+              "shap": -0.11310992699263223
+            },
+            {
+              "ngram": "wind",
+              "shap": 0.10896469020906602
+            },
+            {
+              "ngram": "i can",
+              "shap": -0.09679624754554528
+            },
+            {
+              "ngram": "it",
+              "shap": -0.09654392218430514
+            },
+            {
+              "ngram": "on",
+              "shap": 0.09530759165014457
+            },
+            {
+              "ngram": "the wind",
+              "shap": 0.09095423643878611
+            },
+            {
+              "ngram": "httpurl",
+              "shap": -0.08507649108031856
+            }
+          ]
+        },
+        {
+          "id": 62,
+          "target": 0,
+          "reason": "misleading or ambiguous disaster wording",
+          "text": "Had an awesome time visiting the CFC head office the ancop site and ablaze. Thanks to Tita Vida for taking care of us ??",
+          "seconds": 0.003328216999761935,
+          "top_shap": [
+            {
+              "ngram": "head",
+              "shap": -0.1424721295886568
+            },
+            {
+              "ngram": "time",
+              "shap": -0.12644696018880244
+            },
+            {
+              "ngram": "awesome",
+              "shap": -0.10620165646783823
+            },
+            {
+              "ngram": "of us",
+              "shap": -0.0963464837813303
+            },
+            {
+              "ngram": "of",
+              "shap": 0.08942918422152976
+            },
+            {
+              "ngram": "thanks",
+              "shap": -0.08570728646277481
+            },
+            {
+              "ngram": "httpurl",
+              "shap": -0.08507649108031856
+            },
+            {
+              "ngram": "and",
+              "shap": -0.07522734570915364
+            },
+            {
+              "ngram": "i",
+              "shap": 0.0725914308204663
+            },
+            {
+              "ngram": "to",
+              "shap": -0.06419126861018266
+            },
+            {
+              "ngram": "an",
+              "shap": 0.05204898963818591
+            },
+            {
+              "ngram": "the",
+              "shap": -0.04893693777057523
+            }
+          ]
+        },
+        {
+          "id": 4356,
+          "target": 1,
+          "reason": "earthquake wording (no not-disaster earthquake tweet is in this test split)",
+          "text": "Some of the aftershocks can be just as big as the initial earthquake.~ httpurl",
+          "seconds": 0.003045086999918567,
+          "top_shap": [
+            {
+              "ngram": "earthquake",
+              "shap": 0.2014916567162651
+            },
+            {
+              "ngram": "can",
+              "shap": -0.14999293980836487
+            },
+            {
+              "ngram": "just",
+              "shap": -0.13091053352439047
+            },
+            {
+              "ngram": "some of",
+              "shap": 0.12142300320210744
+            },
+            {
+              "ngram": "initial",
+              "shap": 0.11222750037239404
+            },
+            {
+              "ngram": "of",
+              "shap": 0.08565528975459452
+            },
+            {
+              "ngram": "i",
+              "shap": 0.0725914308204663
+            },
+            {
+              "ngram": "as the",
+              "shap": -0.0688490203434627
+            },
+            {
+              "ngram": "some",
+              "shap": 0.05955098233294398
+            },
+            {
+              "ngram": "just as",
+              "shap": -0.05667863460339894
+            },
+            {
+              "ngram": "of the",
+              "shap": -0.04989474942527209
+            },
+            {
+              "ngram": "the",
+              "shap": -0.0469029878388509
+            }
+          ]
+        }
+      ],
+      "note": "Local SHAP values are in the same TF-IDF n-gram space as the coefficients."
+    },
+    "lime_distilbert": {
+      "status": "measured",
+      "model": "distilbert",
+      "num_samples": 100,
+      "total_seconds": 4.930437147000248,
+      "examples": [
+        {
+          "id": 4768,
+          "target": 1,
+          "reason": "actual disaster description",
+          "text": "Red Cross re-opens shelter at Bickleton School after 25 homes evacuated in &amp; around Roosevelt WA due to wildfire. #LiveOnK2",
+          "seconds": 0.6409761590002745,
+          "num_samples": 100,
+          "predicted_positive_probability": 0.979249894618988,
+          "predicted_label": 1,
+          "top_weights_for_disaster_class": [
+            {
+              "token": "wildfire",
+              "weight": 0.23983890384300935
+            },
+            {
+              "token": "evacuated",
+              "weight": 0.17041889638765947
+            },
+            {
+              "token": "homes",
+              "weight": 0.14255320654197004
+            },
+            {
+              "token": "Roosevelt",
+              "weight": -0.10520253394488019
+            },
+            {
+              "token": "shelter",
+              "weight": 0.09967666062720265
+            },
+            {
+              "token": "due",
+              "weight": -0.0807009284561433
+            },
+            {
+              "token": "after",
+              "weight": 0.07725125979719692
+            },
+            {
+              "token": "around",
+              "weight": -0.07249252173248187
+            },
+            {
+              "token": "25",
+              "weight": 0.07161633819848452
+            },
+            {
+              "token": "School",
+              "weight": 0.06584034807948312
+            },
+            {
+              "token": "Cross",
+              "weight": 0.04378070754560666
+            },
+            {
+              "token": "amp",
+              "weight": -0.028420628183273844
+            }
+          ],
+          "html": "/agent/repos/DisasterWatch/results/xai/lime_distilbert_4768.html",
+          "png": "/agent/repos/DisasterWatch/results/xai/lime_distilbert_4768.png"
+        },
+        {
+          "id": 5524,
+          "target": 1,
+          "reason": "actual disaster description",
+          "text": "Today (August 6th) is the 70th anniversary of A-Bomb 'Little Boy' been dropped on Hiroshima.70000 killed outright as the city was flattened",
+          "seconds": 0.5408172809998177,
+          "num_samples": 100,
+          "predicted_positive_probability": 0.9766863584518433,
+          "predicted_label": 1,
+          "top_weights_for_disaster_class": [
+            {
+              "token": "killed",
+              "weight": 0.21682454239447566
+            },
+            {
+              "token": "Hiroshima",
+              "weight": 0.14652128016952956
+            },
+            {
+              "token": "Bomb",
+              "weight": 0.1383921839929695
+            },
+            {
+              "token": "flattened",
+              "weight": 0.11166694004256372
+            },
+            {
+              "token": "70000",
+              "weight": 0.08947980053172068
+            },
+            {
+              "token": "anniversary",
+              "weight": -0.08748943975990174
+            },
+            {
+              "token": "been",
+              "weight": -0.08062740404319359
+            },
+            {
+              "token": "A",
+              "weight": -0.06621800910239381
+            },
+            {
+              "token": "on",
+              "weight": 0.05672188342028843
+            },
+            {
+              "token": "the",
+              "weight": -0.04764724575388345
+            },
+            {
+              "token": "was",
+              "weight": 0.042032678252717476
+            },
+            {
+              "token": "is",
+              "weight": 0.03963952422666337
+            }
+          ],
+          "html": "/agent/repos/DisasterWatch/results/xai/lime_distilbert_5524.html",
+          "png": "/agent/repos/DisasterWatch/results/xai/lime_distilbert_5524.png"
+        },
+        {
+          "id": 82,
+          "target": 0,
+          "reason": "figurative or non-disaster ablaze",
+          "text": "They sky was ablaze tonight in Los Angeles. I'm expecting IG and FB to be filled with sunset shots if I know my peeps!!",
+          "seconds": 0.6509405759998117,
+          "num_samples": 100,
+          "predicted_positive_probability": 0.08375526964664459,
+          "predicted_label": 0,
+          "top_weights_for_disaster_class": [
+            {
+              "token": "They",
+              "weight": -0.044252619389534446
+            },
+            {
+              "token": "ablaze",
+              "weight": 0.04008256178426359
+            },
+            {
+              "token": "sunset",
+              "weight": 0.025341125191020667
+            },
+            {
+              "token": "sky",
+              "weight": 0.023848945941289838
+            },
+            {
+              "token": "shots",
+              "weight": -0.02295246663713974
+            },
+            {
+              "token": "was",
+              "weight": 0.021396957352280508
+            },
+            {
+              "token": "with",
+              "weight": -0.01546305485394688
+            },
+            {
+              "token": "Angeles",
+              "weight": 0.015338177417617109
+            },
+            {
+              "token": "in",
+              "weight": 0.013747263525841581
+            },
+            {
+              "token": "expecting",
+              "weight": 0.012328930235706474
+            },
+            {
+              "token": "know",
+              "weight": 0.010769414214805277
+            },
+            {
+              "token": "my",
+              "weight": -0.008696385354751151
+            }
+          ],
+          "html": "/agent/repos/DisasterWatch/results/xai/lime_distilbert_82.html",
+          "png": "/agent/repos/DisasterWatch/results/xai/lime_distilbert_82.png"
+        },
+        {
+          "id": 2386,
+          "target": 0,
+          "reason": "slang",
+          "text": "My portable closet has collapsed 3x and it finally broke and my mom said 'maybe u should get rid of some clothes' lol how about no",
+          "seconds": 0.5477219600002172,
+          "num_samples": 100,
+          "predicted_positive_probability": 0.04801664128899574,
+          "predicted_label": 0,
+          "top_weights_for_disaster_class": [
+            {
+              "token": "and",
+              "weight": 0.013843900322795505
+            },
+            {
+              "token": "collapsed",
+              "weight": 0.010364432202116016
+            },
+            {
+              "token": "clothes",
+              "weight": -0.009407128468813275
+            },
+            {
+              "token": "should",
+              "weight": -0.008470333931186812
+            },
+            {
+              "token": "closet",
+              "weight": 0.007990409359719789
+            },
+            {
+              "token": "3x",
+              "weight": -0.007699837597088402
+            },
+            {
+              "token": "finally",
+              "weight": -0.006365040914256273
+            },
+            {
+              "token": "mom",
+              "weight": 0.005737431462557579
+            },
+            {
+              "token": "maybe",
+              "weight": -0.0055915306320778
+            },
+            {
+              "token": "has",
+              "weight": -0.005521951432100344
+            },
+            {
+              "token": "lol",
+              "weight": -0.004301803462259087
+            },
+            {
+              "token": "said",
+              "weight": 0.0032890425926855034
+            }
+          ],
+          "html": "/agent/repos/DisasterWatch/results/xai/lime_distilbert_2386.html",
+          "png": "/agent/repos/DisasterWatch/results/xai/lime_distilbert_2386.png"
+        },
+        {
+          "id": 7952,
+          "target": 1,
+          "reason": "hashtags",
+          "text": "Yay I can feel the wind gearing up for a rainstorm in #Vancouver!! Bring it on #drought #deadgrassandflowers #wildfires",
+          "seconds": 0.5630682940000042,
+          "num_samples": 100,
+          "predicted_positive_probability": 0.9672397375106812,
+          "predicted_label": 1,
+          "top_weights_for_disaster_class": [
+            {
+              "token": "wildfires",
+              "weight": 0.2774453100029708
+            },
+            {
+              "token": "rainstorm",
+              "weight": 0.2351289486789586
+            },
+            {
+              "token": "feel",
+              "weight": 0.09683323999586606
+            },
+            {
+              "token": "it",
+              "weight": 0.08240048836197139
+            },
+            {
+              "token": "the",
+              "weight": 0.0802800222848879
+            },
+            {
+              "token": "Vancouver",
+              "weight": 0.0754986890553063
+            },
+            {
+              "token": "drought",
+              "weight": 0.0726567033270031
+            },
+            {
+              "token": "on",
+              "weight": -0.06462772770506414
+            },
+            {
+              "token": "can",
+              "weight": -0.052740863979245024
+            },
+            {
+              "token": "up",
+              "weight": -0.04903980297447644
+            },
+            {
+              "token": "Yay",
+              "weight": 0.043477854031893526
+            },
+            {
+              "token": "deadgrassandflowers",
+              "weight": -0.03065868655557119
+            }
+          ],
+          "html": "/agent/repos/DisasterWatch/results/xai/lime_distilbert_7952.html",
+          "png": "/agent/repos/DisasterWatch/results/xai/lime_distilbert_7952.png"
+        },
+        {
+          "id": 62,
+          "target": 0,
+          "reason": "misleading or ambiguous disaster wording",
+          "text": "Had an awesome time visiting the CFC head office the ancop site and ablaze. Thanks to Tita Vida for taking care of us ??",
+          "seconds": 0.5322904320000816,
+          "num_samples": 100,
+          "predicted_positive_probability": 0.06860952079296112,
+          "predicted_label": 0,
+          "top_weights_for_disaster_class": [
+            {
+              "token": "CFC",
+              "weight": 0.058071295452913216
+            },
+            {
+              "token": "ablaze",
+              "weight": 0.05440353840183785
+            },
+            {
+              "token": "awesome",
+              "weight": -0.05312525889168913
+            },
+            {
+              "token": "site",
+              "weight": 0.051349749928042546
+            },
+            {
+              "token": "an",
+              "weight": -0.046867064370315764
+            },
+            {
+              "token": "and",
+              "weight": -0.04043033889741025
+            },
+            {
+              "token": "ancop",
+              "weight": -0.034196831936177195
+            },
+            {
+              "token": "visiting",
+              "weight": 0.03157861343528923
+            },
+            {
+              "token": "Vida",
+              "weight": -0.0311581934350082
+            },
+            {
+              "token": "Had",
+              "weight": 0.02106465277919747
+            },
+            {
+              "token": "for",
+              "weight": -0.019857967634390957
+            },
+            {
+              "token": "head",
+              "weight": -0.016420558950650286
+            }
+          ],
+          "html": "/agent/repos/DisasterWatch/results/xai/lime_distilbert_62.html",
+          "png": "/agent/repos/DisasterWatch/results/xai/lime_distilbert_62.png"
+        },
+        {
+          "id": 4356,
+          "target": 1,
+          "reason": "earthquake wording (no not-disaster earthquake tweet is in this test split)",
+          "text": "Some of the aftershocks can be just as big as the initial earthquake.~ httpurl",
+          "seconds": 0.364094464000118,
+          "num_samples": 100,
+          "predicted_positive_probability": 0.9654631614685059,
+          "predicted_label": 1,
+          "top_weights_for_disaster_class": [
+            {
+              "token": "earthquake",
+              "weight": 0.7977816025294324
+            },
+            {
+              "token": "httpurl",
+              "weight": 0.030490624113119855
+            },
+            {
+              "token": "as",
+              "weight": 0.0265140189861744
+            },
+            {
+              "token": "of",
+              "weight": 0.022177451680937835
+            },
+            {
+              "token": "the",
+              "weight": 0.020554138402164756
+            },
+            {
+              "token": "Some",
+              "weight": 0.01940406980050197
+            },
+            {
+              "token": "be",
+              "weight": -0.011764955986549336
+            },
+            {
+              "token": "can",
+              "weight": -0.010863606729380346
+            },
+            {
+              "token": "aftershocks",
+              "weight": 0.009829391075601669
+            },
+            {
+              "token": "big",
+              "weight": -0.00722883323855009
+            },
+            {
+              "token": "initial",
+              "weight": 0.002127133248755182
+            },
+            {
+              "token": "just",
+              "weight": -0.0011106285385069387
+            }
+          ],
+          "html": "/agent/repos/DisasterWatch/results/xai/lime_distilbert_4356.html",
+          "png": "/agent/repos/DisasterWatch/results/xai/lime_distilbert_4356.png"
+        }
+      ]
+    },
+    "lime_ensemble": {
+      "status": "not_run",
+      "error": "Ensemble LIME needs both fine-tuned members and a frozen validation weight."
+    }
+  }
+}

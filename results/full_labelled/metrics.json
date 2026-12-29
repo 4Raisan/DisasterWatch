@@ -1,0 +1,430 @@
+{
+  "weights_updated": false,
+  "kaggle_unlabelled_test_used": false,
+  "protocol": "Stratified 65/15/20 on the full cleaned labelled set, seed 42.",
+  "seed": 42,
+  "split_fractions": {
+    "train": 0.65,
+    "validation": 0.15,
+    "test": 0.2
+  },
+  "split": {
+    "train_n": 4490,
+    "validation_n": 1037,
+    "test_n": 1382,
+    "train_class_counts": {
+      "0": 2657,
+      "1": 1833
+    },
+    "validation_class_counts": {
+      "0": 614,
+      "1": 423
+    },
+    "test_class_counts": {
+      "0": 818,
+      "1": 564
+    },
+    "ids_file": "results/full_labelled/split.json"
+  },
+  "loaded_but_not_used_for_weights": {
+    "train_n": 4490,
+    "validation_n": 1037
+  },
+  "bert_base_note": "BERT-base in this section is the on-disk fine-tune at `models/bert_base_retrain` (`bert-base-uncased`). `models/bert_base` is not on disk, so the recorded original checkpoint could not be loaded. These weights were not fine-tuned again.",
+  "ensemble_note": "Each ensemble weight was frozen on the earlier 300-row validation split. This file reports accuracy on the new test split only.",
+  "models": [
+    {
+      "model": "multinomial_nb",
+      "display_name": "Multinomial NB",
+      "status": "measured",
+      "family": "classical",
+      "test_metrics": {
+        "n": 1382,
+        "accuracy": 0.7655571635311144,
+        "precision_disaster": 0.8973509933774835,
+        "recall_disaster": 0.4804964539007092,
+        "f1_disaster": 0.625866050808314,
+        "f1_macro": 0.7275800222429347,
+        "roc_auc": 0.8248343997641714,
+        "roc_auc_error": null,
+        "log_loss": 0.5149899081504469,
+        "tn": 787,
+        "fp": 31,
+        "fn": 293,
+        "tp": 271,
+        "errors": 324,
+        "correct": 1058,
+        "accuracy_wilson95": [
+          0.742503663102451,
+          0.7871383970002334
+        ],
+        "confusion_matrix_labels": [
+          0,
+          1
+        ],
+        "confusion_matrix": [
+          [
+            787,
+            31
+          ],
+          [
+            293,
+            271
+          ]
+        ]
+      },
+      "weight_note": "models/multinomial_nb/pipeline.joblib from the 1,800-row fit. Not refit."
+    },
+    {
+      "model": "logreg_tfidf",
+      "display_name": "Logistic regression",
+      "status": "measured",
+      "family": "classical",
+      "test_metrics": {
+        "n": 1382,
+        "accuracy": 0.7583212735166426,
+        "precision_disaster": 0.7846534653465347,
+        "recall_disaster": 0.5620567375886525,
+        "f1_disaster": 0.6549586776859504,
+        "f1_macro": 0.7344949290434206,
+        "roc_auc": 0.816027675180773,
+        "roc_auc_error": null,
+        "log_loss": 0.539190535824102,
+        "tn": 731,
+        "fp": 87,
+        "fn": 247,
+        "tp": 317,
+        "errors": 334,
+        "correct": 1048,
+        "accuracy_wilson95": [
+          0.7350542832819431,
+          0.7801561130577253
+        ],
+        "confusion_matrix_labels": [
+          0,
+          1
+        ],
+        "confusion_matrix": [
+          [
+            731,
+            87
+          ],
+          [
+            247,
+            317
+          ]
+        ]
+      },
+      "weight_note": "models/logreg_tfidf/pipeline.joblib from the 1,800-row fit. Not refit."
+    },
+    {
+      "model": "linear_svc",
+      "display_name": "Linear SVM",
+      "status": "measured",
+      "family": "classical",
+      "test_metrics": {
+        "n": 1382,
+        "accuracy": 0.7612156295224313,
+        "precision_disaster": 0.7294117647058823,
+        "recall_disaster": 0.6595744680851063,
+        "f1_disaster": 0.6927374301675978,
+        "f1_macro": 0.7487355789891244,
+        "roc_auc": 0.8093581473581993,
+        "roc_auc_error": null,
+        "log_loss": 0.5208719843910278,
+        "tn": 680,
+        "fp": 138,
+        "fn": 192,
+        "tp": 372,
+        "errors": 330,
+        "correct": 1052,
+        "accuracy_wilson95": [
+          0.7380329703931245,
+          0.7829500914517502
+        ],
+        "confusion_matrix_labels": [
+          0,
+          1
+        ],
+        "confusion_matrix": [
+          [
+            680,
+            138
+          ],
+          [
+            192,
+            372
+          ]
+        ]
+      },
+      "weight_note": "models/linear_svc/pipeline.joblib from the 1,800-row fit. Not refit."
+    },
+    {
+      "model": "distilbert",
+      "display_name": "DistilBERT",
+      "status": "measured",
+      "family": "transformer",
+      "test_metrics": {
+        "n": 1382,
+        "accuracy": 0.8234442836468886,
+        "precision_disaster": 0.8053435114503816,
+        "recall_disaster": 0.74822695035461,
+        "f1_disaster": 0.7757352941176471,
+        "f1_macro": 0.815075284290327,
+        "roc_auc": 0.8843897934765647,
+        "roc_auc_error": null,
+        "log_loss": 0.4609715026905119,
+        "tn": 716,
+        "fp": 102,
+        "fn": 142,
+        "tp": 422,
+        "errors": 244,
+        "correct": 1138,
+        "accuracy_wilson95": [
+          0.8024525934332353,
+          0.8426427767735764
+        ],
+        "confusion_matrix_labels": [
+          0,
+          1
+        ],
+        "confusion_matrix": [
+          [
+            716,
+            102
+          ],
+          [
+            142,
+            422
+          ]
+        ]
+      },
+      "weight_note": "models/distilbert, the saved distilbert-base-uncased fine-tune. Not updated."
+    },
+    {
+      "model": "bert_base_retrain",
+      "display_name": "BERT-base (on-disk fine-tune)",
+      "status": "measured",
+      "family": "transformer",
+      "test_metrics": {
+        "n": 1382,
+        "accuracy": 0.8299565846599132,
+        "precision_disaster": 0.7985480943738656,
+        "recall_disaster": 0.7801418439716312,
+        "f1_disaster": 0.7892376681614349,
+        "f1_macro": 0.8233635278345076,
+        "roc_auc": 0.8906539908789817,
+        "roc_auc_error": null,
+        "log_loss": 0.4443490851926672,
+        "tn": 707,
+        "fp": 111,
+        "fn": 124,
+        "tp": 440,
+        "errors": 235,
+        "correct": 1147,
+        "accuracy_wilson95": [
+          0.8092416811433196,
+          0.8488421864502063
+        ],
+        "confusion_matrix_labels": [
+          0,
+          1
+        ],
+        "confusion_matrix": [
+          [
+            707,
+            111
+          ],
+          [
+            124,
+            440
+          ]
+        ]
+      },
+      "weight_note": "models/bert_base is not on disk. Scored the saved bert-base-uncased fine-tune in models/bert_base_retrain. Not updated."
+    },
+    {
+      "model": "bertweet",
+      "display_name": "BERTweet",
+      "status": "measured",
+      "family": "transformer",
+      "test_metrics": {
+        "n": 1382,
+        "accuracy": 0.8321273516642547,
+        "precision_disaster": 0.8018181818181818,
+        "recall_disaster": 0.7819148936170213,
+        "f1_disaster": 0.7917414721723519,
+        "f1_macro": 0.8255677057831456,
+        "roc_auc": 0.8871068078170247,
+        "roc_auc_error": null,
+        "log_loss": 0.4800179282195158,
+        "tn": 709,
+        "fp": 109,
+        "fn": 123,
+        "tp": 441,
+        "errors": 232,
+        "correct": 1150,
+        "accuracy_wilson95": [
+          0.8115070133443204,
+          0.8509063533781102
+        ],
+        "confusion_matrix_labels": [
+          0,
+          1
+        ],
+        "confusion_matrix": [
+          [
+            709,
+            109
+          ],
+          [
+            123,
+            441
+          ]
+        ]
+      },
+      "weight_note": "models/bertweet, the saved vinai/bertweet-base fine-tune. Not updated."
+    },
+    {
+      "model": "ensemble",
+      "display_name": "Ensemble (DistilBERT+BERTweet)",
+      "status": "measured",
+      "family": "ensemble",
+      "test_metrics": {
+        "n": 1382,
+        "accuracy": 0.8321273516642547,
+        "precision_disaster": 0.8018181818181818,
+        "recall_disaster": 0.7819148936170213,
+        "f1_disaster": 0.7917414721723519,
+        "f1_macro": 0.8255677057831456,
+        "roc_auc": 0.8871068078170247,
+        "roc_auc_error": null,
+        "log_loss": 0.4800179282195158,
+        "tn": 709,
+        "fp": 109,
+        "fn": 123,
+        "tp": 441,
+        "errors": 232,
+        "correct": 1150,
+        "accuracy_wilson95": [
+          0.8115070133443204,
+          0.8509063533781102
+        ],
+        "confusion_matrix_labels": [
+          0,
+          1
+        ],
+        "confusion_matrix": [
+          [
+            709,
+            109
+          ],
+          [
+            123,
+            441
+          ]
+        ]
+      },
+      "weight_note": "Frozen from the earlier validation search: DistilBERT 0.0, BERTweet 1.0. Not refit.",
+      "frozen_first_weight": 0.0,
+      "members": [
+        "distilbert",
+        "bertweet"
+      ]
+    },
+    {
+      "model": "ensemble_distilbert_bert_retrain",
+      "display_name": "Ensemble (DistilBERT+BERT-base retrain)",
+      "status": "measured",
+      "family": "ensemble",
+      "test_metrics": {
+        "n": 1382,
+        "accuracy": 0.8270622286541245,
+        "precision_disaster": 0.8071833648393195,
+        "recall_disaster": 0.7570921985815603,
+        "f1_disaster": 0.7813357731015553,
+        "f1_macro": 0.8191538231157088,
+        "roc_auc": 0.891323761466299,
+        "roc_auc_error": null,
+        "log_loss": 0.4365163871373777,
+        "tn": 716,
+        "fp": 102,
+        "fn": 137,
+        "tp": 427,
+        "errors": 239,
+        "correct": 1143,
+        "accuracy_wilson95": [
+          0.8062230442375493,
+          0.8460881578507702
+        ],
+        "confusion_matrix_labels": [
+          0,
+          1
+        ],
+        "confusion_matrix": [
+          [
+            716,
+            102
+          ],
+          [
+            137,
+            427
+          ]
+        ]
+      },
+      "weight_note": "Frozen from the earlier validation search: DistilBERT 0.7, BERT-base retrain 0.3. Not refit.",
+      "frozen_first_weight": 0.7,
+      "members": [
+        "distilbert",
+        "bert_base_retrain"
+      ]
+    },
+    {
+      "model": "ensemble_bert_retrain_bertweet",
+      "display_name": "Ensemble (BERT-base retrain+BERTweet)",
+      "status": "measured",
+      "family": "ensemble",
+      "test_metrics": {
+        "n": 1382,
+        "accuracy": 0.8321273516642547,
+        "precision_disaster": 0.7985611510791367,
+        "recall_disaster": 0.7872340425531915,
+        "f1_disaster": 0.7928571428571428,
+        "f1_macro": 0.8258689607229752,
+        "roc_auc": 0.8980409752206558,
+        "roc_auc_error": null,
+        "log_loss": 0.4213361491079879,
+        "tn": 706,
+        "fp": 112,
+        "fn": 120,
+        "tp": 444,
+        "errors": 232,
+        "correct": 1150,
+        "accuracy_wilson95": [
+          0.8115070133443204,
+          0.8509063533781102
+        ],
+        "confusion_matrix_labels": [
+          0,
+          1
+        ],
+        "confusion_matrix": [
+          [
+            706,
+            112
+          ],
+          [
+            120,
+            444
+          ]
+        ]
+      },
+      "weight_note": "Frozen from the earlier validation search: BERT-base retrain 0.6, BERTweet 0.4. Not refit.",
+      "frozen_first_weight": 0.6,
+      "members": [
+        "bert_base_retrain",
+        "bertweet"
+      ]
+    }
+  ]
+}
