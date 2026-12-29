@@ -5,7 +5,6 @@ from __future__ import annotations
 import json
 import os
 import random
-import resource
 import time
 from pathlib import Path
 
@@ -46,7 +45,15 @@ def rss_bytes() -> int:
 
 
 def peak_rss_bytes() -> int:
-    """High-water RSS of this process. Linux reports ru_maxrss in kilobytes."""
+    """Return the process peak resident memory in bytes."""
+    if os.name == "nt":
+        import psutil
+
+        return int(psutil.Process().memory_info().peak_wset)
+
+    import resource
+
+    # Linux and Colab report ru_maxrss in KiB.
     peak_kb = resource.getrusage(resource.RUSAGE_SELF).ru_maxrss
     return int(peak_kb) * 1024
 
